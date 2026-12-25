@@ -1,0 +1,65 @@
+; Vanilla direction fix
+![wpn_aps]
+shell_particles	 			= weapons\9x18p
+
+![wpn_beretta]
+shell_particles	 			= weapons\9x19p
+
+![wpn_cz75]
+shell_particles	 			= weapons\9x19p
+
+![wpn_fnp45]
+shell_particles	 			= weapons\45acpp
+
+![wpn_fort]
+shell_particles	 			= weapons\9x18p
+
+![wpn_glock]
+shell_particles	 			= weapons\9x19p
+
+![wpn_kiparis]
+shell_particles	 			= weapons\9x18u
+
+![wpn_mp443]
+shell_particles	 			= weapons\9x19p
+
+![wpn_pb]
+shell_particles	 			= weapons\9x18p
+
+![wpn_pm]
+shell_particles	 			= weapons\9x18p
+
+![wpn_usp45]
+shell_particles	 			= weapons\45acpp
+
+![wpn_walther]
+shell_particles	 			= weapons\9x19p
+
+
+; Vanilla cartrige fix
+![wpn_fal]
+shell_particles	 			= weapons\762x51
+
+![wpn_l96a1]
+shell_particles         	= weapons\762x51
+
+![wpn_m24]
+shell_particles         	= weapons\762x51
+
+![wpn_m60]
+shell_particles	 	        = weapons\762x51
+
+![wpn_mosin]
+shell_particles	 	        = weapons\762x54
+
+![wpn_remington700]
+shell_particles         	= weapons\762x51
+
+![wpn_sks]
+shell_particles         	= weapons\762x39
+
+![wpn_sv98]
+shell_particles	 	        = weapons\762x54
+
+![wpn_wa2000]
+shell_particles	 	        = weapons\762x51

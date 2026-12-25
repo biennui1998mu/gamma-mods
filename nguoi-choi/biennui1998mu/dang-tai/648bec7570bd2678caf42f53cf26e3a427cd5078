@@ -1,0 +1,40 @@
+-- Edited by Sota - improved code, similar items now replace existing ones instead of being removed (if there is space on the belt)
+
+if (not grok_remove_belt_duplicates) then
+	printf("original script not found, patch not activated")
+	return nil
+end
+
+local categories					= grok_remove_belt_duplicates.categories
+local get_artefact_from_container	= grok_remove_belt_duplicates.get_artefact_from_container
+
+function grok_remove_belt_duplicates.set_on_slot(slot_item)
+	
+	local slot_item_id = slot_item:id()
+	local slot_item_sec = slot_item:section()
+	local slot_item_cat = categories[slot_item_sec]
+	
+	-- if these are junk artefact, skip them
+	if (SYS_GetParam(0, slot_item_sec, "kind", "") == "i_arty_junk") then return end
+	
+	local actor = db.actor
+	actor:iterate_belt( function (owner, obj)
+		
+		-- if the artifact fits on the belt, skip them
+		if (obj:id() == slot_item_id) then return end
+		
+		local sec = obj:section()
+		local cat = categories[sec]
+		
+		-- if the artefact is in a container
+		if (SYS_GetParam(0, sec, "kind", "") == "i_arty_cont") then
+			sec = get_artefact_from_container(sec) -- get sec of artefact in container
+			cat = categories[sec] -- get category of artefact in container
+		end
+		
+		-- remove identical or similar artefact from the belt
+		if (sec == slot_item_sec) or cat and slot_item_cat and (cat == slot_item_cat) then
+			actor:move_to_ruck(obj)
+		end
+	end)
+end
