@@ -1,0 +1,12 @@
+![wpn_ump45_custom]
+icons_texture      = ui\ump_icons_kmack
+inv_grid_width     = 4
+inv_grid_height    = 2
+inv_grid_x         = 0
+inv_grid_y         = 0
+
+upgr_icon_path     = ui\ump_icons_kmack
+upgr_icon_x        = 0
+upgr_icon_y        = 200
+upgr_icon_width    = 250
+upgr_icon_height   = 150
