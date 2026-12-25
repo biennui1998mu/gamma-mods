@@ -1,0 +1,12 @@
+[General]
+gameName=stalkeranomaly
+modid=0
+version=1.6.3.0b_1
+newestVersion=
+category="-1,"
+installationFile=UI Rework G.A.M.M.A. Style v1.6.3_beta1.zip
+repository=Nexus
+ignoredVersion=
+url=https://www.moddb.com/mods/stalker-anomaly/addons/ui-rework-gamma-style-by-sota
+hasCustomURL=true
+color=@Variant(\0\0\0\x43\0\xff\xff\0\0\0\0\0\0\0\0)
