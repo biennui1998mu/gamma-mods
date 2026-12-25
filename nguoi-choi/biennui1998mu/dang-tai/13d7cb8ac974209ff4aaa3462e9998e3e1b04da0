@@ -1,0 +1,7 @@
+[arizona1]
+snd = interface\item_usage\energy_drink
+anm = item_arizona1
+cam = itemuse_anm_effects\energy_drink.anm
+tm = 5300
+helm = false
+

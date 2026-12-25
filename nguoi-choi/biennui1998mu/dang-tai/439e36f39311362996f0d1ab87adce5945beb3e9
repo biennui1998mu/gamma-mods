@@ -1,0 +1,618 @@
+--[[
+    PAINTER OF THE ZONE - MCM CONFIGURATION V5.0
+    Defaults customized from user settings
+]]
+
+function on_mcm_load()
+    op = {
+        id = "blood",
+        gr = {
+            -- ================================================================
+            -- TAB 1: GENERAL
+            -- ================================================================
+            {
+                id = "general",
+                sh = true,
+                text = "ui_mcm_blood_general",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_general_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_debug", type = "check", val = 1, def = false },
+                    { id = "enable_npc_on_npc", type = "check", val = 1, def = true },
+                    { id = "particle_debug", type = "check", val = 1, def = false },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 2: WALLMARKS
+            -- ================================================================
+            {
+                id = "wm",
+                sh = true,
+                text = "ui_mcm_blood_wm",
+                gr = {
+                    -- GLOBAL SCALING
+                    { id = "title_global", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wm_global_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "global_size_mult", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.1, def = 1 },
+                    { id = "lifetime", type = "track", val = 2, min = 100, max = 1200, step = 50, def = 300 },
+                    { id = "delay", type = "track", val = 2, min = 0, max = 5, step = 0.1, def = 0 },
+
+                    -- Z-FIGHTING & OFFSET
+                    { id = "title_offset", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wm_offset_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "global_wm_offset", type = "track", val = 2, min = 0.01, max = 5.0, step = 0.01, def = 0.51 },
+                    { id = "culling_enable", type = "check", val = 1, def = false },
+                    { id = "culling_dist", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.01 },
+
+                    -- PHYSICS
+                    { id = "title_physics", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wm_physics_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "gravity", type = "track", val = 2, min = 0.1, max = 9, step = 0.1, def = 3.1 },
+                    { id = "bounce_spread", type = "track", val = 2, min = 0.0, max = 3.0, step = 0.1, def = 0.2 },
+                    { id = "bounce_angle", type = "track", val = 2, min = 0, max = 360, step = 10, def = 360 },
+
+                    -- PERFORMANCE (cross-referenced by dismemb script — do not move)
+                    { id = "title_perf", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wm_perf_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_spatial_cache", type = "check", val = 1, def = true },
+                    { id = "shotgun_lock_enable", type = "check", val = 1, def = true },
+                    { id = "shotgun_lock_duration", type = "track", val = 2, min = 50, max = 500, step = 10, def = 50 },
+
+                    -- DYNAMIC WALLMARKS
+                    { id = "dynamic_wm_enable", type = "check", val = 1, def = true },
+
+                    -- TEXTURES
+                    { id = "title_tex", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wm_tex_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_normal", type = "check", val = 1, def = true },
+                    { id = "enable_drip", type = "check", val = 1, def = true },
+                    { id = "enable_splash", type = "check", val = 1, def = true },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 3: WOUNDS & FLOOR
+            -- ================================================================
+            {
+                id = "wounds",
+                sh = true,
+                text = "ui_mcm_blood_wounds",
+                gr = {
+                    { id = "title_body", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wounds_body_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_exit_wound", type = "check", val = 1, def = true },
+                    { id = "enable_power_overlay", type = "check", val = 1, def = true },
+                    { id = "power_overlay_threshold", type = "track", val = 2, min = 0, max = 100, step = 5, def = 50 },
+                    { id = "wound_ray_offset", type = "track", val = 2, min = 0.25, max = 2.0, step = 0.05, def = 1 },
+                    { id = "overlay_max_size", type = "track", val = 2, min = 0.05, max = 1.0, step = 0.05, def = 0.2 },
+                    { id = "exit_wound_max_size", type = "track", val = 2, min = 0.05, max = 1.0, step = 0.01, def = 0.15 },
+
+                    { id = "title_floor", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wounds_floor_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_floor", type = "check", val = 1, def = true },
+                    { id = "enable_static_size", type = "check", val = 1, def = true },
+                    { id = "size", type = "track", val = 2, min = 0.05, max = 3, step = 0.05, def = 0.7 },
+                    { id = "enable_avoid_wallmark", type = "check", val = 1, def = false },
+
+                    { id = "title_pool", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_wounds_pool_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_pool", type = "check", val = 1, def = false },
+                    { id = "size_pool", type = "track", val = 2, min = 0.05, max = 3, step = 0.05, def = 0.7 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 4: EXIT SPRAY
+            -- ================================================================
+            {
+                id = "spray",
+                sh = true,
+                text = "ui_mcm_blood_spray",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_spray_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "spray_cnt_min", type = "track", val = 2, min = 1, max = 10, step = 1, def = 2 },
+                    { id = "spray_cnt_max", type = "track", val = 2, min = 1, max = 10, step = 1, def = 3 },
+                    { id = "spray_range", type = "track", val = 2, min = 1.0, max = 10.0, step = 0.5, def = 5 },
+                    { id = "spray_spread", type = "track", val = 2, min = 0.1, max = 2.0, step = 0.1, def = 0.3 },
+                    { id = "splatter_cap", type = "track", val = 2, min = 0.5, max = 3.0, step = 0.1, def = 1.4 },
+
+                    { id = "title_cascade", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_spray_cascade_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "cascade_enable", type = "check", val = 1, def = true },
+                    { id = "cascade_chance", type = "track", val = 2, min = 0, max = 100, step = 5, def = 50 },
+                    { id = "cascade_count_min", type = "track", val = 2, min = 1, max = 15, step = 1, def = 5 },
+                    { id = "cascade_count_max", type = "track", val = 2, min = 2, max = 30, step = 1, def = 15 },
+                    { id = "cascade_spread_min", type = "track", val = 2, min = 0.01, max = 1.0, step = 0.01, def = 0.01 },
+                    { id = "cascade_spread_max", type = "track", val = 2, min = 0.01, max = 1.0, step = 0.01, def = 0.25 },
+                    { id = "cascade_range", type = "track", val = 2, min = 0.5, max = 5.0, step = 0.5, def = 3 },
+                    { id = "cascade_size_min", type = "track", val = 2, min = 0.01, max = 0.05, step = 0.01, def = 0.02 },
+                    { id = "cascade_size_max", type = "track", val = 2, min = 0.02, max = 0.1, step = 0.01, def = 0.03 },
+                    { id = "cascade_travel_min", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.05, def = 0.25 },
+                    { id = "cascade_travel_max", type = "track", val = 2, min = 0.5, max = 3.0, step = 0.1, def = 2 },
+                    { id = "cascade_chain_chance", type = "track", val = 2, min = 0, max = 100, step = 5, def = 100 },
+                    { id = "cascade_chain_depth", type = "track", val = 2, min = 1, max = 6, step = 1, def = 6 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 4.5: DEAD BODY
+            -- ================================================================
+            {
+                id = "deadbody",
+                sh = true,
+                text = "ui_mcm_blood_deadbody",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_deadbody_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = true },
+                    { id = "throttle_ms", type = "track", val = 2, min = 0, max = 500, step = 10, def = 100 },
+
+                    { id = "title_systems", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_deadbody_systems_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_spray", type = "check", val = 1, def = true },
+                    { id = "spray_count", type = "track", val = 2, min = 1, max = 6, step = 1, def = 3 },
+                    { id = "spray_range", type = "track", val = 2, min = 1.0, max = 6.0, step = 0.5, def = 2.5 },
+                    { id = "enable_exit_spray", type = "check", val = 1, def = true },
+                    { id = "enable_cascade", type = "check", val = 1, def = true },
+                    { id = "enable_body_trail", type = "check", val = 1, def = true },
+                    { id = "enable_floor", type = "check", val = 1, def = true },
+                    { id = "enable_pool", type = "check", val = 1, def = true },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 5: BLEEDING
+            -- ================================================================
+            {
+                id = "bleeding",
+                sh = true,
+                text = "ui_mcm_blood_bleeding",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bleeding_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "bleed_enable", type = "check", val = 1, def = false },
+                    { id = "bleed_hp_thresh", type = "track", val = 2, min = 0.1, max = 1.0, step = 0.1, def = 0.4 },
+                    { id = "bleed_chance_low", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.05, def = 0.35 },
+                    { id = "bleed_chance_high", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.05, def = 0.05 },
+                    { id = "bleed_dur_base", type = "track", val = 2, min = 5, max = 120, step = 5, def = 30 },
+                    { id = "bleed_rate_fast", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.1 },
+                    { id = "bleed_rate_slow", type = "track", val = 2, min = 0.05, max = 2.0, step = 0.05, def = 0.5 },
+                    { id = "bleed_sz_min", type = "track", val = 2, min = 0.1, max = 1.0, step = 0.05, def = 0.2 },
+                    { id = "bleed_sz_max", type = "track", val = 2, min = 0.1, max = 1.0, step = 0.05, def = 0.4 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 5.5: WALL DRIPS
+            -- ================================================================
+            {
+                id = "walldrip",
+                sh = true,
+                text = "ui_mcm_blood_walldrip",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = true },
+                    { id = "wall_angle_threshold", type = "track", val = 2, min = 5, max = 85, step = 1, def = 85 },
+
+                    { id = "title_trigger", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_trigger_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "accum_threshold", type = "track", val = 2, min = 1, max = 10, step = 1, def = 4 },
+                    { id = "splash_weight", type = "track", val = 2, min = 1, max = 10, step = 1, def = 2 },
+                    { id = "accum_decay", type = "track", val = 2, min = 1.0, max = 15.0, step = 0.5, def = 1 },
+                    { id = "cooldown", type = "track", val = 2, min = 0.5, max = 10.0, step = 0.5, def = 10 },
+                    { id = "defer_delay", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.1, def = 1 },
+
+                    { id = "title_trails", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_trails_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "trail_count_min", type = "track", val = 2, min = 1, max = 6, step = 1, def = 1 },
+                    { id = "trail_count_max", type = "track", val = 2, min = 2, max = 10, step = 1, def = 3 },
+                    { id = "scatter_horizontal", type = "track", val = 2, min = 0.01, max = 0.3, step = 0.01, def = 0.3 },
+                    { id = "scatter_vertical", type = "track", val = 2, min = 0.01, max = 0.2, step = 0.01, def = 0.2 },
+
+                    { id = "title_overlap", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_overlap_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "overlap", type = "track", val = 2, min = 0.0, max = 0.98, step = 0.01, def = 0.5 },
+
+                    { id = "title_size", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_size_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "drip_size_min", type = "track", val = 2, min = 0.005, max = 0.05, step = 0.005, def = 0.015 },
+                    { id = "drip_size_max", type = "track", val = 2, min = 0.01, max = 0.1, step = 0.005, def = 0.035 },
+                    { id = "taper_rate", type = "track", val = 2, min = 0.98, max = 1.0, step = 0.001, def = 0.995 },
+                    { id = "lock_step_min", type = "track", val = 2, min = 3, max = 30, step = 1, def = 8 },
+                    { id = "lock_step_max", type = "track", val = 2, min = 10, max = 80, step = 1, def = 40 },
+
+                    { id = "title_termination", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_termination_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "floor_threshold", type = "track", val = 2, min = 5, max = 85, step = 1, def = 35 },
+                    { id = "angle_threshold", type = "track", val = 2, min = 5, max = 85, step = 1, def = 66 },
+
+                    { id = "title_pool", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_pool_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "pool_enable", type = "check", val = 1, def = true },
+                    { id = "pool_size_min", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.03 },
+                    { id = "pool_size_max", type = "track", val = 2, min = 0.01, max = 1.0, step = 0.01, def = 0.05 },
+                    { id = "pool_grow_rate", type = "track", val = 2, min = 0.001, max = 0.02, step = 0.001, def = 0.001 },
+                    { id = "pool_tick_rate", type = "track", val = 2, min = 0.02, max = 0.15, step = 0.01, def = 0.02 },
+
+
+                    { id = "title_physics", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_walldrip_physics_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "tick_rate", type = "track", val = 2, min = 0.02, max = 0.1, step = 0.005, def = 0.02 },
+                    { id = "velocity_min", type = "track", val = 2, min = 0.0005, max = 0.01, step = 0.0005, def = 0.002 },
+                    { id = "velocity_max", type = "track", val = 2, min = 0.001, max = 0.05, step = 0.001, def = 0.015 },
+                    { id = "gravity_accel", type = "track", val = 2, min = 0.0, max = 0.005, step = 0.0001, def = 0.0003 },
+                    { id = "wander", type = "track", val = 2, min = 0.0, max = 0.5, step = 0.01, def = 0.15 },
+                    { id = "wander_momentum_min", type = "track", val = 2, min = 0.0, max = 0.98, step = 0.01, def = 0.6 },
+                    { id = "wander_momentum_max", type = "track", val = 2, min = 0.0, max = 0.99, step = 0.01, def = 0.95 },
+                    { id = "snap_offset", type = "track", val = 2, min = 0.05, max = 0.5, step = 0.01, def = 0.15 },
+                    { id = "min_spacing_mult", type = "track", val = 2, min = 0.1, max = 1.0, step = 0.05, def = 0.3 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 5.6: BODY WOUND TRAILS
+            -- ================================================================
+            {
+                id = "bodytrail",
+                sh = true,
+                text = "ui_mcm_blood_bodytrail",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bodytrail_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = true },
+                    { id = "duration", type = "track", val = 2, min = 1.0, max = 15.0, step = 0.5, def = 3 },
+                    { id = "max_active", type = "track", val = 2, min = 1, max = 12, step = 1, def = 4 },
+                    { id = "defer_delay", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.1, def = 3 },
+
+                    { id = "title_trails", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bodytrail_trails_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "trail_count_min", type = "track", val = 2, min = 1, max = 4, step = 1, def = 1 },
+                    { id = "trail_count_max", type = "track", val = 2, min = 1, max = 6, step = 1, def = 1 },
+                    { id = "scatter_horizontal", type = "track", val = 2, min = 0.005, max = 0.1, step = 0.005, def = 0.005 },
+                    { id = "scatter_vertical", type = "track", val = 2, min = 0.005, max = 0.1, step = 0.005, def = 0.005 },
+
+                    { id = "title_size", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bodytrail_size_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "drip_size_min", type = "track", val = 2, min = 0.005, max = 0.05, step = 0.005, def = 0.03 },
+                    { id = "drip_size_max", type = "track", val = 2, min = 0.01, max = 0.1, step = 0.005, def = 0.04 },
+                    { id = "overlap", type = "track", val = 2, min = 0.0, max = 0.98, step = 0.01, def = 0.85 },
+                    { id = "taper_rate", type = "track", val = 2, min = 0.95, max = 1.0, step = 0.005, def = 0.95 },
+                    { id = "lock_step_min", type = "track", val = 2, min = 3, max = 20, step = 1, def = 6 },
+                    { id = "lock_step_max", type = "track", val = 2, min = 5, max = 40, step = 1, def = 40 },
+
+                    { id = "title_physics", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bodytrail_physics_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "tick_rate", type = "track", val = 2, min = 0.02, max = 0.1, step = 0.005, def = 0.04 },
+                    { id = "velocity_min", type = "track", val = 2, min = 0.0005, max = 0.01, step = 0.0005, def = 0.004 },
+                    { id = "velocity_max", type = "track", val = 2, min = 0.001, max = 0.03, step = 0.001, def = 0.02 },
+                    { id = "gravity_accel", type = "track", val = 2, min = 0.0, max = 0.003, step = 0.0001, def = 0.0011 },
+                    { id = "wander", type = "track", val = 2, min = 0.0, max = 0.3, step = 0.01, def = 0.03 },
+                    { id = "wander_momentum_min", type = "track", val = 2, min = 0.0, max = 0.98, step = 0.01, def = 0.6 },
+                    { id = "wander_momentum_max", type = "track", val = 2, min = 0.0, max = 0.99, step = 0.01, def = 0.9 },
+                    { id = "snap_offset", type = "track", val = 2, min = 0.05, max = 0.3, step = 0.01, def = 0.15 },
+                    { id = "min_spacing_mult", type = "track", val = 2, min = 0.1, max = 1.0, step = 0.05, def = 0.1 },
+                    { id = "max_steps", type = "track", val = 2, min = 30, max = 300, step = 10, def = 300 },
+
+                    { id = "title_pool", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bodytrail_pool_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "pool_enable", type = "check", val = 1, def = true },
+                    { id = "pool_size_min", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.15 },
+                    { id = "pool_size_max", type = "track", val = 2, min = 0.01, max = 1.0, step = 0.01, def = 0.4 },
+                    { id = "pool_grow_rate", type = "track", val = 2, min = 0.001, max = 0.02, step = 0.001, def = 0.003 },
+                    { id = "pool_tick_rate", type = "track", val = 2, min = 0.02, max = 0.15, step = 0.01, def = 0.04 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 6: ARTERIAL
+            -- ================================================================
+            {
+                id = "arterial",
+                sh = true,
+                text = "ui_mcm_blood_arterial",
+                gr = {
+                    -- FLUID ARTERIAL SYSTEM
+                    { id = "title_fluid", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_arterial_fluid_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "new_arterial_enable", type = "check", val = 1, def = true },
+                    { id = "new_arterial_killing_blow_only", type = "check", val = 1, def = true },
+                    { id = "new_arterial_kb_duration_min", type = "track", val = 2, min = 0.5, max = 5.0, step = 0.5, def = 1 },
+                    { id = "new_arterial_kb_duration_max", type = "track", val = 2, min = 1.0, max = 8.0, step = 0.5, def = 3 },
+                    { id = "new_arterial_kb_tick_rate", type = "track", val = 2, min = 0.01, max = 0.1, step = 0.01, def = 0.01 },
+                    { id = "new_arterial_kb_drop_count", type = "track", val = 2, min = 5, max = 60, step = 5, def = 10 },
+                    { id = "new_arterial_kb_wall_count", type = "track", val = 2, min = 0, max = 30, step = 5, def = 10 },
+                    { id = "new_arterial_kb_spread_min", type = "track", val = 2, min = 0.01, max = 1.0, step = 0.01, def = 0.01 },
+                    { id = "new_arterial_kb_spread_max", type = "track", val = 2, min = 0.01, max = 1.0, step = 0.01, def = 0.05 },
+                    { id = "new_arterial_kb_gravity_min", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.05, def = 1 },
+                    { id = "new_arterial_kb_gravity_max", type = "track", val = 2, min = 0.0, max = 1.5, step = 0.05, def = 1 },
+                    { id = "new_arterial_kb_range", type = "track", val = 2, min = 0.5, max = 10.0, step = 0.5, def = 1.5 },
+                    { id = "new_arterial_kb_size_min", type = "track", val = 2, min = 0.01, max = 0.1, step = 0.01, def = 0.01 },
+                    { id = "new_arterial_kb_size_max", type = "track", val = 2, min = 0.01, max = 0.15, step = 0.01, def = 0.02 },
+                    { id = "new_arterial_kb_chain_chance", type = "track", val = 2, min = 0, max = 100, step = 5, def = 50 },
+                    { id = "new_arterial_kb_chain_depth", type = "track", val = 2, min = 1, max = 8, step = 1, def = 2 },
+                    { id = "new_arterial_kb_spray_angle", type = "track", val = 2, min = 10, max = 170, step = 5, def = 45 },
+                    { id = "new_arterial_hitbox_enable", type = "check", val = 1, def = false },
+                    { id = "new_arterial_hitbox_neck", type = "track", val = 2, min = 0, max = 100, step = 5, def = 100 },
+                    { id = "new_arterial_hitbox_jaw", type = "track", val = 2, min = 0, max = 100, step = 5, def = 75 },
+                    { id = "new_arterial_hitbox_l_upperarm", type = "track", val = 2, min = 0, max = 100, step = 5, def = 40 },
+                    { id = "new_arterial_hitbox_r_upperarm", type = "track", val = 2, min = 0, max = 100, step = 5, def = 40 },
+                    { id = "new_arterial_hitbox_l_thigh", type = "track", val = 2, min = 0, max = 100, step = 5, def = 60 },
+                    { id = "new_arterial_hitbox_r_thigh", type = "track", val = 2, min = 0, max = 100, step = 5, def = 60 },
+                    { id = "new_arterial_pulse_enable", type = "check", val = 1, def = true },
+                    { id = "new_arterial_chance", type = "track", val = 2, min = 0, max = 100, step = 1, def = 35 },
+                    { id = "new_arterial_size_mult", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.1, def = 0.2 },
+                    { id = "new_arterial_flow_rate", type = "track", val = 2, min = 0.01, max = 0.2, step = 0.01, def = 0.05 },
+                    { id = "new_arterial_bpm", type = "track", val = 2, min = 30, max = 200, step = 5, def = 180 },
+
+                    -- FLUID PARTICLES
+                    { id = "desc_fluid_part", type = "desc", text = "ui_mcm_blood_arterial_fluid_part_desc" },
+                    { id = "fluid_particles_enable", type = "check", val = 1, def = true },
+                    { id = "fluid_p_imp_02", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_03", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_10", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_11", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_30", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_31", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_33", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_34", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_19", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_21", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_22", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_24", type = "check", val = 1, def = false },
+                    { id = "fluid_p_imp_27", type = "check", val = 1, def = true },
+                    { id = "fluid_p_imp_28", type = "check", val = 1, def = false },
+                    { id = "fluid_p_n_spl",  type = "check", val = 1, def = false },
+                    { id = "fluid_p_n_spt",  type = "check", val = 1, def = false },
+                    { id = "fluid_p_ex_rnd", type = "check", val = 1, def = false },
+                    { id = "fluid_p_ex_rth", type = "check", val = 1, def = false },
+                    { id = "fluid_p_ex_th",  type = "check", val = 1, def = false },
+                    { id = "fluid_p_w_ex_r", type = "check", val = 1, def = false },
+
+                    -- CLASSIC ARTERIAL SYSTEM
+                    { id = "title_classic", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_arterial_classic_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "arterial_enable", type = "check", val = 1, def = true },
+                    { id = "arterial_duration_min", type = "track", val = 2, min = 1, max = 10, step = 0.5, def = 4 },
+                    { id = "arterial_duration_max", type = "track", val = 2, min = 1, max = 10, step = 0.5, def = 6 },
+                    { id = "arterial_bpm_min", type = "track", val = 2, min = 60, max = 300, step = 10, def = 90 },
+                    { id = "arterial_bpm_max", type = "track", val = 2, min = 60, max = 300, step = 10, def = 180 },
+                    { id = "arterial_delay", type = "track", val = 2, min = 0.0, max = 5.0, step = 0.1, def = 1.5 },
+                    { id = "arterial_ray_range", type = "track", val = 2, min = 1.0, max = 10.0, step = 0.5, def = 3.5 },
+                    { id = "arterial_ray_height", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.05, def = 0.5 },
+                    { id = "arterial_size_mult", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.1, def = 1 },
+                    { id = "desc_art_ray2", type = "desc", text = "ui_mcm_blood_arterial_ray2_desc" },
+                    { id = "arterial_ray2_dist", type = "track", val = 2, min = 1.0, max = 10.0, step = 0.5, def = 1 },
+                    { id = "arterial_ray2_gravity", type = "track", val = 2, min = 0.1, max = 2.0, step = 0.1, def = 0.01 },
+                    { id = "arterial_ray2_offset_fwd", type = "track", val = 2, min = -1.0, max = 1.0, step = 0.05, def = 0.3 },
+                    { id = "desc_art_ray3", type = "desc", text = "ui_mcm_blood_arterial_ray3_desc" },
+                    { id = "arterial_ray3_dist", type = "track", val = 2, min = 1.0, max = 10.0, step = 0.5, def = 3 },
+                    { id = "arterial_ray3_spread", type = "track", val = 2, min = 0.05, max = 1.0, step = 0.05, def = 0.3 },
+                    { id = "arterial_use_splash", type = "check", val = 1, def = true },
+                    { id = "arterial_use_all_normal", type = "check", val = 1, def = true },
+                    { id = "desc_arterial1", type = "desc", text = "ui_mcm_blood_arterial_pos_desc" },
+                    { id = "arterial_offset_fwd", type = "track", val = 2, min = -1.0, max = 1.0, step = 0.1, def = 0 },
+
+                    -- CLASSIC ARTERIAL PARTICLES
+                    { id = "desc_arterial_part", type = "desc", text = "ui_mcm_blood_arterial_part_desc" },
+                    { id = "arterial_particles_enable", type = "check", val = 1, def = true },
+                    { id = "art_p_up_spl", type = "check", val = 1, def = true },
+                    { id = "art_p_tear",   type = "check", val = 1, def = true },
+                    { id = "art_p_burst",  type = "check", val = 1, def = true },
+                    { id = "art_p_gush",   type = "check", val = 1, def = true },
+                    { id = "art_p_back",   type = "check", val = 1, def = true },
+                    { id = "art_p_imp_02", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_03", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_10", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_11", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_30", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_31", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_33", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_34", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_19", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_21", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_22", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_24", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_27", type = "check", val = 1, def = true },
+                    { id = "art_p_imp_28", type = "check", val = 1, def = true },
+                    { id = "art_p_n_spl",  type = "check", val = 1, def = true },
+                    { id = "art_p_n_spt",  type = "check", val = 1, def = true },
+                    { id = "art_p_ex_rnd", type = "check", val = 1, def = true },
+                    { id = "art_p_ex_rth", type = "check", val = 1, def = true },
+                    { id = "art_p_ex_th",  type = "check", val = 1, def = true },
+                    { id = "art_p_w_ex_r", type = "check", val = 1, def = false },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 7: MELEE
+            -- ================================================================
+            {
+                id = "melee",
+                sh = true,
+                text = "ui_mcm_blood_melee",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_melee_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "melee_enable", type = "check", val = 1, def = true },
+                    { id = "melee_ray_count", type = "track", val = 2, min = 1, max = 10, step = 1, def = 3 },
+                    { id = "melee_size_mult", type = "track", val = 2, min = 0.5, max = 3.0, step = 0.1, def = 1 },
+                    { id = "melee_spread", type = "track", val = 2, min = 0.1, max = 2.0, step = 0.1, def = 0.5 },
+                    { id = "melee_angle_min", type = "track", val = 2, min = 0, max = 180, step = 5, def = 45 },
+                    { id = "melee_angle_max", type = "track", val = 2, min = 0, max = 180, step = 5, def = 90 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 8: DISMEMBERMENT
+            -- ================================================================
+            {
+                id = "dismemberment",
+                sh = true,
+                text = "ui_mcm_blood_dismemberment",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_dismemberment_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = false },
+                    { id = "enable_stalker", type = "check", val = 1, def = true },
+                    { id = "threshold_stalker", type = "track", val = 2, min = 0.1, max = 6.0, step = 0.1, def = 3 },
+                    { id = "enable_mutant", type = "check", val = 1, def = true },
+                    { id = "threshold_mutant", type = "track", val = 2, min = 0.1, max = 6.0, step = 0.1, def = 3 },
+                    { id = "enable_bone_removal", type = "check", val = 1, def = true },
+                    { id = "enable_head", type = "check", val = 1, def = false },
+
+                    { id = "title_wm", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_dismemberment_wm_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable_dismemberment", type = "check", val = 1, def = true },
+                    { id = "dismemberment_distance", type = "track", val = 2, min = 1, max = 20, step = 1, def = 3 },
+                    { id = "dismemberment_count", type = "track", val = 2, min = 1, max = 10, step = 1, def = 5 },
+                    { id = "dismemberment_wm_size", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.1, def = 0.5 },
+                    { id = "stump_wm_size", type = "track", val = 2, min = 0.1, max = 3.0, step = 0.05, def = 0.2 },
+                    { id = "stump_wm_offset", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.01, def = 1 },
+
+                    { id = "title_particles", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_dismemberment_particles_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "dism_p_enable", type = "check", val = 1, def = true },
+                    { id = "dism_p_skull", type = "check", val = 1, def = true },
+                    { id = "dism_p_skull_00", type = "check", val = 1, def = true },
+                    { id = "dism_p_skull_01", type = "check", val = 1, def = true },
+                    { id = "dism_p_skull_02", type = "check", val = 1, def = true },
+                    { id = "enable_debug", type = "check", val = 1, def = false },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 9: EXPLOSIVES
+            -- ================================================================
+            {
+                id = "explosives",
+                sh = true,
+                text = "ui_mcm_blood_explosives",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_explosives_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = true },
+                    { id = "ray_count", type = "track", val = 2, min = 1, max = 20, step = 1, def = 10 },
+                    { id = "size_mult", type = "track", val = 2, min = 0.1, max = 5.0, step = 0.1, def = 1.5 },
+                    { id = "spread", type = "track", val = 2, min = 0.5, max = 10.0, step = 0.5, def = 5.5 },
+                    { id = "bounce_angle", type = "track", val = 2, min = 0, max = 360, step = 10, def = 360 },
+                    { id = "enable_ground", type = "check", val = 1, def = true },
+                    { id = "enable_walls", type = "check", val = 1, def = true },
+                    { id = "enable_debug", type = "check", val = 1, def = false },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 9.5: PERFORMANCE BUDGET
+            -- ================================================================
+            {
+                id = "budget",
+                sh = true,
+                text = "ui_mcm_blood_budget",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_budget_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = false },
+                    { id = "max_effect_range", type = "track", val = 2, min = 0, max = 150, step = 5, def = 30 },
+                    { id = "cell_budget", type = "track", val = 2, min = 20, max = 200, step = 10, def = 80 },
+                    { id = "skeleton_budget_mult", type = "track", val = 2, min = 0.2, max = 1.0, step = 0.1, def = 0.2 },
+
+                    { id = "title_culling", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_budget_culling_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "smart_culling_enable", type = "check", val = 1, def = true },
+                    { id = "min_lifetime_mult", type = "track", val = 2, min = 0.05, max = 0.5, step = 0.05, def = 0.5 },
+
+                    { id = "title_lod", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_budget_lod_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "distance_lod_enable", type = "check", val = 1, def = true },
+                    { id = "lod_close_range", type = "track", val = 2, min = 5, max = 25, step = 1, def = 10 },
+                    { id = "lod_mid_range", type = "track", val = 2, min = 10, max = 50, step = 5, def = 15 },
+                    { id = "lod_far_range", type = "track", val = 2, min = 25, max = 100, step = 5, def = 25 },
+                    { id = "lod_mid_skip", type = "track", val = 2, min = 0.0, max = 0.8, step = 0.05, def = 0.3 },
+                    { id = "lod_far_skip", type = "track", val = 2, min = 0.0, max = 0.9, step = 0.05, def = 0.6 },
+                    { id = "lod_mid_size_mult", type = "track", val = 2, min = 0.3, max = 1.0, step = 0.05, def = 0.8 },
+                    { id = "lod_far_size_mult", type = "track", val = 2, min = 0.2, max = 1.0, step = 0.05, def = 0.7 },
+
+                    { id = "title_npc", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_budget_npc_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "npc_reduction_enable", type = "check", val = 1, def = true },
+                    { id = "npc_count_mult", type = "track", val = 2, min = 0.1, max = 1.0, step = 0.1, def = 0.5 },
+                    { id = "npc_size_mult", type = "track", val = 2, min = 0.3, max = 1.0, step = 0.1, def = 0.8 },
+                    { id = "npc_extra_skip_chance", type = "track", val = 2, min = 0.0, max = 0.8, step = 0.05, def = 0.3 },
+                    { id = "npc_skip_wall_drip", type = "check", val = 1, def = true },
+                    { id = "npc_skip_body_trail", type = "check", val = 1, def = true },
+                    { id = "npc_skip_floor", type = "check", val = 1, def = false },
+                    { id = "npc_skip_pool", type = "check", val = 1, def = false },
+                    { id = "npc_skip_exit_wound", type = "check", val = 1, def = false },
+                    { id = "npc_skip_power_overlay", type = "check", val = 1, def = false },
+                    { id = "npc_skip_cascade", type = "check", val = 1, def = true },
+                    { id = "npc_skip_bleeding", type = "check", val = 1, def = true },
+                    { id = "npc_skip_arterial", type = "check", val = 1, def = false },
+
+                    { id = "title_exempt", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_budget_exempt_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "exempt_arterial", type = "check", val = 1, def = true },
+                    { id = "exempt_cascade", type = "check", val = 1, def = true },
+                    { id = "exempt_exit_wound", type = "check", val = 1, def = true },
+                    { id = "exempt_exit_spray", type = "check", val = 1, def = true },
+                    { id = "exempt_wall_drip", type = "check", val = 1, def = true },
+                    { id = "exempt_body_trail", type = "check", val = 1, def = true },
+                    { id = "exempt_floor_wm", type = "check", val = 1, def = true },
+                    { id = "exempt_pool_wm", type = "check", val = 1, def = true },
+                    { id = "exempt_bleeding", type = "check", val = 1, def = true },
+                    { id = "exempt_dead_spray", type = "check", val = 1, def = true },
+                    { id = "exempt_melee", type = "check", val = 1, def = true },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 10: PARTICLES
+            -- ================================================================
+            {
+                id = "particles",
+                sh = true,
+                text = "ui_mcm_blood_particles",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_particles_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = true },
+                    { id = "enable_armor_feedback", type = "check", val = 1, def = true },
+                    { id = "hit_enable", type = "check", val = 1, def = true },
+                    { id = "hit_exclusive", type = "check", val = 1, def = false },
+                    { id = "headshot_enable", type = "check", val = 1, def = true },
+                    { id = "headshot_exclusive", type = "check", val = 1, def = false },
+                    { id = "fingers_enable", type = "check", val = 1, def = true },
+                    { id = "fingers_option", type = "track", val = 2, min = 1, max = 3, step = 1, def = 1 },
+                    { id = "fingers_size_min", type = "track", val = 2, min = 1, max = 10, step = 1, def = 1 },
+                    { id = "fingers_size_max", type = "track", val = 2, min = 1, max = 10, step = 1, def = 3 },
+                    { id = "dismemberment_enable", type = "check", val = 1, def = true },
+                    { id = "limit", type = "check", val = 1, def = false },
+                    { id = "ttl", type = "track", val = 2, min = 0.1, max = 20, step = 0.1, def = 20 },
+                    { id = "buffer_max_size", type = "track", val = 2, min = 2, max = 40, step = 1, def = 40 },
+                    { id = "enable_debug", type = "check", val = 1, def = false },
+                    { id = "debug_distance", type = "track", val = 2, min = 1, max = 40, step = 1, def = 5 },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 11: BULLET TIME
+            -- ================================================================
+            {
+                id = "bullettime",
+                sh = true,
+                text = "ui_mcm_blood_bullettime",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bullettime_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = false },
+                    { id = "time_speed", type = "track", val = 2, min = 0.05, max = 1.0, step = 0.05, def = 0.35 },
+                    { id = "length", type = "track", val = 2, min = 1, max = 20, step = 1, def = 5 },
+                    { id = "trigger_chance", type = "track", val = 2, min = 0.0, max = 1.0, step = 0.05, def = 1 },
+
+                    { id = "title_cougar", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_bullettime_cougar_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "cougar_mode", type = "check", val = 1, def = false },
+                    { id = "cougar_radius", type = "track", val = 2, min = 1, max = 50, step = 1, def = 5 },
+                    { id = "cougar_base_time", type = "track", val = 2, min = 1000, max = 10000, step = 500, def = 3500 },
+                    { id = "cougar_stack_time", type = "track", val = 2, min = 0, max = 5000, step = 100, def = 1200 },
+
+                    { id = "enable_sounds", type = "check", val = 1, def = true },
+                    { id = "enable_screenfx", type = "check", val = 1, def = true },
+                    { id = "enable_screenfx_gravi", type = "check", val = 1, def = true },
+                    { id = "enable_screenfx_brighten", type = "check", val = 1, def = false },
+                    { id = "enable_screenfx_contrast", type = "check", val = 1, def = false },
+                    { id = "enable_screenfx_psychic", type = "check", val = 1, def = false },
+                    { id = "smooth_start", type = "check", val = 1, def = true },
+                    { id = "smooth_start_factor", type = "track", val = 2, min = 0.001, max = 0.5, step = 0.001, def = 0.008 },
+                    { id = "smooth_end", type = "check", val = 1, def = false },
+                    { id = "smooth_end_factor", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.01 },
+                    { id = "enable_debug", type = "check", val = 1, def = false },
+                }
+            },
+
+            -- ================================================================
+            -- TAB 12: KILL CAM
+            -- ================================================================
+            {
+                id = "killcam",
+                sh = true,
+                text = "ui_mcm_blood_killcam",
+                gr = {
+                    { id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_blood_killcam_title", size = { 512, 50 }, spacing = 20 },
+                    { id = "enable", type = "check", val = 1, def = false },
+                    { id = "time_speed", type = "track", val = 2, min = 0.05, max = 1.0, step = 0.05, def = 0.2 },
+                    { id = "length", type = "track", val = 2, min = 0.1, max = 10, step = 0.1, def = 0.6 },
+                    { id = "distance", type = "track", val = 2, min = 1, max = 20, step = 1, def = 5 },
+                    { id = "trigger_range", type = "track", val = 2, min = 1, max = 200, step = 5, def = 5 },
+                    { id = "safemode_distance", type = "track", val = 2, min = 0, max = 100, step = 5, def = 25 },
+                    { id = "gamify", type = "track", val = 2, min = 0, max = 10, step = 1, def = 0 },
+                    { id = "smooth_start", type = "check", val = 1, def = false },
+                    { id = "smooth_start_factor", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.02 },
+                    { id = "smooth_end", type = "check", val = 1, def = false },
+                    { id = "smooth_end_factor", type = "track", val = 2, min = 0.01, max = 0.5, step = 0.01, def = 0.01 },
+                }
+            },
+        }
+    }
+    return op
+end

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="st_energy_drink3">
+		<text>Monster Energy Ultra</text>
+	</string>
+
+	<string id="st_energy_drink3_descr">
+		<text>Sorry for what I said yesterday. I had two white monsters and I let it create a third.\n \n
+		%c[ui_gray_3]PROPERTIES:\n
+		%c[d_blue] • %c[ui_gray_2] drink\n
+		%c[d_blue] • %c[ui_gray_2] imported\n
+		%c[d_blue] • %c[ui_gray_2] high quality\n
+		%c[d_red] • %c[ui_gray_2] unhealthy\n
+		</text>
+	</string>
+</string_table>

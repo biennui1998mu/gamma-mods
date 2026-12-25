@@ -1,0 +1,298 @@
+--[[
+    SHORT_RANGE_BLOOD_BUDGET V1.0
+    Wallmark density optimization module.
+
+    1. HARD BUDGET: Per-area cap — skip new placements when zone is saturated
+    2. SMART CULLING: Reduce lifetime of new wallmarks as area fills up
+    3. DISTANCE LOD: Fewer/smaller wallmarks for kills far from player
+    4. NPC-ON-NPC: Reduced effects when shooter isn't the player
+
+    All blood placement funnels through check_budget() before calling the engine.
+    Main script calls into this — one chokepoint, every system benefits.
+]]
+
+local budget_grid = {}
+local GRID_SIZE = 5.0
+local cleanup_timer = 0
+
+-- ─────────────────────────────────────────────────────────────────────
+-- MCM
+-- ─────────────────────────────────────────────────────────────────────
+
+function get_config(key, def)
+    if ui_mcm then
+        local val = ui_mcm.get("blood/budget/" .. key)
+        if val ~= nil then return val end
+    end
+    if short_range_blood_lookup then
+        local lk = short_range_blood_lookup.lookup()
+        if lk then
+            local val = lk:setting("budget/" .. key)
+            if val ~= nil then return val end
+        end
+    end
+    return def
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- NPC-ON-NPC HELPERS
+-- ─────────────────────────────────────────────────────────────────────
+
+function is_player_shot(s_hit)
+    if not s_hit or not s_hit.draftsman then return false end
+    return s_hit.draftsman:id() == db.actor:id()
+end
+
+-- Check if a system is exempt from all budget controls
+function is_exempt(system_name)
+    if not system_name or system_name == "" then return false end
+    return get_config("exempt_" .. system_name, false)
+end
+
+-- Gate expensive systems entirely for NPC-on-NPC
+function should_skip_system(system_name, player_shot)
+    if player_shot then return false end
+    if is_exempt(system_name) then return false end
+    if not get_config("npc_reduction_enable", true) then return false end
+
+    local skip_map = {
+        wall_drip       = get_config("npc_skip_wall_drip", true),
+        body_trail      = get_config("npc_skip_body_trail", true),
+        floor_wm        = get_config("npc_skip_floor", true),
+        pool_wm         = get_config("npc_skip_pool", true),
+        exit_wound      = get_config("npc_skip_exit_wound", false),
+        power_overlay   = get_config("npc_skip_power_overlay", false),
+        cascade         = get_config("npc_skip_cascade", true),
+        bleeding        = get_config("npc_skip_bleeding", true),
+        arterial        = get_config("npc_skip_arterial", false),
+    }
+
+    return skip_map[system_name] or false
+end
+
+-- Count multiplier for NPC-on-NPC (spray count, cascade count, etc.)
+function get_npc_count_mult(player_shot)
+    if player_shot then return 1.0 end
+    if not get_config("npc_reduction_enable", true) then return 1.0 end
+    return get_config("npc_count_mult", 0.5)
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- SPATIAL GRID
+-- ─────────────────────────────────────────────────────────────────────
+
+local function grid_key(pos)
+    return math.floor(pos.x / GRID_SIZE) .. "_"
+        .. math.floor(pos.y / GRID_SIZE) .. "_"
+        .. math.floor(pos.z / GRID_SIZE)
+end
+
+local function get_cell(pos)
+    local key = grid_key(pos)
+    if not budget_grid[key] then
+        budget_grid[key] = { count = 0, stamps = {} }
+    end
+    return budget_grid[key], key
+end
+
+local function purge_cell(cell, now)
+    local live = {}
+    for i = 1, #cell.stamps do
+        if cell.stamps[i] > now then
+            live[#live + 1] = cell.stamps[i]
+        end
+    end
+    cell.stamps = live
+    cell.count = #live
+end
+
+local function cleanup_all()
+    local now = time_global()
+    local dead_keys = {}
+    for key, cell in pairs(budget_grid) do
+        purge_cell(cell, now)
+        if cell.count == 0 then
+            dead_keys[#dead_keys + 1] = key
+        end
+    end
+    for i = 1, #dead_keys do
+        budget_grid[dead_keys[i]] = nil
+    end
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- DISTANCE LOD
+-- ─────────────────────────────────────────────────────────────────────
+
+local function get_distance_lod(pos)
+    if not get_config("distance_lod_enable", true) then
+        return 0, 1.0
+    end
+
+    local actor = db.actor
+    if not actor then return 0, 1.0 end
+
+    local dist = actor:position():distance_to(pos)
+
+    local close_range = get_config("lod_close_range", 10)
+    local mid_range   = get_config("lod_mid_range", 15)
+    local far_range   = get_config("lod_far_range", 25)
+    local mid_skip    = get_config("lod_mid_skip", 0.3)
+    local far_skip    = get_config("lod_far_skip", 0.6)
+    local mid_size    = get_config("lod_mid_size_mult", 0.8)
+    local far_size    = get_config("lod_far_size_mult", 0.7)
+
+    if dist <= close_range then
+        return 0, 1.0
+    elseif dist <= mid_range then
+        local t = (dist - close_range) / (mid_range - close_range)
+        return mid_skip * t, 1.0 - (1.0 - mid_size) * t
+    elseif dist <= far_range then
+        local t = (dist - mid_range) / (far_range - mid_range)
+        return mid_skip + (far_skip - mid_skip) * t, mid_size - (mid_size - far_size) * t
+    else
+        return far_skip, far_size
+    end
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- SMART CULLING
+-- ─────────────────────────────────────────────────────────────────────
+
+local function get_adjusted_lifetime(cell, base_lifetime)
+    if not get_config("smart_culling_enable", true) then
+        return base_lifetime
+    end
+
+    local budget = get_config("cell_budget", 50)
+    local ratio = cell.count / math.max(budget, 1)
+
+    if ratio < 0.5 then
+        return base_lifetime
+    elseif ratio < 0.75 then
+        local t = (ratio - 0.5) / 0.25
+        return base_lifetime * (1.0 - 0.4 * t)
+    elseif ratio < 0.9 then
+        local t = (ratio - 0.75) / 0.15
+        return base_lifetime * (0.6 - 0.3 * t)
+    else
+        return base_lifetime * get_config("min_lifetime_mult", 0.5)
+    end
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- PUBLIC: check_budget(pos, size, lifetime, player_shot)
+-- Returns: allowed, adjusted_size, adjusted_lifetime
+-- ─────────────────────────────────────────────────────────────────────
+
+function check_budget(pos, size, lifetime, player_shot, system_name)
+    if not get_config("enable", true) then
+        return true, size, lifetime
+    end
+    if system_name and is_exempt(system_name) then
+        return true, size, lifetime
+    end
+    if not pos then return true, size, lifetime end
+
+    local now = time_global()
+
+    if now > cleanup_timer then
+        cleanup_timer = now + 5000
+        cleanup_all()
+    end
+
+    local cell, key = get_cell(pos)
+    purge_cell(cell, now)
+
+    -- Distance LOD
+    local skip_chance, size_mult = get_distance_lod(pos)
+
+    -- NPC-on-NPC: boost skip chance, reduce size
+    if not player_shot and get_config("npc_reduction_enable", true) then
+        skip_chance = math.min(skip_chance + get_config("npc_extra_skip_chance", 0.3), 0.9)
+        size_mult = size_mult * get_config("npc_size_mult", 0.8)
+    end
+
+    if skip_chance > 0 and math.random() < skip_chance then
+        return false, 0, 0
+    end
+
+    -- Hard budget
+    local budget = get_config("cell_budget", 50)
+    if cell.count >= budget then
+        return false, 0, 0
+    end
+
+    -- Smart culling
+    local adj_lifetime = get_adjusted_lifetime(cell, lifetime)
+    local adj_size = size * size_mult
+
+    cell.count = cell.count + 1
+    cell.stamps[#cell.stamps + 1] = now + (adj_lifetime * 1000)
+
+    return true, adj_size, adj_lifetime
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- PUBLIC: check_budget_skeleton(pos, size, lifetime, player_shot)
+-- Tighter budget for skeleton wallmarks
+-- ─────────────────────────────────────────────────────────────────────
+
+function check_budget_skeleton(pos, size, lifetime, player_shot, system_name)
+    if not get_config("enable", true) then
+        return true, size, lifetime
+    end
+    if system_name and is_exempt(system_name) then
+        return true, size, lifetime
+    end
+    if not pos then return true, size, lifetime end
+
+    local now = time_global()
+    local cell, key = get_cell(pos)
+    purge_cell(cell, now)
+
+    local skip_chance, size_mult = get_distance_lod(pos)
+
+    if not player_shot and get_config("npc_reduction_enable", true) then
+        skip_chance = math.min(skip_chance + get_config("npc_extra_skip_chance", 0.3), 0.9)
+        size_mult = size_mult * get_config("npc_size_mult", 0.8)
+    end
+
+    if skip_chance > 0 and math.random() < skip_chance then
+        return false, 0, 0
+    end
+
+    local skel_mult = get_config("skeleton_budget_mult", 0.5)
+    local budget = math.floor(get_config("cell_budget", 50) * skel_mult)
+
+    if cell.count >= budget then
+        return false, 0, 0
+    end
+
+    local adj_lifetime = get_adjusted_lifetime(cell, lifetime)
+    local adj_size = size * size_mult
+
+    cell.count = cell.count + 1
+    cell.stamps[#cell.stamps + 1] = now + (adj_lifetime * 1000)
+
+    return true, adj_size, adj_lifetime
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- PUBLIC: get_stats() / reset()
+-- ─────────────────────────────────────────────────────────────────────
+
+function get_stats()
+    local total = 0
+    local cells = 0
+    for key, cell in pairs(budget_grid) do
+        total = total + cell.count
+        cells = cells + 1
+    end
+    return total, cells
+end
+
+function reset()
+    budget_grid = {}
+    cleanup_timer = 0
+end
