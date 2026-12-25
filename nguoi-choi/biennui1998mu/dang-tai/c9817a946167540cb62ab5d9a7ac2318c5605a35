@@ -1,0 +1,10 @@
+; Name only. Pairs attach here. Body phys = engine ctor defaults.
+@[creatures\foot_mid]
+@[creatures\paw_mid]
+@[creatures\hoof_mid]
+@[creatures\claw_mid]
+@[creatures\foot_large]
+@[creatures\paw_small]
+@[creatures\claw_small]
+@[creatures\claw_large]
+@[creatures\foot_huge]

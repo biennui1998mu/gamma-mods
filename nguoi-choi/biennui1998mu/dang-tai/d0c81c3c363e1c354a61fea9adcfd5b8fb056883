@@ -1,0 +1,222 @@
+--[[
+	Debug MCM vitals keys (always-on, DOGMA → Debug).
+
+	Hold (smooth climb): radiation, bleed, main HP.
+	Press (+/-1 BHS): each limb.
+]]
+
+local DEBUG_MOD = "dogma/debug"
+
+-- Hardcoded climb rates for the useful 0-1 (or mSv) scales.
+local RAD_MSV_PER_SEC = 200
+local RAD_UNIT_PER_SEC = RAD_MSV_PER_SEC / (10000 * 0.387)
+local BLEED_PER_SEC = 0.25
+local HP_PER_SEC = 0.25
+local MAX_DT = 0.05
+
+local LIMBS = { "head", "torso", "leftarm", "rightarm", "leftleg", "rightleg" }
+
+local keys = {
+	inc_radiation = nil,
+	dec_radiation = nil,
+	inc_bleed = nil,
+	dec_bleed = nil,
+	inc_health = nil,
+	dec_health = nil,
+	limb_inc = {},
+	limb_dec = {},
+}
+
+local last_tg = nil
+
+local function clamp(v, lo, hi)
+	if v < lo then
+		return lo
+	end
+	if v > hi then
+		return hi
+	end
+	return v
+end
+
+local function key_down(dik)
+	return dik and dik >= 0 and dogma.input.is_key_down(dik)
+end
+
+local function key_pressed(dik)
+	return dik and dik >= 0 and dogma.input.is_key_pressed(dik)
+end
+
+local function hold_signed(inc_dik, dec_dik, rate, dt)
+	local d = 0
+	if key_down(inc_dik) then
+		d = d + rate * dt
+	end
+	if key_down(dec_dik) then
+		d = d - rate * dt
+	end
+	return d
+end
+
+local function save_limb(limb, health, timedhp)
+	if not (utils_obj and utils_obj.save_var and db.actor) then
+		return
+	end
+	utils_obj.save_var(db.actor, "health." .. limb, health[limb])
+	utils_obj.save_var(db.actor, "timedhp." .. limb, timedhp[limb])
+end
+
+local function adjust_limb(limb, delta)
+	local health, timedhp, maxhp = dogma.status.bhs()
+	if not health then
+		return
+	end
+	local hp = tonumber(health[limb])
+	local max = tonumber(maxhp[limb])
+	local temp = tonumber(timedhp[limb]) or 0
+	if hp == nil or max == nil or max <= 0 then
+		return
+	end
+	local new_hp = clamp(hp + delta, 0, max)
+	if new_hp == hp then
+		return
+	end
+	if new_hp < temp then
+		timedhp[limb] = new_hp
+	end
+	health[limb] = new_hp
+	save_limb(limb, health, timedhp)
+end
+
+local function adjust_bleeding(actor, delta)
+	if delta == 0 then
+		return
+	end
+
+	if delta > 0 and actor.cast_Actor and hit and hit.wound then
+		local cond = actor:cast_Actor():conditions()
+		if cond and cond.AddWound then
+			local power = delta
+			if power < 0.01 then
+				power = 0.01
+			end
+			-- GAMMA bleed level comes from wounds; plain assignment does not raise it.
+			cond:AddWound(power, hit.wound, 0)
+			return
+		end
+	end
+
+	-- Decrease (or AddWound unavailable): SetBleeding via property.
+	actor.bleeding = clamp((actor.bleeding or 0) + delta, 0, 2)
+end
+
+-- Prefer MCM bind; legacy grain_* rad ids; then dogma_debug_conf DEFAULTS (dev fallbacks).
+local function read_key(id, legacy_id)
+	local dik = dogma.mcm.key(DEBUG_MOD, id)
+	if dik then
+		return dik
+	end
+	if legacy_id and ui_mcm and ui_mcm.get then
+		local ok, value = pcall(ui_mcm.get, DEBUG_MOD .. "/" .. legacy_id)
+		if ok then
+			value = tonumber(value)
+			if value ~= nil and value >= 0 then
+				return value
+			end
+		end
+	end
+	local defaults = _G.dogma_debug_conf and _G.dogma_debug_conf.DEFAULTS
+	local fallback = defaults and tonumber(defaults[id])
+	if fallback ~= nil and fallback >= 0 then
+		return fallback
+	end
+	return nil
+end
+
+local function refresh_keys()
+	keys.inc_radiation = read_key("inc_radiation_key", "grain_add_radiation_key")
+	keys.dec_radiation = read_key("dec_radiation_key", "grain_clear_radiation_key")
+	keys.inc_bleed = read_key("inc_bleed_key")
+	keys.dec_bleed = read_key("dec_bleed_key")
+	keys.inc_health = read_key("inc_health_key")
+	keys.dec_health = read_key("dec_health_key")
+	for i = 1, #LIMBS do
+		local limb = LIMBS[i]
+		keys.limb_inc[limb] = read_key("inc_limb_" .. limb .. "_key")
+		keys.limb_dec[limb] = read_key("dec_limb_" .. limb .. "_key")
+	end
+end
+
+local function on_option_change()
+	refresh_keys()
+end
+
+local function poll_limb_keys()
+	for i = 1, #LIMBS do
+		local limb = LIMBS[i]
+		if key_pressed(keys.limb_inc[limb]) then
+			adjust_limb(limb, 1)
+			return
+		end
+		if key_pressed(keys.limb_dec[limb]) then
+			adjust_limb(limb, -1)
+			return
+		end
+	end
+end
+
+local function actor_on_update()
+	local actor = db.actor
+	if not (actor and actor:alive()) then
+		last_tg = nil
+		return
+	end
+
+	poll_limb_keys()
+
+	local now = time_global()
+	local dt = 0
+	if last_tg then
+		dt = (now - last_tg) / 1000
+		if dt > MAX_DT then
+			dt = MAX_DT
+		end
+	end
+	last_tg = now
+	if dt <= 0 then
+		return
+	end
+
+	local d_rad = hold_signed(keys.inc_radiation, keys.dec_radiation, RAD_UNIT_PER_SEC, dt)
+	if d_rad ~= 0 then
+		actor.radiation = clamp((actor.radiation or 0) + d_rad, 0, 1)
+	end
+
+	local d_bleed = hold_signed(keys.inc_bleed, keys.dec_bleed, BLEED_PER_SEC, dt)
+	if d_bleed ~= 0 then
+		adjust_bleeding(actor, d_bleed)
+	end
+
+	local d_hp = hold_signed(keys.inc_health, keys.dec_health, HP_PER_SEC, dt)
+	if d_hp ~= 0 then
+		local cur = actor.health or 0
+		local target = clamp(cur + d_hp, 0, 1)
+		local delta = target - cur
+		if delta ~= 0 then
+			if actor.change_health then
+				actor:change_health(delta)
+			else
+				actor.health = target
+			end
+		end
+	end
+end
+
+function on_game_start()
+	dogma.load(DEBUG_MOD)
+	RegisterScriptCallback("on_option_change", on_option_change)
+	RegisterScriptCallback("mcm_option_change", on_option_change)
+	RegisterScriptCallback("on_game_load", refresh_keys)
+	RegisterScriptCallback("actor_on_update", actor_on_update)
+	refresh_keys()
+end

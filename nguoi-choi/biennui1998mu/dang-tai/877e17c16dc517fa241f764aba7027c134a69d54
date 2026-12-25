@@ -1,0 +1,348 @@
+local POLICY_SECTION = "black_market_trader_profiles"
+local PRICE_SECTION = "black_market_price_settings"
+local PARTS_SECTION = "black_market_part_conditions"
+local SELL_MULT_FIELD = "black_market_sell_mult"
+local DEFAULT_PRISTINE_CONDITION = 99
+
+local DEFAULT_SELL_MULTIPLIERS = {
+	[1] = 2.0,
+	[2] = 2.5,
+	[3] = 3.0,
+}
+
+local VALID_FAMILIES = {
+	warsaw = true,
+	nato = true,
+	any = true,
+}
+
+local active_policy = nil
+local ui_hooks_installed = false
+local original_check_trade_mode = nil
+local original_is_tradable = nil
+local original_get_cell_cost = nil
+
+local function trim(value)
+	if not value then
+		return nil
+	end
+
+	return string.match(value, "^%s*(.-)%s*$")
+end
+
+local function normalize_profile(profile)
+	profile = profile and string.lower(profile) or nil
+	if not profile then
+		return nil
+	end
+
+	profile = string.gsub(profile, "/", "\\")
+	profile = string.match(profile, "([^\\]+)$") or profile
+	return string.gsub(profile, "%.ltx$", "")
+end
+
+local function parse_policy(value, profile)
+	if not value then
+		return nil
+	end
+
+	local family, rank_value = string.match(value, "^%s*([^,]+)%s*,%s*([^,]+)%s*$")
+	family = family and string.lower(trim(family)) or nil
+	local rank = tonumber(trim(rank_value))
+
+	if not (family and VALID_FAMILIES[family] and rank
+	and rank == math.floor(rank) and rank >= 1 and rank <= 3) then
+		printe("[BLACK MARKET] Invalid trader policy profile=%s value=%s",
+			tostring(profile), tostring(value))
+		return nil
+	end
+
+	return {
+		profile = profile,
+		family = family,
+		rank = rank,
+	}
+end
+
+function get_policy_for_profile(profile)
+	local key = normalize_profile(profile)
+	if not (key and ini_sys:section_exist(POLICY_SECTION)) then
+		return nil
+	end
+
+	return parse_policy(ini_sys:r_string_ex(POLICY_SECTION, key), key)
+end
+
+function get_policy_for_trader(trader)
+	if not (trader and trade_manager and trade_manager.get_trade_profile) then
+		return nil
+	end
+
+	local profile = trade_manager.get_trade_profile(trader:id(), "cfg_ltx")
+	return get_policy_for_profile(profile)
+end
+
+local function weapon_matches_policy(data, policy)
+	if not (data and policy)
+	or (data.rank ~= policy.rank and data.rank ~= policy.rank - 1) then
+		return false
+	end
+
+	return policy.family == "any" or data.family == "any"
+		or data.family == policy.family
+end
+
+local function weapon_matches_exact_policy(data, policy)
+	if not (data and policy) or data.rank ~= policy.rank then
+		return false
+	end
+
+	return policy.family == "any" or data.family == "any"
+		or data.family == policy.family
+end
+
+function weapon_matches_stock_policy(data, policy)
+	return weapon_matches_exact_policy(data, policy)
+end
+
+local function get_trade_decision(obj, profile)
+	if not (active_policy and obj and profile
+	and (profile.mode == 1 or profile.mode == 2)
+	and black_market_core and black_market_core.get_weapon_data) then
+		return nil
+	end
+
+	local section = obj:section()
+	local data = black_market_core.get_weapon_data(section)
+	if not data then
+		return nil
+	end
+
+	if SYS_GetParam(1, section, "quest_item")
+	or SYS_GetParam(1, section, "can_trade") == false
+	or (obj:cost() or 0) <= 0 then
+		return false, profile.mode == 2 and 3 or 1
+	end
+
+	if profile.mode == 1 then
+		local condition = obj:condition() or 1
+		if profile.cond_factor and condition < profile.cond_factor then
+			return false, 2
+		end
+
+		return weapon_matches_policy(data, active_policy), 1
+	end
+
+	return weapon_matches_exact_policy(data, active_policy), 3
+end
+
+local function get_black_market_sell_multiplier(obj)
+	if not (obj and black_market_core and black_market_core.get_weapon_data) then
+		return 1
+	end
+
+	local section = obj:section()
+	local override = tonumber(ini_sys:r_string_ex(section, SELL_MULT_FIELD))
+	if override and override > 0 then
+		return override
+	end
+
+	local data = black_market_core.get_weapon_data(section)
+	local rank = data and tonumber(data.rank) or nil
+	local configured = rank and ini_sys:section_exist(PRICE_SECTION)
+		and tonumber(ini_sys:r_string_ex(PRICE_SECTION, "rank_" .. tostring(rank) .. "_sell_mult")) or nil
+	if configured and configured > 0 then
+		return configured
+	end
+
+	return rank and DEFAULT_SELL_MULTIPLIERS[rank] or 1
+end
+
+local function get_pristine_condition()
+	local configured = ini_sys:section_exist(PARTS_SECTION)
+		and tonumber(ini_sys:r_string_ex(PARTS_SECTION, "pristine_condition")) or nil
+	configured = math.floor(configured or DEFAULT_PRISTINE_CONDITION)
+	return math.max(1, math.min(99, configured))
+end
+
+local function get_part_condition_multiplier(obj)
+	if not (obj and item_parts and item_parts.get_parts_con
+	and itms_manager and itms_manager.ini_parts) then
+		return 1
+	end
+
+	local section = obj:section()
+	local base_section = ini_sys:r_string_ex(section, "parent_section") or section
+	local parts_value = itms_manager.ini_parts:r_string_ex("con_parts_list", base_section)
+	if not parts_value or parts_value == "" then
+		return 1
+	end
+
+	local conditions = item_parts.get_parts_con(obj)
+	if not conditions then
+		conditions = item_parts.get_parts_con(obj, nil, true)
+	end
+	if not conditions then
+		return 1
+	end
+
+	local total = 0
+	local count = 0
+	local all_pristine = true
+	local pristine_condition = get_pristine_condition()
+	local part_sections = str_explode(parts_value, ",")
+	for _, part_section in ipairs(part_sections) do
+		part_section = trim(part_section)
+		local condition = part_section and tonumber(conditions[part_section]) or nil
+		if not condition then
+			return 1
+		end
+
+		total = total + condition
+		count = count + 1
+		if condition < pristine_condition then
+			all_pristine = false
+		end
+	end
+
+	if count == 0 or count ~= #part_sections or all_pristine then
+		return 1
+	end
+	return math.max(0, math.min(1, (total / count) / 100))
+end
+
+local function get_black_market_cost(obj, profile)
+	local cost = utils_item.get_item_cost(obj, profile)
+	if type(cost) ~= "number" then
+		local condition = obj:condition() or 1
+		local exponent = tonumber(profile.cond_exponent) or 0.75
+		local discount = tonumber(profile.discount) or 1
+		cost = obj:cost() * discount
+			* math.pow(condition * 0.9 + 0.1, exponent > 0 and exponent or 0.75)
+
+		local result = {}
+		SendScriptCallback("on_get_item_cost", "condition_based", obj, profile, cost, result)
+		cost = tonumber(result.new_cost) or cost
+	end
+
+	if profile.mode == 2 then
+		cost = cost * get_black_market_sell_multiplier(obj)
+			* get_part_condition_multiplier(obj)
+	end
+	return math.floor(cost)
+end
+
+local function check_trade_mode(self, obj, section)
+	local decision, status = get_trade_decision(obj, self.container.trade_profile)
+	if decision == nil then
+		return original_check_trade_mode(self, obj, section)
+	end
+
+	self.flags.value = nil
+	self.flags.value_str = nil
+	self.flags.note = nil
+	self.flags.no_trade = nil
+	self.flags.note_str = nil
+
+	if decision then
+		local cost = math.floor(get_black_market_cost(obj, self.container.trade_profile))
+		self.flags.value = cost
+		self.flags.value_str = game.translate_string("st_base_cost") .. ": " .. cost .. " RU"
+	elseif status == 3 then
+		return true
+	else
+		self.flags.note = status
+		self.flags.no_trade = true
+		self.flags.note_str = game.translate_string("st_no_trade_tip_" .. status)
+	end
+
+	return false
+end
+
+
+local function is_tradable(self, obj)
+	local decision = get_trade_decision(obj, self.trade_profile)
+	if decision == nil then
+		return original_is_tradable(self, obj)
+	end
+
+	local cell = obj and self:GetCell_ID(obj:id())
+	return decision and cell and cell:IsShown() or false
+end
+
+local function get_cell_cost(self, cell)
+	if not (cell and cell:IsShown() and self.trade_profile and active_policy) then
+		return original_get_cell_cost(self, cell)
+	end
+
+	local ids = {[cell.ID] = true}
+	if cell:HasChild() then
+		for id in pairs(cell.childs) do
+			ids[id] = true
+		end
+	end
+
+	local total = 0
+	for id in pairs(ids) do
+		local obj = level.object_by_id(id)
+		if obj then
+			local decision = get_trade_decision(obj, self.trade_profile)
+			if decision == true then
+				total = total + get_black_market_cost(obj, self.trade_profile)
+			elseif decision == nil and utils_item.get_item_trade_status(obj, self.trade_profile) == 4 then
+				total = total + utils_item.get_item_cost(obj, self.trade_profile)
+			end
+		end
+	end
+
+	return total
+end
+
+local function install_ui_hooks()
+	if ui_hooks_installed or not (utils_ui and utils_ui.UICellItem
+	and utils_ui.UICellContainer) then
+		return
+	end
+
+	original_check_trade_mode = utils_ui.UICellItem.Check_TradeMode
+	original_is_tradable = utils_ui.UICellContainer.IsTradable
+	original_get_cell_cost = utils_ui.UICellContainer.GetCellCost
+	utils_ui.UICellItem.Check_TradeMode = check_trade_mode
+	utils_ui.UICellContainer.IsTradable = is_tradable
+	utils_ui.UICellContainer.GetCellCost = get_cell_cost
+	ui_hooks_installed = true
+end
+
+local function on_before_init_mode(mode, flags, trader)
+	install_ui_hooks()
+	active_policy = nil
+
+	if mode ~= "trade" or not trader then
+		return
+	end
+
+	active_policy = get_policy_for_trader(trader)
+end
+
+local function on_trade_closed()
+	active_policy = nil
+end
+
+function print_active_trade_policy()
+	local trader = get_speaker and get_speaker(true, true) or nil
+	local policy = get_policy_for_trader(trader)
+
+	if policy then
+		printf("[BLACK MARKET] trader=%s profile=%s buy_family=%s buy_rank=%s",
+			trader:name(), policy.profile, policy.family, policy.rank)
+	else
+		printf("[BLACK MARKET] No active configured trader policy.")
+	end
+end
+
+function on_game_start()
+	active_policy = nil
+	install_ui_hooks()
+	RegisterScriptCallback("ActorMenu_on_before_init_mode", on_before_init_mode)
+	RegisterScriptCallback("ActorMenu_on_trade_closed", on_trade_closed)
+end

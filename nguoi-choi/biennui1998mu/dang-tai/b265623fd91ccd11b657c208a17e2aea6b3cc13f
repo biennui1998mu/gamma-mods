@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_aez_alerts"><text>AEZ Better Alerts</text></string>
+	<string id="ui_mcm_aez_alerts_enabled"><text>Upgrade all alert icons</text></string>
+	<string id="ui_mcm_aez_alerts_enabled_desc"><text>Every bottom-left alert icon fills up with its value and gets a label underneath, e.g. Doi (48%), Hoi mau (45s).</text></string>
+	<string id="ui_mcm_aez_alerts_fill"><text>Fill icon by percentage</text></string>
+	<string id="ui_mcm_aez_alerts_label"><text>Show label under icon, e.g. Doi (48%)</text></string>
+	<string id="ui_mcm_aez_alerts_english"><text>English labels (Hunger, Thirst, Heal...)</text></string>
+</string_table>

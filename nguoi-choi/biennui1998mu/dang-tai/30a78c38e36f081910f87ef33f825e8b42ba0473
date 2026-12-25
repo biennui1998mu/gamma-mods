@@ -1,0 +1,12 @@
+; Fix crash: "Can't find variable item_visual in [wpn_pm_actor_pm_upgr_kit_hud]"
+; Mod 461 (GIMP) makes wpn_pm_actor_pm_upgr_kit_hud and wpn_pm_pm_upgr_kit_hud inherit from
+; wpn_pm_sk1_pm_upgr_kit_hud, but no mod defines that section. Define it here, pointing at the
+; working PM upgrade-kit HUD, and give both child sections their visual explicitly.
+
+[wpn_pm_sk1_pm_upgr_kit_hud]:wpn_pm_custom_pm_upgr_kit_hud
+
+![wpn_pm_actor_pm_upgr_kit_hud]
+item_visual = anomaly_weapons\wpn_pm\wpn_pm_upgr_kit_hud.ogf
+
+![wpn_pm_pm_upgr_kit_hud]
+item_visual = anomaly_weapons\wpn_pm\wpn_pm_upgr_kit_hud.ogf

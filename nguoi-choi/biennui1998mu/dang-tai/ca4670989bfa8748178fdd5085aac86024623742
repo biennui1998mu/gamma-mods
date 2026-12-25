@@ -1,0 +1,572 @@
+;===========================================================
+; nato rank 1
+;===========================================================
+
+;--------------------------------------------
+; supply level 2
+;--------------------------------------------
+![wpn_beretta]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_m45a1]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_colt1911_n]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_walther_p99]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_sig226]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_glock]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_sig220_n]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_k98]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 2
+;black_market_stock_chance = 0.15
+
+
+;--------------------------------------------
+; supply level 3
+;--------------------------------------------
+![wpn_protecta]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_remington870]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_ithacam37_trench]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_ithacam37_stakeout_20x70]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_winchester1873]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_thompson_1921]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_thompson_m1a1]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_mac10]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+
+;--------------------------------------------
+; supply level 4
+;--------------------------------------------
+![wpn_adar2_15]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_uzi_micro]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+
+;--------------------------------------------
+; supply level 5
+;--------------------------------------------
+![wpn_remington700]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_aug]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_g36v_rwap]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_fn2000_nimble]
+black_market_family = nato
+black_market_rank   = 1
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+
+;===========================================================
+; nato rank 2
+;===========================================================
+
+;--------------------------------------------
+; supply level 2
+;--------------------------------------------
+![wpn_glock17_m1]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_walther_p99]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_glock_modern]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_beretta_camo]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_usp_tac_45]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_fnx45_custom]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_fnx45_custom]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_fnp45]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_spas12]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+;black_market_stock_chance = 0.15
+
+![wpn_mossberg590_rail]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+;black_market_stock_chance = 0.15
+
+![wpn_k98_mod]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 2
+;black_market_stock_chance = 0.15
+
+
+;--------------------------------------------
+; supply level 3
+;--------------------------------------------
+![wpn_mp5]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_uzi]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_udp9]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_p90_gs]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_k98_mod]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_mp7]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_aug_freedom]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_xm4]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+
+;--------------------------------------------
+; supply level 4
+;--------------------------------------------
+![wpn_fal_aus]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_ak101]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_l85_m2]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_benelli_m1014]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_sig550]
+bblack_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_desert_eagle]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 4
+;black_market_stock_chance = 0.25
+
+
+;--------------------------------------------
+; supply level 5
+;--------------------------------------------
+![wpn_m4a1_siber]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_aug_merc]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_m249]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_g36ka4_rwap]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_ace52]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_steyr_scout_big]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_remington700_magpul_pro]
+black_market_family = nato
+black_market_rank   = 2
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+
+
+;===========================================================
+; nato rank 3
+;===========================================================
+
+;--------------------------------------------
+; supply level 2
+;--------------------------------------------
+![wpn_colt1911_custom]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_colt1911_camo]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_fn57]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_fnx45_custom]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_korth_custom]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+black_market_stock_chance = 0.3
+
+![wpn_mp9]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+;black_market_stock_chance = 0.15
+
+![wpn_uzi_mini]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 2
+;black_market_stock_chance = 0.15
+
+;--------------------------------------------
+; supply level 3
+;--------------------------------------------
+![wpn_ump45_custom]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_l96a1m]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_p90gamma]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_m4_ru556]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 3
+;black_market_stock_chance = 0.15
+
+![wpn_ksg23]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 3
+;black_market_stock_chance = 0.1
+
+;--------------------------------------------
+; supply level 4
+;--------------------------------------------
+![wpn_mp5sd]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_mp5_nimble]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_kriss_vector]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_ak5c_bas]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_m4_tac]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_scar_siber]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_raptr]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_brn180]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_mk47]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+![wpn_remington700_lapua700]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 4
+;black_market_stock_chance = 0.15
+
+;--------------------------------------------
+; supply level 5
+;--------------------------------------------
+![wpn_howa20]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.1
+
+![wpn_fal_sa58_osw]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_sr25]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_sig550_custom]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_fn2000_nimble]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_m98b]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_m82]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_dtmdr_black]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_grot_tan]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15
+
+![wpn_hk21]
+black_market_family = nato
+black_market_rank   = 3
+black_market_supply_level = 5
+;black_market_stock_chance = 0.15

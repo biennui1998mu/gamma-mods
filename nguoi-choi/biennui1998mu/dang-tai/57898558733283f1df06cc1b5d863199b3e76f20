@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<!-- Black Market dialogue text, modified by SalamanderAnder and expanded by Drunk. -->
+
+<string_table>
+<!-- No trade -->
+
+        <string id="blackmarket_no_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_no_1">
+		<text>I'm not allowed to trade weapons; the military doesn't allow it. What if I sell a weapon right under their noses to some idiot who goes to start a war right at the checkpoint? They'll burn the whole camp to the ground and hang my head on the wall. And trust me when I say nobody wants that. However, we came to an agreement over selling ammunition; although not the best you can find, they should be reliable enough to get you out of Cordon.</text>
+	</string>
+        <string id="blackmarket_no_2">
+		<text>I'll make do with what there is.</text>
+	</string>
+
+        <string id="blackmarket_loris_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_loris_1">
+		<text>What, you think just because Sid doesn't sell, that I will? Fuck no, the military's gonna rip me a new asshole all the same. Sure, they'll let us sell a little bit of basic survival equipment and cute knick-knacks here and there, but not arms. It's nothing personal, I just can't do it. All I can do is... well, don't fucking tell anybody, but I've got a friend in the Garbage, up in the old Flea Market. He can sell you some basic guns, but only at night. Go see him then, and he'll cut you in on some deals. Now, like I said, don't go flapping lips about it to anyone who ain't oughtta know, okay?</text>
+	</string>
+        <string id="blackmarket_loris_2">
+		<text>Fucking military... Well, thanks for the tip anyway, Loris. I'll keep that in mind.</text>
+	</string>
+
+        <string id="blackmarket_flea_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_flea_1">
+		<text>Hm, how do I put this... uh, well... We can't exactly trade weapons, but we do offer a "greater selection of items" at night when it gets dark. Wink wink, nudge nudge.</text>
+	</string>
+        <string id="blackmarket_flea_2">
+		<text>...Noted.</text>
+	</string>
+
+        <string id="blackmarket_butcher_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_butcher_1">
+		<text>Sorry friend, no-can-do. Between the military, bandits, marauders... eh, there's just no way. Hell, I can't even take any off of *your* hands, either. I just can't risk having any guns laying around here besides my own. I'd be happy to share some ammo, though. Hunter's honor.</text>
+	</string>
+        <string id="blackmarket_butcher_2">
+		<text>Okay, I understand. Thanks for keeping the prices low, by the way.</text>
+	</string>
+<!-- Ecologist rank 1 -->
+        <string id="blackmarket_eco_1_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_eco_1_1">
+		<text>I can buy some cheap NATO weapons from you, but I can't sell you anything. We're recording everything in here after all.</text>
+	</string>
+        <string id="blackmarket_eco_1_2">
+		<text>Okay, I get it.</text>
+	</string>
+<!-- Ecologist rank 3 -->
+        <string id="blackmarket_eco_3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_eco_3_1">
+		<text>Absolutely! Jeez, when's the last time anyone even asked us that question?.. Ah, don't worry about it. The deal is this: I can buy rare NATO weapons from you, but unfortunately I can't sell you anything. The SBU keeps tabs on my records to ensure that I am "following protocol"...</text>
+	</string>
+        <string id="blackmarket_eco_3_2">
+		<text>Right, right...</text>
+	</string>
+<!-- Warsaw Pact rank 1 -->
+        <string id="blackmarket_wp_1_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_wp_1_1">
+		<text>Yeah, but don't bother bringing me anything fancy. I need cheap, reliable Russian firearms. Blokes around here can't afford anything fancy. Make sure they're fixed up.</text>
+	</string>
+        <string id="blackmarket_wp_1_2">
+		<text>You got it.</text>
+	</string>
+
+        <string id="blackmarket_wp_flea1_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_wp_flea1_1">
+		<text>So you got the message... Yes, we sell weapons. We take them, too, but it's mostly just whatever scraps flow through the area, which tends to be low-end Russian weapons from the bandits and rookie stalkers. The reason we can't sell or talk about it in the day is because it would bring unwanted attention. We really don't want the military or the bandits sniffing us out. Our deserter friend does a good job of keeping the military patrols distracted and away, but the bandits have always known where we are. Luckily, they're smart enough not to track the military in, and they mostly leave us alone as long as we pay our "protection" fee.</text>
+	</string>
+        <string id="blackmarket_wp_flea1_2">
+		<text>Gotcha.</text>
+	</string>
+<!-- Warsaw Pact rank 2 -->
+        <string id="blackmarket_wp_2_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_wp_2_1">
+		<text>Yes. I'm always looking for some decent Russian-made weapons. Nothing too crazy, but don't bring in any of that rookie shit either. And they better be in good condition!</text>
+	</string>
+        <string id="blackmarket_wp_2_2">
+		<text>Sounds good.</text>
+	</string>
+
+        <string id="blackmarket_wp_duty2_0">
+        <text>You interested in trading any weapons?</text>
+    </string>
+        <string id="blackmarket_wp_duty2_1">
+        <text>Trading? No. Supplying weapons for a good cause and accepting "donations?" Yes. We're always in need of high-quality Warsaw Pact weaponry for the troops, so if you happen to find any, bring them to me. Remember this: Duty is known for its generous prices.</text>
+    </string>
+        <string id="blackmarket_wp_duty2_2">
+        <text>Sounds good.</text>
+    </string>
+
+<!-- Warsaw Pact rank 3 -->
+        <string id="blackmarket_wp_3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_wp_3_1">
+		<text>Yes, I need the finest firearms the Motherland has to offer. Guys around here need all the firepower they can get. And they've got to be pristine! A jam out here will get you killed in a second.</text>
+	</string>
+        <string id="blackmarket_wp_3_2">
+		<text>Perfect.</text>
+	</string>
+
+        <string id="blackmarket_wp_mil3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_wp_mil3_1">
+		<text>Yeah. If you can requisition some high-end Warsaw weapons, I can take them off your hands - 'long as they can still fire. And they can be from anywhere... got it? I don't need to know.</text>
+	</string>
+        <string id="blackmarket_wp_mil3_2">
+		<text>Got it. I'll see what I can do, Sergeant.</text>
+	</string>
+
+        <string id="blackmarket_wp_dickhead3_0">
+        <text>You interested in trading any weapons?</text>
+    </string>
+        <string id="blackmarket_wp_dickhead3_1">
+        <text>Should I be fucked to bother with whatever scrap you give me?... Tell you what: I am actually in need of some good quality Russian weaponry right now. If you manage to kill anyone who has any, give it to me. We'll talk prices later.</text>
+    </string>
+        <string id="blackmarket_wp_dickhead3_2">
+        <text>Sure.</text>
+    </string>
+
+       <string id="blackmarket_wp_nimble3_0">
+        <text>You interested in trading any weapons?</text>
+    </string>
+        <string id="blackmarket_wp_nimble3_1">
+        <text>Are you kidding me? Of course! Who doesn't want all of the munitions rubles can buy? I'm actually in the market for some good Ruskie weaponry in-particular right now, so if ya happen to cross the paths of any tasty weapon stashes, well, you know where I am!</text>
+    </string>
+        <string id="blackmarket_wp_nimble3_2">
+        <text>Thanks.</text>
+    </string>
+
+
+        <string id="blackmarket_wp_forest3_0">
+        <text>Do you trade any weapons?</text>
+    </string>
+        <string id="blackmarket_wp_forest3_1">
+        <text>You could say that. I have some firearms that were manufactured before you were born. Not like that matters, though. A gun is a gun. Speaking of old weaponry: You didn't happen to bring any, er, Russian weapons along with ya that you'd be willing to part with, right? I don't have the best prices, but I do have the longest stories to tell, heh...</text>
+    </string>
+        <string id="blackmarket_wp_forest3_2">
+        <text>Let me check...</text>
+    </string>
+
+<!-- NATO rank 1 -->
+        <string id="blackmarket_nato_1_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_nato_1_1">
+		<text>Yes, I need the most inexpensive NATO weapons. Stalkers around here can't afford anything better. But they still gotta be in good condition!</text>
+	</string>
+        <string id="blackmarket_nato_1_2">
+		<text>Okay.</text>
+	</string>
+<!-- NATO rank 2 -->
+        <string id="blackmarket_nato_2_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_nato_2_1">
+		<text>Yes, I'm always looking for some decent NATO guns. Affordable but powerful, got it? And they've got to be in working order.</text>
+		</string>
+        <string id="blackmarket_nato_2_2">
+		<text>Sounds good.</text>
+	</string>
+<!-- NATO rank 3 -->
+        <string id="blackmarket_nato_3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_nato_3_1">
+		<text>Yes, I need top-of-the-line NATO weapons, and they must be in great condition. In these parts you can never be too careful.</text>
+	</string>
+        <string id="blackmarket_nato_3_2">
+		<text>Perfect.</text>
+	</string>
+
+        <string id="blackmarket_nato_freedom3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_nato_freedom3_1">
+		<text>Hell yeah, man! I'm always down to buy a good shooter; but it's gotta be a *good* shooter, you know what I mean?</text>
+	</string>
+        <string id="blackmarket_nato_freedom3_2">
+		<text>Cool. I'll see what I can do.</text>
+	</string>
+
+        <string id="blackmarket_nato_isg3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_nato_isg3_1">
+		<text>Yes. We have several contacts, all of whom would be very interested in any high-quality NATO weapons you can find. Requisition funds will be compensated. I'll be waiting.</text>
+	</string>
+        <string id="blackmarket_nato_isg3_2">
+		<text>Roger that.</text>
+	</string>
+<!-- Any family rank 1 -->
+        <string id="blackmarket_any_1_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_any_1_1">
+		<text>Yeah, I need whatever I can get, as long as it's cheap. Guys who come around here tend to be penny-pinching bastards. Just make sure they're fixed up, I'm not buying your scrap.</text>
+	</string>
+        <string id="blackmarket_any_1_2">
+		<text>Okay.</text>
+	</string>
+
+        <string id="blackmarket_any_sin1_0">
+		<text>Brother, do you offer any weapons?</text>
+	</string>
+        <string id="blackmarket_any_sin1_1">
+		<text>Of course, but we musn't worry ourselves excessively with such matters. Bring me any basic weapons you collect during your journey. It will help the cause more than you know...</text>
+	</string>
+        <string id="blackmarket_any_sin1_2">
+		<text>Very well.</text>
+	</string>
+<!-- Any family rank 2 -->
+        <string id="blackmarket_any_2_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_any_2_1">
+		<text>'Course. I always need some decent firearms, not too cheap and not too pricey. As long as they're in working order, I can sell them.</text>
+	</string>
+        <string id="blackmarket_any_2_2">
+		<text>Sounds good.</text>
+	</string>
+
+        <string id="blackmarket_any_mono2_0">
+		<text>Brother, do you offer any weapons?</text>
+	</string>
+        <string id="blackmarket_any_mono2_1">
+		<text>Indeed. Simply bring me any intermediate-grade weapons you find. I offer the same in return. Glory to the Monolith.</text>
+	</string>
+        <string id="blackmarket_any_mono2_2">
+		<text>Very well, brother. It will be done. Glory to the Monolith.</text>
+	</string>
+<!-- Any family rank 3 -->
+        <string id="blackmarket_any_3_0">
+		<text>You interested in trading any weapons?</text>
+	</string>
+        <string id="blackmarket_any_3_1">
+		<text>Yeah, I need the best weapons you can find - Russian, NATO, whatever. If it's expensive and goes boom, I want it.</text>
+	</string>
+        <string id="blackmarket_any_3_2">
+		<text>Perfect.</text>
+	</string>
+
+        <string id="blackmarket_any_mono3_0">
+		<text>Brother, do you offer any weapons?</text>
+	</string>
+        <string id="blackmarket_any_mono3_1">
+		<text>Yes I do. I am responsible for the collection of our utmost quality weapons, and I seek only the finest tools for the righteous soldiers of the Monolith. Glory to the Monolith.</text>
+	</string>
+        <string id="blackmarket_any_mono3_2">
+		<text>Understood, brother.</text>
+	</string>
+</string_table>

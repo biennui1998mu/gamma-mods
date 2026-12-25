@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+	<string id="st_black_market_details_header">
+		<text>%c[0,255,255,255]BLACK MARKET:</text>
+	</string>
+	<string id="st_black_market_details_family">
+		<text>%c[0,255,255,255]family</text>
+	</string>
+	<string id="st_black_market_details_rank">
+		<text>%c[0,255,255,255]rank</text>
+	</string>
+	<string id="st_black_market_family_warsaw">
+		<text>Warsaw Pact</text>
+	</string>
+	<string id="st_black_market_family_nato">
+		<text>NATO</text>
+	</string>
+	<string id="st_black_market_family_any">
+		<text>Unrestricted</text>
+	</string>
+	<string id="ui_mcm_menu_black_market">
+		<text>Black Market Extended</text>
+	</string>
+	<string id="ui_mcm_black_market_title">
+		<text>Black Market Extended</text>
+	</string>	
+	<string id="ui_mcm_black_market_disable_weapon_stock">
+		<text>Traders do not sell weapons</text>
+	</string>
+	<string id="ui_mcm_black_market_disable_outfit_stock">
+		<text>Traders do not sell outfits</text>
+	</string>
+	<string id="ui_mcm_black_market_force_full_stock">
+		<text>Debug</text>
+	</string>
+	<string id="ui_mcm_black_market_force_full_stock_desc">
+		<text>Force eligible stock chance to 100%</text>
+	</string>	
+</string_table>

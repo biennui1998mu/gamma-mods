@@ -1,0 +1,17 @@
+local CHARACTER_SECTION = "black_market_dialog_characters"
+
+local function add_character_dialog(character_id, dialog_list)
+	if not (character_id and dialog_list and ini_sys:section_exist(CHARACTER_SECTION)
+	and ini_sys:line_exist(CHARACTER_SECTION, character_id)) then
+		return
+	end
+
+	local dialog_id = ini_sys:r_string_ex(CHARACTER_SECTION, character_id)
+	if dialog_id and dialog_id ~= "" then
+		dialog_list:add(dialog_id)
+	end
+end
+
+function on_game_start()
+	RegisterScriptCallback("on_specific_character_dialog_list", add_character_dialog)
+end

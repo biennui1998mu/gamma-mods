@@ -1,0 +1,82 @@
+; Engine always looks up (creature, default). Ground / hard pairs never fire.
+
+@[creatures\foot_mid@default]
+step_sounds = mutant_steps\foot_mid_soft_1, mutant_steps\foot_mid_soft_2
+@[creatures\foot_mid@default_object]
+step_sounds = mutant_steps\foot_mid_soft_1, mutant_steps\foot_mid_soft_2
+@[creatures\foot_mid@materials\water]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+@[creatures\foot_mid@materials\water_radiation]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+
+@[creatures\hoof_mid@default]
+step_sounds = mutant_steps\hoof_mid_soft_1, mutant_steps\hoof_mid_soft_2, mutant_steps\hoof_mid_soft_3, mutant_steps\hoof_mid_soft_4
+@[creatures\hoof_mid@default_object]
+step_sounds = mutant_steps\hoof_mid_soft_1, mutant_steps\hoof_mid_soft_2, mutant_steps\hoof_mid_soft_3, mutant_steps\hoof_mid_soft_4
+@[creatures\hoof_mid@materials\water]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+@[creatures\hoof_mid@materials\water_radiation]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+
+@[creatures\paw_mid@default]
+step_sounds = mutant_steps\paw_mid_soft_1, mutant_steps\paw_mid_soft_2, mutant_steps\paw_mid_soft_3
+@[creatures\paw_mid@default_object]
+step_sounds = mutant_steps\paw_mid_soft_1, mutant_steps\paw_mid_soft_2, mutant_steps\paw_mid_soft_3
+@[creatures\paw_mid@materials\water]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+@[creatures\paw_mid@materials\water_radiation]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+
+@[creatures\foot_large@default]
+step_sounds = mutant_steps\foot_large_soft_1, mutant_steps\foot_large_soft_2
+@[creatures\foot_large@default_object]
+step_sounds = mutant_steps\foot_large_soft_1, mutant_steps\foot_large_soft_2
+@[creatures\foot_large@materials\water]
+step_sounds = mutant_steps\water_large_1, mutant_steps\water_large_2
+@[creatures\foot_large@materials\water_radiation]
+step_sounds = mutant_steps\water_large_1, mutant_steps\water_large_2
+
+@[creatures\claw_mid@default]
+step_sounds = mutant_steps\claw_mid_soft_1, mutant_steps\claw_mid_soft_2
+@[creatures\claw_mid@default_object]
+step_sounds = mutant_steps\claw_mid_soft_1, mutant_steps\claw_mid_soft_2
+@[creatures\claw_mid@materials\water]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+@[creatures\claw_mid@materials\water_radiation]
+step_sounds = mutant_steps\water_mid_1, mutant_steps\water_mid_2
+
+@[creatures\paw_small@default]
+step_sounds = mutant_steps\paw_small_soft_1, mutant_steps\paw_small_soft_2
+@[creatures\paw_small@default_object]
+step_sounds = mutant_steps\paw_small_soft_1, mutant_steps\paw_small_soft_2
+@[creatures\paw_small@materials\water]
+step_sounds = mutant_steps\water_small_1, mutant_steps\water_small_2
+@[creatures\paw_small@materials\water_radiation]
+step_sounds = mutant_steps\water_small_1, mutant_steps\water_small_2
+
+@[creatures\claw_small@default]
+step_sounds = mutant_steps\claw_small_soft_1
+@[creatures\claw_small@default_object]
+step_sounds = mutant_steps\claw_small_soft_1
+@[creatures\claw_small@materials\water]
+step_sounds = mutant_steps\water_small_1, mutant_steps\water_small_2
+@[creatures\claw_small@materials\water_radiation]
+step_sounds = mutant_steps\water_small_1, mutant_steps\water_small_2
+
+@[creatures\claw_large@default]
+step_sounds = mutant_steps\claw_large_soft_1, mutant_steps\claw_large_soft_2
+@[creatures\claw_large@default_object]
+step_sounds = mutant_steps\claw_large_soft_1, mutant_steps\claw_large_soft_2
+@[creatures\claw_large@materials\water]
+step_sounds = mutant_steps\water_large_1, mutant_steps\water_large_2
+@[creatures\claw_large@materials\water_radiation]
+step_sounds = mutant_steps\water_large_1, mutant_steps\water_large_2
+
+@[creatures\foot_huge@default]
+step_sounds = mutant_steps\foot_huge_soft_1, mutant_steps\foot_huge_soft_2
+@[creatures\foot_huge@default_object]
+step_sounds = mutant_steps\foot_huge_soft_1, mutant_steps\foot_huge_soft_2
+@[creatures\foot_huge@materials\water]
+step_sounds = mutant_steps\water_huge_1, mutant_steps\water_huge_2
+@[creatures\foot_huge@materials\water_radiation]
+step_sounds = mutant_steps\water_huge_1, mutant_steps\water_huge_2

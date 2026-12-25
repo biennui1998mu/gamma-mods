@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_dogma_perf">
+		<text>Perf</text>
+	</string>
+	<string id="ui_mcm_menu_dogma_perf_mcm_runtime_read_cache">
+		<text>MCM Runtime Read Cache</text>
+	</string>
+	<string id="ui_mcm_dogma_perf_mcm_runtime_read_cache_page_description">
+		<text>Caches all MCM read operations for better performance.</text>
+	</string>
+	<string id="ui_mcm_dogma_perf_mcm_runtime_read_cache_enable">
+		<text>Enable read cache</text>
+	</string>
+</string_table>

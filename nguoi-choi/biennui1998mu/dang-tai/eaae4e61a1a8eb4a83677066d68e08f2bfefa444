@@ -1,0 +1,31 @@
+--[[
+  Anh Em Zone Fixpack - xrRazom send-money button position fix
+  xrRazom puts the button left of the money readout: x = money.x - btn.w - 4.
+  UI Rework (Sota) makes the money readout a wide, right-aligned box starting near
+  the panel's left edge, so that x goes negative and the button lands outside the
+  player panel. When that happens, put the button inside the money row instead.
+  Other layouts (button already inside the panel) are left untouched.
+]]
+
+local function patch()
+    local UIInv = ui_inventory and ui_inventory.UIInventory
+    if not (UIInv and UIInv.xrr_EnsureMoneyUI) or UIInv._aez_money_btn_fix then return end
+    local orig = UIInv.xrr_EnsureMoneyUI
+    function UIInv:xrr_EnsureMoneyUI()
+        local first = (self._xrr_money_ui == nil)
+        orig(self)
+        if not (first and self._xrr_money_ui and self.xrr_money_btn and self.player_money) then return end
+        local btn = self.xrr_money_btn
+        local pos = btn:GetWndPos()
+        if pos.x < 0 then
+            local mp = self.player_money:GetWndPos()
+            btn:SetWndPos(vector2():set(mp.x, mp.y + (self.player_money:GetHeight() - btn:GetHeight()) / 2))
+        end
+    end
+    UIInv._aez_money_btn_fix = true
+end
+
+function on_game_start()
+    patch()  -- in case xrRazom already patched the inventory
+    RegisterScriptCallback("actor_on_first_update", patch)
+end
