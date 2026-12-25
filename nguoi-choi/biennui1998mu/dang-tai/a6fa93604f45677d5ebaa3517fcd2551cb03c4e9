@@ -1,0 +1,20 @@
+local PACK_NAME = "KMACK_Beretta"
+
+local PROFILES = {
+    {
+        sections = { "wpn_beretta_1301_tac" },
+        mode = "built_in",
+
+        range = 40,
+        cone_deg = 62,
+        texture = "utlf\\lights\\spot_flood",
+        color = { 1.00, 0.96, 0.88, 0.55 },
+        light_direction = { -90, 0, 0 }
+    },
+}
+
+function on_game_start()
+    if utlf and utlf.register_pack then
+        utlf.register_pack(PACK_NAME, PROFILES)
+    end
+end

@@ -1,0 +1,20 @@
+local function default_range()
+    return utlf_beretta_1301_tac and utlf_beretta_1301_tac.get_default_range and utlf_beretta_1301_tac.get_default_range() or 80
+end
+
+local function default_cone_deg()
+    return utlf_beretta_1301_tac and utlf_beretta_1301_tac.get_default_cone_deg and utlf_beretta_1301_tac.get_default_cone_deg() or 60
+end
+
+function on_mcm_load()
+    return {
+        id = "beretta_1301_tac",
+        sh = true,
+        gr = {
+            { id = "title", type = "desc", clr = { 200, 200, 255, 200 }, text = "ui_mcm_utlf_beretta_1301_tac_title" },
+            { id = "description", type = "desc", text = "ui_mcm_utlf_beretta_1301_tac_description" },
+            { id = "range", type = "track", val = 2, min = 5, max = 100, step = 1, def = default_range(), hint = "ui_mcm_utlf_beretta_1301_tac_range" },
+            { id = "cone_deg", type = "track", val = 2, min = 8, max = 80, step = 1, def = default_cone_deg(), hint = "ui_mcm_utlf_beretta_1301_tac_cone_deg" },
+        },
+    }, "utlf"
+end
