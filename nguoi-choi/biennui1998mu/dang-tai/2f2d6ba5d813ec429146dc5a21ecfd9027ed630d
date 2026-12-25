@@ -1,0 +1,2625 @@
+-- Taskboard Data Layer
+-- Prepares task objects for UI display.
+-- No UI calls - communicates via dirty flags + board_data.
+-- Each task is a single flat object keyed by npc_id.."_"..task_id.
+
+-- Configuration (data-specific keys)
+
+local config = {}
+
+local function load_config_defaults()
+    local t = {}
+    local op = pda_taskboard_mcm.op
+    for _, v in ipairs(op.gr) do
+        if v.def ~= nil then t[v.id] = v.def end
+    end
+    return t
+end
+
+local function load_config()
+    config = load_config_defaults()
+    if ui_mcm then
+        for k, _ in pairs(config) do
+            config[k] = ui_mcm.get("pda_taskboard/" .. k)
+        end
+    end
+    Log.enabled = config.logging
+    Log.info("CFG", "config loaded: range=%s key=%s companions=%s manual=%s colorize=%s imm_thresh=%s bg_per_frame=%s bg_interval=%s logging=%s bounty_var=%s stash_var=%s",
+        tostring(config.scanning_range), tostring(config.taskboard_key),
+        tostring(config.companions_give_tasks), tostring(config.manual_refresh_only),
+        tostring(config.colorize),
+        tostring(config.immediate_npc_threshold), tostring(config.bg_npcs_per_frame),
+        tostring(config.bg_frame_interval), tostring(config.logging),
+        tostring(config.bounty_variant_count), tostring(config.stash_variant_count))
+end
+
+-- ============================================================
+-- Logging v2 - channels, levels, correlation IDs, batched dumps
+-- ============================================================
+-- All channels and levels are ALWAYS emitted when Log.enabled=true.
+-- No filtering. Levels/channels are visual tags for grep-ability.
+-- Single MCM switch: pda_taskboard/logging (bool).
+--
+-- Call API:
+--   Log.write(fmt, ...)                  -> [TB][INFO] R#N | fmt   (backward compat)
+--   Log.info (channel, fmt, ...)         -> [TB][INFO][channel] R#N | fmt
+--   Log.dbg  (channel, fmt, ...)         -> [TB][DBG][channel] R#N | fmt
+--   Log.warn (channel, fmt, ...)         -> [TB][WARN][channel] R#N | fmt
+--   Log.error(channel, fmt, ...)         -> [TB][ERR][channel] R#N | fmt
+--   Log.dump_batch(channel, level, header, lines)
+--                                        -> single log_output call with multi-line text
+--
+-- Refresh correlation:
+--   Log.start_refresh()  -> bumps refresh_id, resets stats, returns id
+--   Log.end_refresh()    -> emits SUMMARY line
+-- Batched accumulators (one log_output call for N records):
+--   Log.gen_begin() / Log.gen_record(line) / Log.gen_end(summary)
+--   Log.prep_begin(cat) / Log.prep_record(cat, line) / Log.prep_end(cat, summary)
+--   Log.merge_begin() / Log.merge_record(line) / Log.merge_end(summary)
+--   Log.stash_begin() / Log.stash_record(line) / Log.stash_end()
+--
+-- Stats helpers (for SUMMARY):
+--   Log.stats_scan(ms), Log.stats_gen(ms),
+--   Log.stats_prep(ms, cat), Log.stats_merge(ms), Log.stats_stash(ms),
+--   Log.stats_draw(ms), Log.stats_npcs(imm, bg), Log.stats_tasks(count, cats),
+--   Log.stats_cache(hit, miss), Log.stats_fail()
+-- ============================================================
+
+Log = {
+    enabled     = false,
+    refresh_id  = 0,
+    -- dedupe state
+    last        = "",
+    count       = 0,
+    last_time   = 0,
+    -- per-refresh accumulators (allocated in start_refresh)
+    stats       = nil,
+    batch       = nil,
+}
+
+local log_output = save_to_file and function(t) save_to_file.save(t, true) end or log
+
+-- Dedupe window (ms). Identical messages within this window are collapsed.
+local DEDUPE_WINDOW_MS = 1000
+
+--- Internal: emit one tagged line.
+local function emit(level, channel, msg)
+    if not Log.enabled then return end
+    local now = time_global()
+    local key = level .. "|" .. (channel or "") .. "|" .. msg
+    if key == Log.last and (now - Log.last_time) < DEDUPE_WINDOW_MS then
+        Log.count = Log.count + 1
+        return
+    end
+    if Log.count > 0 then
+        log_output(string.format("[TB][INFO] ... (x%d)", Log.count))
+        Log.count = 0
+    end
+    local tag = "[TB][" .. level .. "]"
+    if channel and channel ~= "" then
+        tag = tag .. "[" .. channel .. "]"
+    end
+    local rid = ""
+    if Log.refresh_id > 0 then rid = string.format(" R#%d", Log.refresh_id) end
+    log_output(tag .. rid .. " | " .. msg)
+    Log.last = key
+    Log.last_time = now
+end
+
+-- Public API
+
+function Log.write(fmt, ...)
+    if not Log.enabled then return end
+    emit("INFO", "", string.format(fmt, ...))
+end
+
+function Log.info(channel, fmt, ...)
+    if not Log.enabled then return end
+    emit("INFO", channel, string.format(fmt, ...))
+end
+
+function Log.dbg(channel, fmt, ...)
+    if not Log.enabled then return end
+    emit("DBG", channel, string.format(fmt, ...))
+end
+
+function Log.warn(channel, fmt, ...)
+    if not Log.enabled then return end
+    emit("WARN", channel, string.format(fmt, ...))
+end
+
+function Log.error(channel, fmt, ...)
+    if not Log.enabled then return end
+    emit("ERR", channel, string.format(fmt, ...))
+end
+
+--- Single log_output call with multi-line text. Ideal for per-NPC / per-task dumps.
+function Log.dump_batch(channel, level, header, lines)
+    if not Log.enabled then return end
+    if not lines or #lines == 0 then return end
+    local tag = "[TB][" .. level .. "]"
+    if channel and channel ~= "" then
+        tag = tag .. "[" .. channel .. "]"
+    end
+    local rid = ""
+    if Log.refresh_id > 0 then rid = string.format(" R#%d", Log.refresh_id) end
+    local parts = { tag .. rid .. " | " .. header }
+    for i = 1, #lines do
+        parts[#parts+1] = "  " .. lines[i]
+    end
+    log_output(table.concat(parts, "\n"))
+    -- reset dedupe state so the next single emit isn't suppressed
+    Log.last = ""
+    Log.count = 0
+end
+
+function Log.flush()
+    if Log.count > 0 then
+        log_output(string.format("[TB][INFO] ... (x%d)", Log.count))
+        Log.count = 0
+    end
+    Log.last = ""
+end
+
+-- Refresh correlation
+
+function Log.start_refresh()
+    Log.refresh_id = Log.refresh_id + 1
+    Log.stats = {
+        scan_ms   = 0, gen_ms = 0, prep_ms = 0, merge_ms = 0, stash_ms = 0, draw_ms = 0,
+        prep_cats = {},
+        npcs_imm  = 0, npcs_bg = 0, tasks_imm = 0, cats_imm = 0,
+        cache_hits = 0, cache_miss = 0, fails = 0,
+    }
+    Log.batch = { gen = {}, prep = {}, merge = {}, stash = {} }
+    if Log.enabled then
+        log_output(string.format("[TB][INFO] R#%d | === new refresh ===", Log.refresh_id))
+    end
+    return Log.refresh_id
+end
+
+function Log.end_refresh()
+    if not Log.enabled or not Log.stats then return end
+    local s = Log.stats
+    local prep_parts = {}
+    for cat, ms in pairs(s.prep_cats) do
+        prep_parts[#prep_parts+1] = cat .. "=" .. string.format("%.0f", ms) .. "ms"
+    end
+    table.sort(prep_parts)
+    local prep_str = #prep_parts > 0 and table.concat(prep_parts, " ") or "-"
+    local total = s.scan_ms + s.gen_ms + s.prep_ms + s.merge_ms + s.stash_ms + s.draw_ms
+    -- NOTE: cache_hits/cache_miss are NOT printed here. They are populated
+    -- by get_task_details_for_ui, which only fires from DrawTaskList in the
+    -- NEXT frame, after this SUMMARY has already been printed. Including
+    -- them here showed a permanent "cache=0/0" that was misleading.
+    -- Use Log.report_ui_cache() (called from DrawTaskList) to see the real
+    -- hit/miss metric for the UI rendering pass.
+    log_output(string.format(
+        "[TB][SUMMARY] R#%d | scan=%.0fms gen=%.0fms prep=%.0fms[%s] merge=%.0fms stash=%.0fms draw=%.0fms | TOTAL=%.0fms | npcs=%d/%d tasks=%d/%d | fails=%d",
+        Log.refresh_id, s.scan_ms, s.gen_ms, s.prep_ms, prep_str,
+        s.merge_ms, s.stash_ms, s.draw_ms, total,
+        s.npcs_imm, s.npcs_bg, s.tasks_imm, s.cats_imm,
+        s.fails
+    ))
+    Log.stats = nil
+    Log.batch = nil
+    Log.flush()
+end
+
+
+-- Stats helpers
+
+function Log.stats_scan(ms)       if Log.stats then Log.stats.scan_ms = ms end end
+function Log.stats_gen(ms)
+    if Log.stats then
+        Log.stats.gen_ms = ms
+    end
+end
+function Log.stats_prep(ms, cat)
+    if Log.stats then
+        Log.stats.prep_ms = Log.stats.prep_ms + ms
+        if cat then Log.stats.prep_cats[cat] = (Log.stats.prep_cats[cat] or 0) + ms end
+    end
+end
+function Log.stats_merge(ms)      if Log.stats then Log.stats.merge_ms = ms end end
+function Log.stats_stash(ms)      if Log.stats then Log.stats.stash_ms = ms end end
+function Log.stats_draw(ms)       if Log.stats then Log.stats.draw_ms = ms end end
+function Log.stats_npcs(imm, bg)  if Log.stats then Log.stats.npcs_imm = imm; Log.stats.npcs_bg = bg end end
+function Log.stats_tasks(n, c)    if Log.stats then Log.stats.tasks_imm = n; Log.stats.cats_imm = c end end
+function Log.stats_cache(h, m)
+    if Log.stats then
+        Log.stats.cache_hits = Log.stats.cache_hits + (h or 0)
+        Log.stats.cache_miss = Log.stats.cache_miss + (m or 0)
+    end
+    -- Also accumulate in long-lived fields (not reset by start_refresh).
+    -- get_task_details_for_ui (the only caller) fires from DrawTaskList,
+    -- which runs in the next frame AFTER Log.end_refresh has printed
+    -- SUMMARY and set Log.stats = nil. So per-refresh Log.stats.cache_hits
+    -- is always 0 when SUMMARY prints. These long-lived counters feed
+    -- Log.report_ui_cache() which is called from UI after DrawTaskList,
+    -- when the cache metric is actually populated.
+    Log.ui_cache_hits = (Log.ui_cache_hits or 0) + (h or 0)
+    Log.ui_cache_miss = (Log.ui_cache_miss or 0) + (m or 0)
+end
+function Log.stats_fail()         if Log.stats then Log.stats.fails = Log.stats.fails + 1 end end
+
+-- UI cache report.
+-- Called from DrawTaskList (ui_pda_taskboard_tab.script) after the
+-- per-task loop has invoked get_task_details_for_ui for every visible
+-- task. Prints hits/misses accumulated since the previous report, then
+-- resets the long-lived counters so the next DrawTaskList gets a fresh
+-- delta. This is the only place the cache hit/miss metric is printed at
+-- a moment when it is actually meaningful.
+function Log.report_ui_cache(cat, drawn)
+    if not Log.enabled then return end
+    local h = Log.ui_cache_hits or 0
+    local m = Log.ui_cache_miss or 0
+    local rid = Log.refresh_id > 0 and string.format(" R#%d", Log.refresh_id) or ""
+    log_output(string.format(
+        "[TB][INFO][CACHE]%s | cat=%s drawn=%d hits=%d misses=%d",
+        rid, tostring(cat), drawn or 0, h, m))
+    -- Reset delta counters so next report shows only the next DrawTaskList.
+    Log.ui_cache_hits = 0
+    Log.ui_cache_miss = 0
+end
+
+-- Batched accumulators
+
+function Log.gen_begin()          if Log.batch then Log.batch.gen = {} end end
+function Log.gen_record(line)
+    if Log.batch and Log.batch.gen then
+        Log.batch.gen[#Log.batch.gen+1] = line
+    end
+end
+function Log.gen_end(summary)
+    if not Log.enabled or not Log.batch then return end
+    local lines = Log.batch.gen
+    if not lines or #lines == 0 then return end
+    Log.dump_batch("GEN", "DBG", summary, lines)
+    Log.batch.gen = {}
+end
+
+function Log.prep_begin(cat)      if Log.batch then Log.batch.prep[cat] = {} end end
+function Log.prep_record(cat, line)
+    if Log.batch and Log.batch.prep[cat] then
+        Log.batch.prep[cat][#Log.batch.prep[cat]+1] = line
+    end
+end
+function Log.prep_end(cat, summary)
+    if not Log.enabled or not Log.batch then return end
+    local lines = Log.batch.prep[cat]
+    if not lines or #lines == 0 then return end
+    Log.dump_batch("PREP", "DBG", summary, lines)
+    Log.batch.prep[cat] = nil
+end
+
+function Log.merge_begin()        if Log.batch then Log.batch.merge = {} end end
+function Log.merge_record(line)
+    if Log.batch and Log.batch.merge then
+        Log.batch.merge[#Log.batch.merge+1] = line
+    end
+end
+function Log.merge_end(summary)
+    if not Log.enabled or not Log.batch then return end
+    local lines = Log.batch.merge
+    if not lines or #lines == 0 then return end
+    Log.dump_batch("MERGE", "DBG", summary, lines)
+    Log.batch.merge = {}
+end
+
+function Log.stash_begin()        if Log.batch then Log.batch.stash = {} end end
+function Log.stash_record(line)
+    if Log.batch and Log.batch.stash then
+        Log.batch.stash[#Log.batch.stash+1] = line
+    end
+end
+function Log.stash_end()
+    if not Log.enabled or not Log.batch then return end
+    local lines = Log.batch.stash
+    if not lines or #lines == 0 then return end
+    Log.dump_batch("STASH", "DBG", "stash variant details", lines)
+    Log.batch.stash = {}
+end
+
+-- Constants
+
+local REFRESH_COOLDOWN = 3 -- seconds between refreshes
+local last_refresh_time = -math.huge
+
+--- Returns true if refresh is currently on cooldown.
+--- Optional second return: remaining ms until cooldown ends.
+--- Used by UI layer to gray out the refresh button via Enable(false).
+function is_refresh_on_cooldown()
+    local current_time = time_global()
+    local remaining = REFRESH_COOLDOWN * 1000 - (current_time - last_refresh_time)
+    if remaining > 0 then
+        return true, remaining
+    end
+    return false, 0
+end
+
+-- BG generation defaults (~60-100ms per NPC)
+local IMMEDIATE_NPC_THRESHOLD = 30   -- config.immediate_npc_threshold
+local BG_NPCS_PER_FRAME       = 1   -- config.bg_npcs_per_frame
+local BG_FRAME_INTERVAL       = 0.2 -- config.bg_frame_interval (seconds)
+local MAX_AUTO_PREPARE        = 4   -- categories with <= N tasks auto-prepare descriptions
+
+-- Filter Tables
+
+local EXCLUDED_TASKS = {
+    ["jup_b19_freedom_yar_task_1"]  = true,
+    ["merc_pri_a18_mech_mlr_task_1"] = true,
+    ["agr_u_bandit_boss_task_1"]     = true,
+}
+
+local EXCLUDED_NPC_SECTIONS = {
+    ["bar_duty_security_squad_leader"] = true,
+}
+
+local SIM_NPC_OVERRIDES = {
+    ["bar_visitors_garik_stalker_guard"]               = true,
+    ["bar_visitors_zhorik_stalker_guard2"]              = true,
+    ["bar_arena_guard"]                                 = true,
+    ["bar_dolg_general_zoneguard_stalker"]              = true,
+    ["mil_smart_terrain_7_7_freedom_bodyguard_stalker"] = true,
+    ["mil_smart_terrain_7_7_freedom_bodyguard2_stalker"] = true,
+}
+
+local STORY_NPC_IDS = { "esc_m_trader", "red_tech_forester" }
+
+local EFFECT_TO_SCRIPT = {
+    ["on_init_fate_task"]           = "tasks_fate",
+    ["setup_bounty_task"]           = "tasks_bounty",
+    ["setup_assault_task"]          = "tasks_assault",
+    ["on_init_delivery_task"]       = "tasks_delivery",
+    ["setup_fetch_task"]            = "tasks_fetch",
+    ["on_init_agent_rescue_task"]   = "tasks_agent_rescue",
+    ["on_init_chimera_scan_task"]   = "tasks_chimera_scan",
+    ["setup_dominance_task"]        = "tasks_dominance",
+    ["on_init_measure_task"]        = "tasks_measure",
+    ["on_init_recover_item_task"]   = "tasks_recover_item_on_corpse",
+    ["on_init_recover_mutant_task"] = "tasks_recover_mutant_data",
+    ["on_init_smart_control_task"]  = "tasks_smart_control",
+    ["on_init_stash_task"]          = "tasks_stash",
+    ["on_init_intercept_task"]      = "tasks_intercept_artifact",
+    ["on_init_hold_ground_task"]    = "tasks_hold_the_ground",
+    ["on_init_mystery_task"]        = "tasks_mystery_of_the_swamps",
+    ["multifetch_on_job_descr"]     = "tasks_multifetch",
+}
+
+local CATEGORY_NORMALIZER = {
+    setup_supplies_fetch_task_lostzone_patch = "setup_fetch_task",
+    setup_generic_fetch_task                 = "setup_fetch_task",
+    drx_sl_create_quest_stash               = "setup_bounty_task",
+    setup_dominance_task                    = "setup_assault_task",
+    multifetch_on_job_descr                 = "setup_fetch_task",
+}
+
+FETCH_CATEGORIES = {
+    ["setup_fetch_task"] = true,
+    ["rest"]             = true,
+}
+
+-- Capture API (read by z_taskboard_overrides)
+
+currently_processed_npc_id = nil
+currently_processed_task_data = nil
+
+local capture_next_flag = false
+
+function get_tasks_details_capture_next()
+    return capture_next_flag
+end
+
+function set_tasks_details_capture_next(val)
+    capture_next_flag = val
+end
+
+--- Writes captured details directly into the current task object fields.
+function add_tasks_details(details)
+    capture_next_flag = false
+    local td = currently_processed_task_data
+    if td then
+        td.capture_tracked = (td.capture_tracked or 0) + 1
+        td.task_title   = details.task_title
+        td.task_details = details.task_details
+        td.task_icon    = details.task_icon
+        -- Per-task trace goes to the prep accumulator (batched dump at end of category)
+        Log.prep_record(td.category or "?",
+            string.format("key=%s script=%s ok title=%q details_len=%d",
+                tostring(td.key), tostring(td.script),
+                tostring(details.task_title or ""),
+                #(details.task_details or "")))
+    else
+        Log.warn("OVR", "captured details: no task_data (orphan capture)")
+        Log.stats_fail()
+    end
+end
+
+-- Utility
+
+function sorted_keys(tab)
+    if type(tab) ~= "table" then return {} end
+    local keys = {}
+    for k in pairs(tab) do table.insert(keys, k) end
+    table.sort(keys)
+    return keys
+end
+
+--- Shallow copy of a task object. Most fields are primitives (strings, numbers, booleans);
+--- table fields (task_var, duplicates) share references with the original.
+local function copy_task_obj(obj)
+    local c = {}
+    for k, v in pairs(obj) do c[k] = v end
+    return c
+end
+
+--- Copy for cancel_tasks: strips variant flags so the card renders as single-variant.
+--- If the accepted task is a variant without task_description, copies it from the
+--- primary entry (same task_id) in entry_cache - all variants share the same description.
+local function copy_for_cancel(obj)
+    local c = copy_task_obj(obj)
+    c.has_variants = false
+    c.duplicates   = nil
+
+    if not c.task_description or c.task_description == "" then
+        for _, cached in pairs(entry_cache) do
+            if cached.task_id == obj.task_id
+                and cached.has_variants
+                and cached.task_description
+                and cached.task_description ~= ""
+            then
+                c.task_description = cached.task_description
+                break
+            end
+        end
+    end
+
+    return c
+end
+
+-- NPC Scanning
+
+--- Resolves a stored NPC id to a live game_object.
+--- game_object handles go stale when an NPC goes offline; even :id() on a
+--- stale handle throws. Ids remain safe to keep across frames/CTE callbacks.
+local function get_live_npc(npc_id)
+    if not npc_id then return nil end
+    local npc = level.object_by_id(npc_id)
+    if not npc or not npc:alive() then return nil end
+    return npc
+end
+
+--- Scans nearby friendly NPCs + story NPCs within range, sorted by distance.
+--- Returns ids, not handles: background processing can run many frames later.
+local function scan_nearby_npcs()
+    local radius = config.scanning_range
+    local actor_pos = db.actor:position()
+    local candidates = {}
+
+    level.iterate_nearest(actor_pos, radius, function(obj)
+        local is_friendly_stalker = IsStalker(obj)
+            and obj:alive()
+            and obj:relation(db.actor) ~= game_object.enemy
+
+        if not is_friendly_stalker then return end
+        if EXCLUDED_NPC_SECTIONS[obj:section()] then return end
+
+        local is_companion = obj:has_info("npcx_is_companion")
+        if is_companion and not config.companions_give_tasks then return end
+
+        table.insert(candidates, {
+            npc_id   = obj:id(),
+            distance = actor_pos:distance_to(obj:position()),
+        })
+    end)
+
+    for _, sid in ipairs(STORY_NPC_IDS) do
+        local npc_id = story_objects.object_id_by_story_id[sid]
+        if npc_id then
+            local npc = get_live_npc(npc_id)
+            if npc then
+                local distance = actor_pos:distance_to(npc:position())
+                if distance <= radius then
+                    table.insert(candidates, {
+                        npc_id   = npc_id,
+                        distance = distance,
+                    })
+                end
+            end
+        end
+    end
+
+    table.sort(candidates, function(a, b) return a.distance < b.distance end)
+
+    local result = {}
+    for _, entry in ipairs(candidates) do
+        table.insert(result, entry.npc_id)
+    end
+    Log.info("GEN", "scan_nearby_npcs: found %d NPCs in radius=%.0f", #result, radius)
+    return result
+end
+
+-- Task Generation
+
+local function generate_tasks_for_npcs(npc_ids)
+    Log.info("GEN", "generate_tasks_for_npcs: %d NPCs", #npc_ids)
+    Log.gen_begin()
+    local processed = 0
+    for _, npc_id in ipairs(npc_ids) do
+        local npc = get_live_npc(npc_id)
+        if not npc then
+            Log.warn("GEN", "generate_tasks_for_npcs: skipping offline NPC id=%s", tostring(npc_id))
+        else
+            local section = npc:section()
+            local is_sim = not not section:find("sim_")
+            local has_override = not not SIM_NPC_OVERRIDES[section]
+
+            currently_processed_npc_id = npc:id()
+            axr_task_manager.generate_available_tasks(npc, is_sim ~= has_override)
+            currently_processed_npc_id = nil
+            processed = processed + 1
+        end
+    end
+    -- Per-NPC traces were collected by axr_task_manager into Log.batch.gen
+    -- via TMLog routing. Flush them as a single batched dump.
+    Log.gen_end(string.format("%d NPCs processed", processed))
+end
+
+-- Task Categorization
+
+function get_task_effect(task_id)
+    local task_ini = task_manager.task_ini
+
+    local override = task_ini:r_string_ex(task_id, "task_category_override")
+    if override then return override end
+
+    local raw_effect = task_ini:r_string_ex(task_id, "on_job_descr")
+        or task_ini:r_string_ex(task_id, "fetch_func")
+    local effect = raw_effect and string.gmatch(raw_effect, "=(.*)%(")() or "rest"
+    effect = normalize_task_effect(effect)
+
+    local has_invalid_category = game.translate_string("st_pda_caption_" .. effect):find("_")
+    if has_invalid_category then
+        return "rest", not not raw_effect
+    else
+        return effect, not not raw_effect
+    end
+end
+
+function normalize_task_effect(task_effect)
+    return CATEGORY_NORMALIZER[task_effect] or task_effect
+end
+
+-- Task Data Preparation
+
+board_data = {}
+
+--- Creates full task objects for all NPC ids in the list.
+--- Each task object is keyed by npc_id.."_"..task_id (unique per NPC+task combo).
+--- Handles are re-resolved from ids so NPCs that went offline are skipped safely.
+function get_prepared_task_data(npc_ids)
+    if type(npc_ids) ~= "table" then return {} end
+
+    local result = {}
+    for _, npc_id in ipairs(npc_ids) do
+        local stalker = get_live_npc(npc_id)
+        if not stalker then
+            Log.warn("GEN", "get_prepared_task_data: skipping offline NPC id=%s", tostring(npc_id))
+        else
+            local task_list = (axr_task_manager
+                and axr_task_manager.available_tasks
+                and axr_task_manager.available_tasks[npc_id])
+                or {}
+
+            for _, task_id in ipairs(task_list) do
+                if not EXCLUDED_TASKS[task_id] and not blacklist_helper.TaskBlacklist[task_id] then
+                    local task_effect, has_details = get_task_effect(task_id)
+                    if not result[task_effect] then
+                        result[task_effect] = {}
+                    end
+                    local key = tostring(npc_id) .. "_" .. task_id
+                    table.insert(result[task_effect], {
+                        key            = key,
+                        task_id        = task_id,
+                        npc_id         = npc_id,
+                        category       = task_effect,
+                        script         = EFFECT_TO_SCRIPT[task_effect] or task_effect or "",
+                        has_details    = has_details,
+                        task_title     = nil,
+                        task_details   = nil,
+                        task_icon      = nil,
+                        faulty         = false,
+                        wtf            = false,
+                        task_description = nil,
+                        capture_tracked = 0,
+                        npc_name       = stalker:character_name(),
+                        npc_community  = stalker:character_community(),
+                        npc_icon       = stalker:character_icon(),
+                        distance       = math.floor(db.actor:position():distance_to(stalker:position())),
+                        reached_limit  = false,
+                        priority       = 0,
+                        original_index = nil,
+                    })
+                end
+            end
+        end
+    end
+
+    local task_count = 0
+    local cat_count = 0
+    for effect_name, tasks in pairs(result) do
+        cat_count = cat_count + 1
+        task_count = task_count + #tasks
+    end
+    Log.info("GEN", "get_prepared_task_data: %d tasks in %d categories", task_count, cat_count)
+    Log.stats_tasks(task_count, cat_count)
+
+    return result
+end
+
+-- Task Filtering
+
+local function filter_valid_tasks(data)
+    local removed = 0
+    for key, tasks in pairs(data) do
+        if type(tasks) ~= "table" then
+            data[key] = nil
+        else
+            local i = 1
+            while i <= #tasks do
+                local npc_alive = level.object_by_id(tasks[i].npc_id)
+                if not npc_alive then
+                    table.remove(tasks, i)
+                    removed = removed + 1
+                else
+                    i = i + 1
+                end
+            end
+            if #tasks == 0 then
+                data[key] = nil
+            end
+        end
+    end
+    if removed > 0 then
+        Log.info("GEN", "filter_valid_tasks: removed %d tasks with dead NPCs", removed)
+    end
+end
+
+-- Deduplication
+
+--- Strips formatting (spaces, punctuation, color codes) from details for dedup key.
+--- Keeps letters and digits so fate frequencies and fetch counts remain distinct.
+local function dedup_key_normalize(s)
+    if not s then return "" end
+    s = s:gsub("%%c%[[%d,]+%]", "")   -- color codes like %c[255,238,153,26]
+    s = s:gsub("[%s%p%c]", "")         -- whitespace, punctuation, control chars
+    return s:lower()
+end
+
+--- Returns true if the task is a hostage rescue mission. Base scripts use the
+--- same status_functor check to detect hostage tasks (tasks_assault.script).
+local function is_hostage_task(task_obj)
+    local task_id = task_obj and task_obj.task_id
+    if not task_id then return false end
+    return task_manager.task_ini:r_string_ex(task_id, "status_functor") == "hostage_task"
+end
+
+--- Returns the captor squad id and smart terrain id saved by setup_assault_task.
+local function get_hostage_target(task_obj)
+    local tv = task_obj and task_obj.task_var
+    if type(tv) ~= "table" then return nil, nil end
+    return tv.squad_id, tv.smart_id
+end
+
+--- Hides hostage tasks that share a target with an earlier task.
+--- validate_assault_task picks a target per task_id, so different task ids from
+--- different NPCs can resolve to the same captor squad or smart terrain. They
+--- are mutually exclusive on accept (shared hostage_companion_task_1 quest),
+--- so only the first one - the nearest NPC - is shown.
+local function dedupe_hostage_tasks(tasks)
+    local seen_squads = {}
+    local seen_smarts = {}
+    local removed = 0
+
+    local function register_target(task_obj)
+        local squad_id, smart_id = get_hostage_target(task_obj)
+        if squad_id then seen_squads[squad_id] = true end
+        if smart_id then seen_smarts[smart_id] = true end
+    end
+
+    local function is_duplicate_target(task_obj)
+        local squad_id, smart_id = get_hostage_target(task_obj)
+        return (squad_id and seen_squads[squad_id])
+            or (smart_id and seen_smarts[smart_id])
+            or false
+    end
+
+    local i = 1
+    while i <= #tasks do
+        local t = tasks[i]
+        if is_hostage_task(t) then
+            if is_duplicate_target(t) then
+                Log.info("MERGE", "hostage dedup: removed key=%s task_id=%s (shared target)",
+                    tostring(t.key), tostring(t.task_id))
+                entry_cache[t.key] = nil
+                table.remove(tasks, i)
+                removed = removed + 1
+            else
+                register_target(t)
+                -- Already-merged cards keep their variants inside the primary.
+                for _, dup in ipairs(t.duplicates or {}) do
+                    register_target(dup)
+                end
+                i = i + 1
+            end
+        else
+            i = i + 1
+        end
+    end
+
+    if removed > 0 then
+        Log.info("MERGE", "hostage dedup: %d tasks hidden (shared target)", removed)
+        active_category_dirty = true
+    end
+    return removed
+end
+
+--- Groups tasks with the same task_id into multi-variant cards.
+--- Merge approach for task deduplication:
+---   - Same task_id + identical details  -> remove duplicate (keep nearest NPC)
+---   - Same task_id + different details  -> merge into multi-variant card
+--- Sets info.has_variants = true and info.duplicates = {} on the primary entry.
+--- Frequency is stripped from the title in the UI layer (task_list_element:__init),
+--- not here. All variants (duplicates) are kept in entry_cache for accept_task lookup.
+--- Only works after task_details is loaded (call after prepare_category_descriptions).
+local function merge_with_duplicates(tasks)
+    local primary_by_id = {}   -- task_id -> first-seen task_obj (primary)
+    local seen_details  = {}   -- "task_id|norm_details" -> key of first occurrence
+    local removed       = 0
+    local merged_count  = 0
+
+    -- Pre-populate from already-merged primaries (for re-merge after BG adds new tasks)
+    for _, t in ipairs(tasks) do
+        if t.has_variants and t.duplicates then
+            primary_by_id[t.task_id] = t
+            local norm = dedup_key_normalize(t.task_details)
+            seen_details[t.task_id .. "|" .. norm] = t.key
+            for _, dup in ipairs(t.duplicates) do
+                local dup_norm = dedup_key_normalize(dup.task_details)
+                seen_details[dup.task_id .. "|" .. dup_norm] = dup.key
+            end
+        end
+    end
+
+    local i = 1
+    while i <= #tasks do
+        local t = tasks[i]
+
+        if t.has_variants then
+            -- Already merged primary - skip
+            i = i + 1
+        else
+            local norm = dedup_key_normalize(t.task_details)
+            local dk   = t.task_id .. "|" .. norm
+
+            if not primary_by_id[t.task_id] then
+                -- First occurrence of this task_id - becomes primary
+                primary_by_id[t.task_id] = t
+                seen_details[dk] = t.key
+                i = i + 1
+
+            elseif seen_details[dk] then
+                -- Same task_id + same details as existing -> exact duplicate, remove
+                Log.merge_record(string.format("removed key=%s (dup of key=%s task_id=%s)",
+                    tostring(t.key), tostring(seen_details[dk]), tostring(t.task_id)))
+                entry_cache[t.key] = nil
+                table.remove(tasks, i)
+                removed = removed + 1
+
+            else
+                -- Same task_id but different details -> variant
+                seen_details[dk] = t.key
+                local primary = primary_by_id[t.task_id]
+
+                if not primary.duplicates then
+                    primary.duplicates   = {}
+                    primary.has_variants = true
+                    merged_count = merged_count + 1
+                end
+
+                -- Keep in entry_cache for accept_task lookup
+                entry_cache[t.key] = t
+                table.insert(primary.duplicates, t)
+                table.remove(tasks, i)
+                -- Don't increment i - next item shifts into position
+            end
+        end
+    end
+
+    if removed > 0 or merged_count > 0 then
+        Log.info("MERGE", "merge: %d identical removed, %d multi-variant cards created", removed, merged_count)
+        active_category_dirty = true
+    end
+    return removed
+end
+
+-- Auto-Prepare Small Categories
+
+--- Auto-prepares descriptions for small categories (<= MAX_AUTO_PREPARE tasks).
+--- Called after Phase 1 (immediate) and Phase 2 (BG batch) so that small
+--- categories are fully populated without requiring a click.
+--- Skips categories where all tasks already have descriptions.
+local function auto_prepare_small_categories()
+    for effect_name, tasks in pairs(board_data) do
+        if #tasks <= MAX_AUTO_PREPARE then
+            local needs_prepare = false
+            for _, task_obj in ipairs(tasks) do
+                if not task_obj.task_description then
+                    needs_prepare = true
+                    break
+                end
+            end
+            if needs_prepare then
+                Log.info("PREP", "auto_prepare: category=%s has %d tasks, preparing",
+                    effect_name, #tasks)
+                prepare_category_descriptions(tasks)
+                -- Clean up empty categories left by blacklist/merge removal
+                if #tasks == 0 then
+                    board_data[effect_name] = nil
+                    Log.info("PREP", "auto_prepare: removed empty category=%s", effect_name)
+                end
+            end
+        end
+    end
+end
+
+-- Task Description Preparation (Heavy - Lazy Loaded on Click, Auto for Small Categories)
+
+--- Executes condlist/fetch logic for one task. Triggers give_talk_message2 intercepted by override module.
+--- Skips tasks whose NPC went offline - marks offline=true for removal.
+local function prepare_task_description(task_obj)
+    local t_start = os.clock()
+
+    -- Guard: NPC must be online for condlist evaluation.
+    -- Game scripts called during pick_section_from_condlist rely on
+    -- GetTalkingNpc / get_speaker returning a valid object (e.g. ranks.get_obj_rank_name).
+    local npc_obj = level.object_by_id(task_obj.npc_id)
+    if not npc_obj then
+        Log.warn("PREP", "NPC OFFLINE key=%s npc_id=%s - removing",
+            tostring(task_obj.key), tostring(task_obj.npc_id))
+        Log.stats_fail()
+        task_obj.offline = true
+        return
+    end
+
+    currently_processed_npc_id = task_obj.npc_id
+
+    local task_id = task_obj.task_id
+    local task_ini = task_manager.task_ini
+
+    local on_job_descr_result = nil
+    local on_job_descr = task_id and task_ini:r_string_ex(task_id, "on_job_descr")
+    if on_job_descr then
+        local cond = xr_logic.parse_condlist(db.actor, "task_manager", "condlist", on_job_descr)
+        if cond then
+            local pick_result = xr_logic.pick_section_from_condlist(db.actor, db.actor, cond)
+            on_job_descr_result = tostring(pick_result)
+        else
+            on_job_descr_result = "parse_condlist=nil"
+            Log.warn("PREP", "parse_condlist returned nil for key=%s task_id=%s",
+                tostring(task_obj.key), tostring(task_id))
+            Log.stats_fail()
+        end
+    end
+
+    local fetch_descr_triggered = false
+    local fetch_descr = task_id and task_ini:r_string_ex(task_id, "fetch_descr")
+    if fetch_descr then
+                local ok, err = pcall(axr_task_manager.trigger_fetch_func, task_id)
+        fetch_descr_triggered = true
+                if not ok then
+                        Log.write("prepare_task_description: trigger_fetch_func failed for %s: %s", tostring(task_id), tostring(err))
+                end
+    end
+
+    task_obj.task_description = get_long_task_description(task_obj)
+
+    currently_processed_npc_id = nil
+
+    -- Per-task trace into prep accumulator (single batched dump at end of category)
+    local elapsed = (os.clock() - t_start) * 1000
+    local cat = task_obj.category or "?"
+    -- Normalize ojd for display: pick_section_from_condlist can return ""
+    -- (empty section), which renders as "ojd= " and looks like a broken
+    -- field. Show "-" for both nil and empty-string results.
+    local ojd_display = (on_job_descr_result and on_job_descr_result ~= "")
+        and on_job_descr_result or "-"
+    Log.prep_record(cat, string.format("key=%s script=%s task_id=%s ojd=%s fetch=%s %.1fms",
+        tostring(task_obj.key), tostring(task_obj.script), tostring(task_id),
+        ojd_display,
+        fetch_descr_triggered and "yes" or "no", elapsed))
+end
+
+function get_long_task_description(task_obj)
+    local is_mechanic = task_obj.task_id and task_obj.task_id:find("mechanic_task")
+    local base_desc = game.translate_string(
+        (not is_mechanic and axr_task_manager.get_fetch_task_description(task_obj.task_id))
+        or axr_task_manager.get_task_job_description(task_obj.task_id)
+    )
+    return strformat(base_desc, dialogs._FETCH_TEXT or "")
+end
+
+--- Expands stash tasks with multiple candidates into multi-variant cards.
+--- Called after merge_with_duplicates (override window is already closed).
+--- For each unique stash task_id, rolls additional stash candidates using
+--- treasure_manager.get_random_stash, then creates variant task objects.
+--- The subsequent merge_with_duplicates call groups them into a multi-variant card.
+---
+--- Rolling happens HERE (data layer, once per unique task_id) instead of
+--- in the override (once per NPC) to avoid memory pressure from calling
+--- treasure_manager.get_random_stash inside the override window.
+
+--- Rolls a single stash candidate with the same filters as the original
+--- RollStash in tasks_stash.script (same-level, blacklist, collision).
+--- exclude_ids: set of target_ids to skip (already used candidates).
+--- exclude_lvls: set of lvl_target names to skip (already accepted levels).
+---   Prevents all variants collapsing onto the same level, which would
+---   otherwise be deduped by merge_with_duplicates (R#6 scenario:
+---   sv1=sv2=sv3=l07_military -> multi-variant card lost).
+--- Returns {target_id = number, lvl_target = string} or nil.
+local function roll_stash_candidate(exclude_ids, exclude_lvls)
+    local northernMaps = blacklist_helper.GetNorthernMaps()
+    local southernMaps = blacklist_helper.GetSouthernMaps()
+    local blacklistNorth = blacklist_helper.ShouldBlacklistNorth()
+    local blacklistedMaps = {}
+    local level_task = level.name()
+
+    if blacklistNorth then
+        blacklistedMaps = northernMaps
+    elseif northernMaps[level_task] then
+        blacklistedMaps = southernMaps
+    end
+
+    for attempt = 1, 50 do
+        local stash_id = treasure_manager.get_random_stash(nil, nil, true, true)
+        if not stash_id then
+            Log.warn("STASH", "roll_stash_candidate: get_random_stash returned nil on attempt %d", attempt)
+            Log.stats_fail()
+            return nil
+        end
+
+        local se_target = alife_object(stash_id)
+        if not se_target then
+            -- Stash object gone, try again
+        else
+            local lvl_target = alife():level_name(
+                game_graph():vertex(se_target.m_game_vertex_id):level_id())
+
+            -- Skip: same level as player
+            if lvl_target == level_task then
+                -- try again
+            -- Skip: blacklisted region (north/south)
+            elseif blacklistedMaps[lvl_target] then
+                -- try again
+            -- Skip: already used stash object
+            elseif exclude_ids and exclude_ids[stash_id] then
+                -- try again
+            -- Skip: already accepted level (variant dedup fix)
+            elseif exclude_lvls and exclude_lvls[lvl_target] then
+                -- try again
+            else
+                -- Check if another task already targets this stash
+                local targetCache = load_var(db.actor, tostring(stash_id))
+                if targetCache then
+                    local taskWithSameTarget = load_var(db.actor, tostring(targetCache))
+                    if taskWithSameTarget then
+                        -- Another task owns this stash, try again
+                    else
+                        -- Stale entry, clear it and accept this stash
+                        save_var(db.actor, tostring(stash_id), nil)
+                        return { target_id = stash_id, lvl_target = lvl_target }
+                    end
+                else
+                    return { target_id = stash_id, lvl_target = lvl_target }
+                end
+            end
+        end
+    end
+
+    Log.warn("STASH", "roll_stash_candidate: failed after 50 attempts")
+    Log.stats_fail()
+    return nil
+end
+
+-- ============================================================================
+-- Bounty Quest Multi-Variant System
+-- ============================================================================
+
+--- Loads previously saved bounty candidates for task_id and validates them.
+--- Returns:
+---   candidates table  - if saved, all targets valid, primary matches primary_target_id
+---   nil                - if no saved data, or any structural problem, or primary mismatch
+--- Side effects:
+---   - Non-primary candidates with gone/invalid NPCs are dropped; caller top-ups.
+---   - lvl_target is refreshed from the current se_obj position.
+---   - Duplicate levels are dropped so caller rolls unique-level replacements.
+---   - If primary ([1]) is missing/malformed/gone/mismatched, returns nil.
+local function load_validated_bounty_candidates(task_id, primary_target_id)
+    local saved = load_var(db.actor, task_id .. "_bounty_candidates")
+    if type(saved) ~= "table" or #saved == 0 then return nil end
+    if not saved[1].target_id or saved[1].target_id ~= primary_target_id then
+        Log.warn("BOUNTY", "load_validated: primary mismatch task_id=%s saved=%s current=%s -> re-roll",
+            tostring(task_id),
+            tostring(saved[1] and saved[1].target_id),
+            tostring(primary_target_id))
+        return nil
+    end
+
+    local is_valid = z_taskboard_overrides.is_bounty_target_valid
+    local valid = {}
+    local seen_lvls = {}
+
+    for i, c in ipairs(saved) do
+        if type(c) ~= "table" or not c.target_id then
+            Log.warn("BOUNTY", "load_validated: candidate[%d] malformed task_id=%s",
+                i, tostring(task_id))
+        else
+            local se = alife_object(c.target_id)
+            if not se then
+                Log.warn("BOUNTY", "load_validated: candidate[%d] gone task_id=%s target_id=%s",
+                    i, tostring(task_id), tostring(c.target_id))
+            elseif not is_valid(se) then
+                Log.warn("BOUNTY", "load_validated: candidate[%d] invalid task_id=%s target_id=%s",
+                    i, tostring(task_id), tostring(c.target_id))
+            else
+                local fresh_lvl = alife():level_name(
+                    game_graph():vertex(se.m_game_vertex_id):level_id())
+                if seen_lvls[fresh_lvl] then
+                    Log.warn("BOUNTY", "load_validated: candidate[%d] dup level task_id=%s lvl=%s",
+                        i, tostring(task_id), tostring(fresh_lvl))
+                else
+                    valid[#valid+1] = {
+                        target_id   = c.target_id,
+                        lvl_target  = fresh_lvl,
+                        target_comm = c.target_comm or alife_character_community(se),
+                        target_name = c.target_name or se:character_name(),
+                    }
+                    seen_lvls[fresh_lvl] = true
+                end
+            end
+        end
+    end
+
+    if not valid[1] or valid[1].target_id ~= primary_target_id then
+        Log.warn("BOUNTY", "load_validated: primary failed re-validation task_id=%s -> re-roll",
+            tostring(task_id))
+        return nil
+    end
+
+    return valid
+end
+
+--- Scans alife once, collects ALL valid bounty targets grouped by level.
+--- Returns: by_level = { lvl_name -> {{target_id, lvl_target, target_comm, target_name}, ...} }
+local function collect_all_bounty_targets()
+    local sim = alife()
+    local gg  = game_graph()
+    local is_valid = z_taskboard_overrides.is_bounty_target_valid
+
+    local by_level = {}
+    local count = 0
+
+    for id = 1, 65534 do
+        local se = sim:object(id)
+        if se and is_valid(se) then
+            local comm = alife_character_community(se)
+            if comm then
+                local lvl = sim:level_name(gg:vertex(se.m_game_vertex_id):level_id())
+                if not by_level[lvl] then by_level[lvl] = {} end
+                local lvl_list = by_level[lvl]
+                lvl_list[#lvl_list + 1] = {
+                    target_id   = id,
+                    lvl_target  = lvl,
+                    target_comm = comm,
+                    target_name = se:character_name(),
+                }
+                count = count + 1
+            end
+        end
+    end
+
+    -- Count levels for logging
+    local lvl_count = 0
+    for _ in pairs(by_level) do lvl_count = lvl_count + 1 end
+    Log.info("BOUNTY", "collect_all_bounty_targets: %d targets on %d levels", count, lvl_count)
+    return by_level
+end
+
+--- Picks one random bounty candidate from a pre-collected pool.
+--- by_level:       level -> targets map (from collect_all_bounty_targets)
+--- exclude_ids:    set target_id -> true
+--- exclude_lvls:   set lvl_name  -> true
+--- faction_lookup: table [faction]->true or nil - from tasks_bounty.script logic;
+---                 nil means no faction filter (all allowed).
+--- Returns {target_id, lvl_target, target_comm, target_name} or nil.
+local function pick_bounty_candidate(by_level, exclude_ids, exclude_lvls, faction_lookup)
+    -- Collect available levels (with at least one non-excluded target)
+    local available_lvls = {}
+    for lvl_name, targets in pairs(by_level) do
+        if not exclude_lvls[lvl_name] then
+            for _, t in ipairs(targets) do
+                if not exclude_ids[t.target_id]
+                    and (not faction_lookup or faction_lookup[t.target_comm])
+                then
+                    available_lvls[#available_lvls + 1] = lvl_name
+                    break
+                end
+            end
+        end
+    end
+
+    if #available_lvls == 0 then return nil end
+
+    -- Random level, then random target on that level
+    local chosen_lvl = available_lvls[math.random(#available_lvls)]
+    local targets = by_level[chosen_lvl]
+
+    local available_targets = {}
+    for _, t in ipairs(targets) do
+        if not exclude_ids[t.target_id]
+            and (not faction_lookup or faction_lookup[t.target_comm])
+        then
+            available_targets[#available_targets + 1] = t
+        end
+    end
+
+    if #available_targets == 0 then return nil end
+    return available_targets[math.random(#available_targets)]
+end
+
+--- Expands bounty tasks with multiple target candidates into multi-variant cards.
+--- Called after expand_stash_candidates (override window is already closed).
+--- For each unique bounty task_id, loads or rolls additional target candidates
+--- using a single pre-collected alife pool, then creates variant task objects.
+local function expand_bounty_candidates(tasks)
+    local variant_count = config.bounty_variant_count or 3
+    local expanded = 0
+    local expanded_task_ids = {}
+
+    -- Reuse cached pool (collected once per refresh)
+    if not bounty_pool then
+        bounty_pool = collect_all_bounty_targets()
+    end
+    local by_level = bounty_pool
+
+    for _, task_obj in ipairs(tasks) do
+        if not task_obj.has_variants
+            and not task_obj._bounty_expanded
+            and task_obj.script == "tasks_bounty"
+            and task_obj.bounty_target_id
+            and not expanded_task_ids[task_obj.task_id]
+        then
+            expanded_task_ids[task_obj.task_id] = true
+
+            -- Get faction_lookup saved by BountyQuestOverride (identical
+            -- to tasks_bounty.script:69-82 logic).  Falls back to nil = no filter.
+            -- task_var may be a non-table (boolean/number/string) for tasks
+            -- that save_var a primitive; type-check before indexing.
+            local faction_lookup = (type(task_obj.task_var) == "table")
+                and task_obj.task_var.faction_lookup
+
+            local saved = load_validated_bounty_candidates(
+                task_obj.task_id, task_obj.bounty_target_id)
+            local candidates, exclude, exclude_lvls
+
+            if saved and #saved > 0 then
+                -- Filter out candidates not in faction_lookup (may happen after
+                -- goodwill shift or if candidates were saved before this fix)
+                candidates = {}
+                for _, c in ipairs(saved) do
+                    if not faction_lookup or faction_lookup[c.target_comm] then
+                        candidates[#candidates + 1] = c
+                    else
+                        Log.warn("BOUNTY", "task_id=%s dropped non-lookup candidate %s (%s)",
+                            tostring(task_obj.task_id), tostring(c.target_id), tostring(c.target_comm))
+                    end
+                end
+                exclude = {}
+                exclude_lvls = {}
+                for _, c in ipairs(candidates) do
+                    exclude[c.target_id] = true
+                    exclude_lvls[c.lvl_target] = true
+                end
+                Log.info("BOUNTY", "task_id=%s REUSED %d candidates",
+                    tostring(task_obj.task_id), #candidates)
+            else
+                candidates = {}
+                exclude = {}
+                exclude_lvls = {}
+                local se = alife_object(task_obj.bounty_target_id)
+                if se then
+                    local lvl = alife():level_name(
+                        game_graph():vertex(se.m_game_vertex_id):level_id())
+                    table.insert(candidates, {
+                        target_id   = task_obj.bounty_target_id,
+                        lvl_target  = lvl,
+                        target_comm = (type(task_obj.task_var) == "table")
+                                       and task_obj.task_var.target_comm
+                                       or alife_character_community(se),
+                        target_name = (type(task_obj.task_var) == "table")
+                                       and task_obj.task_var.target_name
+                                       or se:character_name(),
+                    })
+                    exclude[task_obj.bounty_target_id] = true
+                    exclude_lvls[lvl] = true
+                end
+                Log.info("BOUNTY", "task_id=%s ROLLED fresh", tostring(task_obj.task_id))
+            end
+
+            -- Truncate only if variant_count is a concrete number (e.g. MCM override)
+            if variant_count and #candidates > variant_count then
+                for i = #candidates, variant_count + 1, -1 do
+                    candidates[i] = nil
+                end
+                exclude = {}
+                exclude_lvls = {}
+                for _, c in ipairs(candidates) do
+                    exclude[c.target_id] = true
+                    exclude_lvls[c.lvl_target] = true
+                end
+            end
+
+            -- Top-up from pre-collected pool (no alife scan)
+            -- nil variant_count -> fill until pool is exhausted
+            while variant_count == nil or #candidates < variant_count do
+                local c = pick_bounty_candidate(by_level, exclude, exclude_lvls, faction_lookup)
+                if not c then break end
+                table.insert(candidates, c)
+                exclude[c.target_id] = true
+                exclude_lvls[c.lvl_target] = true
+            end
+
+            -- Save candidates (accept_task clears this on acceptance)
+            if #candidates > 0 then
+                save_var(db.actor, task_obj.task_id .. "_bounty_candidates", candidates)
+            end
+
+            -- Create variant task objects for candidates 2..N
+            for i = 2, #candidates do
+                local c = candidates[i]
+                local dup = copy_task_obj(task_obj)
+
+                -- Unique key for entry_cache
+                dup.key = task_obj.npc_id .. "_" .. task_obj.task_id .. "_bv" .. i
+
+                dup.bounty_target_id = c.target_id
+                dup.task_details = game.translate_string("st_mm_new_game_name")
+                    .. " " .. (c.target_name or "?") .. "\\n"
+                    .. game.translate_string("st_mm_new_game_faction_2")
+                    .. " " .. game.translate_string(c.target_comm or "?") .. "\\n"
+                    .. game.translate_string("st_location")
+                    .. " " .. game.translate_string(c.lvl_target or "?")
+                dup.task_var = {
+                    lvl_task    = (type(task_obj.task_var) == "table")
+                                   and task_obj.task_var.lvl_task or level.name(),
+                    lvl_target  = c.lvl_target,
+                    target_id   = c.target_id,
+                    target_comm = c.target_comm,
+                    target_name = c.target_name,
+                }
+
+                dup.has_variants      = false
+                dup.duplicates        = nil
+                dup._bounty_expanded  = nil
+
+                entry_cache[dup.key] = dup
+                table.insert(tasks, dup)
+                expanded = expanded + 1
+            end
+
+            task_obj._bounty_expanded = true
+        end
+    end
+
+    if expanded > 0 then
+        Log.info("BOUNTY", "expand_bounty_candidates: %d bounty variants created", expanded)
+        merge_with_duplicates(tasks)
+    end
+end
+
+--- Loads previously saved stash candidates for task_id and validates them.
+--- Returns:
+---   candidates table  - if saved, all targets valid, primary matches task_obj.task_var.target_id
+---   nil                - if no saved data, or any structural problem, or primary mismatch
+--- Side effects:
+---   - Non-primary candidates with gone stash objects are dropped from the
+---     returned table; caller's top-up loop will roll replacements.
+---   - lvl_target is refreshed from the current se_obj position (the stash
+---     may have moved across level boundaries between save and now).
+---   - Duplicate levels (legacy saves from before exclude_lvls fix) are
+---     dropped so caller's top-up rolls unique-level replacements.
+---   - If primary ([1]) is missing/malformed/gone/mismatched, returns nil
+---     (full re-roll) - StashQuestOverride already re-rolled the primary
+---     in that case, so saved variants are stale anyway.
+local function load_validated_stash_candidates(task_obj)
+    local saved = load_var(db.actor, task_obj.task_id .. "_stash_candidates")
+    if type(saved) ~= "table" or #saved == 0 then return nil end
+
+    -- Primary must match current task_var.target_id.
+    -- If StashQuestOverride rolled a new primary (old stash gone),
+    -- saved candidates are stale - invalidate all.
+    -- task_var may be a non-table (boolean/number/string); type-check first.
+    local primary_target = (type(task_obj.task_var) == "table")
+        and task_obj.task_var.target_id
+    if not primary_target then return nil end
+    if type(saved[1]) ~= "table" or not saved[1].target_id
+        or saved[1].target_id ~= primary_target
+    then
+        Log.warn("STASH", "load_validated: primary mismatch task_id=%s saved=%s current=%s -> re-roll",
+            tostring(task_obj.task_id),
+            tostring(saved[1] and saved[1].target_id),
+            tostring(primary_target))
+        return nil
+    end
+
+    -- Validate each candidate: target_id present, se_obj exists, lvl_target refreshable
+    local valid = {}
+    local seen_lvls = {}
+    for i, c in ipairs(saved) do
+        if type(c) ~= "table" or not c.target_id or not c.lvl_target then
+            Log.warn("STASH", "load_validated: candidate[%d] malformed task_id=%s",
+                i, tostring(task_obj.task_id))
+        else
+            local se = alife_object(c.target_id)
+            if not se then
+                Log.warn("STASH", "load_validated: candidate[%d] target gone task_id=%s target_id=%s",
+                    i, tostring(task_obj.task_id), tostring(c.target_id))
+            else
+                -- Refresh lvl_target from current se_obj position (may have moved)
+                local fresh_lvl = alife():level_name(
+                    game_graph():vertex(se.m_game_vertex_id):level_id())
+                if seen_lvls[fresh_lvl] then
+                    -- Legacy save with duplicate levels - drop, top-up will replace
+                    Log.warn("STASH", "load_validated: candidate[%d] duplicate level task_id=%s lvl=%s",
+                        i, tostring(task_obj.task_id), tostring(fresh_lvl))
+                else
+                    valid[#valid+1] = {
+                        target_id  = c.target_id,
+                        lvl_target = fresh_lvl,
+                    }
+                    seen_lvls[fresh_lvl] = true
+                end
+            end
+        end
+    end
+
+    -- Primary must survive validation (alife_object check could have failed above)
+    if not valid[1] or valid[1].target_id ~= primary_target then
+        Log.warn("STASH", "load_validated: primary failed re-validation task_id=%s -> re-roll",
+            tostring(task_obj.task_id))
+        return nil
+    end
+
+    return valid
+end
+
+local function expand_stash_candidates(tasks)
+    local variant_count = config.stash_variant_count or 3
+    local expanded = 0
+    local expanded_task_ids = {} -- track which task_ids we've already expanded
+
+    for _, task_obj in ipairs(tasks) do
+        -- Only expand stash tasks that:
+        --   - aren't already multi-variant (from NPC-merge)
+        --   - haven't been expanded yet
+        --   - have a valid task_var with stash_type
+        --   - haven't been expanded for this task_id already
+        -- task_var must be a table with stash_type; some tasks save_var a
+        -- primitive (boolean/number/string), which would crash on .stash_type.
+        if not task_obj.has_variants
+            and not task_obj._stash_expanded
+            and type(task_obj.task_var) == "table"
+            and task_obj.task_var.stash_type
+            and not expanded_task_ids[task_obj.task_id]
+        then
+            expanded_task_ids[task_obj.task_id] = true
+
+            -- Stabilization: try to reuse previously saved candidates so
+            -- variants don't re-roll between refreshes (R#6+ bug: sv1 stable,
+            -- sv2/sv3 changed every refresh because save was written but
+            -- never loaded back). load_validated drops gone/duplicate
+            -- candidates; top-up below rolls replacements only for the gaps.
+            local saved = load_validated_stash_candidates(task_obj)
+            local candidates, exclude, exclude_lvls
+
+            if saved and #saved > 0 then
+                -- Reuse saved - variants are stable across refreshes
+                candidates = saved
+                exclude = {}
+                exclude_lvls = {}
+                for _, c in ipairs(candidates) do
+                    exclude[c.target_id] = true
+                    exclude_lvls[c.lvl_target] = true
+                end
+                Log.stash_record(string.format("task_id=%s REUSED saved candidates=%d",
+                    tostring(task_obj.task_id), #candidates))
+            else
+                -- Roll fresh candidates
+                candidates = {}
+                exclude = {}
+                exclude_lvls = {}
+                local primary_target = task_obj.task_var.target_id
+                if primary_target then
+                    table.insert(candidates, {
+                        target_id  = primary_target,
+                        lvl_target = task_obj.task_var.lvl_target,
+                    })
+                    exclude[primary_target] = true
+                    if task_obj.task_var.lvl_target then
+                        exclude_lvls[task_obj.task_var.lvl_target] = true
+                    end
+                end
+                Log.stash_record(string.format("task_id=%s ROLLED fresh",
+                    tostring(task_obj.task_id)))
+            end
+
+            -- Truncate if saved has more candidates than current variant_count
+            -- (e.g. user lowered STASH_VARIANT_COUNT via MCM)
+            if #candidates > variant_count then
+                for i = #candidates, variant_count + 1, -1 do
+                    candidates[i] = nil
+                end
+                -- Rebuild exclude sets from the truncated list
+                exclude = {}
+                exclude_lvls = {}
+                for _, c in ipairs(candidates) do
+                    exclude[c.target_id] = true
+                    exclude_lvls[c.lvl_target] = true
+                end
+                Log.stash_record(string.format("task_id=%s truncated saved to %d",
+                    tostring(task_obj.task_id), #candidates))
+            end
+
+            -- Top up to variant_count. Handles:
+            --   - fresh roll (candidates starts with primary only or empty)
+            --   - saved with fewer candidates than variant_count
+            --   - saved with some candidates dropped by load_validated
+            -- exclude: by target_id (same stash object).
+            -- exclude_lvls: by lvl_target name (same level - prevents
+            --   all variants collapsing to one level and being deduped
+            --   by merge_with_duplicates, see R#6 in logs).
+            while #candidates < variant_count do
+                local c = roll_stash_candidate(exclude, exclude_lvls)
+                if not c then break end
+                table.insert(candidates, c)
+                exclude[c.target_id] = true
+                exclude_lvls[c.lvl_target] = true
+            end
+
+            -- Per-task_id trace into stash accumulator (batched dump)
+            local cand_summary = {}
+            for ci, c in ipairs(candidates) do
+                cand_summary[#cand_summary+1] = string.format("sv%d=%s", ci, tostring(c.lvl_target))
+            end
+            Log.stash_record(string.format("task_id=%s candidates=%d [%s]",
+                tostring(task_obj.task_id), #candidates, table.concat(cand_summary, " ")))
+
+            -- Always re-save (covers fresh roll, top-up, lvl_target refresh,
+            -- and truncated saves). accept_task clears this on acceptance.
+            if #candidates > 0 then
+                save_var(db.actor, task_obj.task_id .. "_stash_candidates", candidates)
+            end
+
+            -- Create variant task objects for candidates 2..N
+            for i = 2, #candidates do
+                local c = candidates[i]
+                if c and c.target_id and c.lvl_target then
+                    local dup = copy_task_obj(task_obj)
+
+                    -- Unique key for entry_cache (different from primary)
+                    dup.key = task_obj.npc_id .. "_" .. task_obj.task_id .. "_sv" .. i
+
+                    -- Different details text (different location) so merge treats as variant
+                    dup.task_details = game.translate_string("st_location")
+                        .. " " .. game.translate_string(c.lvl_target)
+
+                    -- Own task_var pointing to this candidate's stash
+                    dup.task_var = {
+                        lvl_task   = task_obj.task_var.lvl_task,
+                        lvl_target = c.lvl_target,
+                        target_id  = c.target_id,
+                        stash_type = task_obj.task_var.stash_type,
+                    }
+
+                    -- Copy title/icon from primary
+                    dup.task_title = task_obj.task_title
+                    dup.task_icon  = task_obj.task_icon
+
+                    -- No sub-variants of its own
+                    dup.has_variants     = false
+                    dup.duplicates       = nil
+                    dup._stash_expanded  = nil
+
+                    -- Register in entry_cache for accept_task lookup
+                    entry_cache[dup.key] = dup
+                    table.insert(tasks, dup)
+                    expanded = expanded + 1
+                end
+            end
+
+            -- Mark as expanded to prevent re-expansion on re-prepare
+            task_obj._stash_expanded = true
+        end
+    end
+
+    if expanded > 0 then
+        Log.info("STASH", "expand_stash_candidates: %d stash variants created", expanded)
+        -- Re-merge to group new variants into multi-variant cards
+        merge_with_duplicates(tasks)
+        -- Flush per-task_id stash trace as a single batched dump
+        Log.stash_end()
+    end
+end
+
+--- Loads descriptions for all tasks in a category (first click, or auto for small categories).
+--- Sets currently_processed_task_data + capture_next_flag so both direct and
+--- deferred give_talk_message2 calls store details directly into task_obj fields.
+--- Idempotent: skips tasks that already have task_description.
+function prepare_category_descriptions(tasks)
+    local category = tasks[1] and tasks[1].category or "?"
+    local to_prepare = 0
+    for _, task_obj in ipairs(tasks) do
+        if not task_obj.task_description then
+            to_prepare = to_prepare + 1
+        end
+    end
+    Log.info("PREP", "prepare_category_descriptions: cat=%s %d/%d tasks need preparation",
+        tostring(category), to_prepare, #tasks)
+
+    local t_cat_start = os.clock()
+    Log.prep_begin(category)
+    Log.merge_begin()
+
+    z_taskboard_overrides.StartOverride()
+    local ok_count = 0
+    local fail_count = 0
+    -- Track tasks for which we ran prepare_task_description, so we can
+    -- verify capture AFTER deferred CTE(0) calls have been replayed.
+    -- (Sync capture check inside the loop produces false-positives: many
+    -- tasks capture their details via give_talk_message2 invoked from a
+    -- deferred CTE(0), which only fires during ExecuteDeferredCalls below.)
+    local prepared_in_loop = {}
+    for idx, task_obj in ipairs(tasks) do
+        if not task_obj.task_description then
+            currently_processed_task_data = task_obj
+            capture_next_flag = true
+
+            local prep_t0 = os.clock()
+            prepare_task_description(task_obj)
+
+            -- Capture save_var data while it still belongs to THIS NPC.
+            task_obj.task_var = load_var(db.actor, task_obj.task_id)
+            if task_obj.task_var then
+                Log.prep_record(category, string.format("key=%s task_var=ok keys=%s",
+                    tostring(task_obj.key),
+                    (function()
+                        if type(task_obj.task_var) ~= "table" then return tostring(task_obj.task_var) end
+                        local ks = {}
+                        for k in pairs(task_obj.task_var) do ks[#ks+1] = k end
+                        table.sort(ks); return table.concat(ks, ",")
+                    end)()))
+            end
+            -- Capture bounty target_id (bounties_by_id is per-task_id, last NPC wins)
+            if axr_task_manager and axr_task_manager.bounties_by_id and axr_task_manager.bounties_by_id[task_obj.task_id] then
+                task_obj.bounty_target_id = axr_task_manager.bounties_by_id[task_obj.task_id]
+            end
+            -- Capture fetch item data
+            if task_obj.script == "tasks_fetch" then
+                task_obj.fetch_sec   = load_var(db.actor, task_obj.task_id .. "_fetch")
+                task_obj.fetch_count = load_var(db.actor, task_obj.task_id .. "_fetch_count")
+                if task_obj.fetch_sec then
+                    Log.prep_record(category, string.format("key=%s fetch_sec=%s count=%s",
+                        tostring(task_obj.key), tostring(task_obj.fetch_sec), tostring(task_obj.fetch_count)))
+                end
+            end
+
+            capture_next_flag = false
+            currently_processed_task_data = nil
+
+            -- Stash per-task timing for the post-deferred fail check below.
+            -- We do NOT check capture status here: for tasks that capture
+            -- via deferred CTE(0), task_title/task_details are still empty
+            -- at this point and would produce a false WARN.
+            prepared_in_loop[#prepared_in_loop+1] = {
+                task_obj     = task_obj,
+                prep_elapsed = (os.clock() - prep_t0) * 1000,
+            }
+        end
+    end
+    z_taskboard_overrides.StopOverride()
+
+    -- Execute deferred CTE(0) calls synchronously so captured details
+    -- are available in task_obj fields before DrawTaskList runs.
+    z_taskboard_overrides.ExecuteDeferredCalls()
+
+    -- Post-deferred capture verification.
+    -- Now that deferred give_talk_message2 calls have actually fired and
+    -- written into task_obj fields, an empty title+details truly means
+    -- capture failed. Log WARN + stats_fail only for genuine failures.
+    for _, entry in ipairs(prepared_in_loop) do
+        local t = entry.task_obj
+        if not t.task_title and not t.task_details and not t.offline then
+            Log.warn("PREP", "capture FAILED for key=%s script=%s task_id=%s (%.0fms, no details)",
+                tostring(t.key), tostring(t.script), tostring(t.task_id), entry.prep_elapsed)
+            Log.stats_fail()
+            fail_count = fail_count + 1
+        else
+            ok_count = ok_count + 1
+        end
+    end
+
+    local t_cat_end = os.clock()
+    Log.stats_prep((t_cat_end - t_cat_start) * 1000, category)
+
+    -- Flush per-task batched dump for this category
+    Log.prep_end(category, string.format("category=%s tasks=%d ok=%d fail=%d prep=%.0fms",
+        tostring(category), #tasks, ok_count, fail_count, (t_cat_end - t_cat_start) * 1000))
+    Log.merge_end(string.format("category=%s merge details", tostring(category)))
+
+    -- Remove tasks blacklisted by their on_job_descr effects
+    local blacklisted = 0
+    local i = 1
+    while i <= #tasks do
+        if blacklist_helper.TaskBlacklist[tasks[i].task_id] then
+            table.remove(tasks, i)
+            blacklisted = blacklisted + 1
+        else
+            i = i + 1
+        end
+    end
+    if blacklisted > 0 then
+        Log.info("PREP", "prepare_category_descriptions: removed %d blacklisted tasks (cat=%s)",
+            blacklisted, tostring(category))
+    end
+
+    -- Remove tasks whose NPC went offline during preparation
+    local offline_removed = 0
+    i = 1
+    while i <= #tasks do
+        if tasks[i].offline then
+            entry_cache[tasks[i].key] = nil
+            table.remove(tasks, i)
+            offline_removed = offline_removed + 1
+        else
+            i = i + 1
+        end
+    end
+    if offline_removed > 0 then
+        Log.info("PREP", "prepare_category_descriptions: removed %d offline NPC tasks (cat=%s)",
+            offline_removed, tostring(category))
+    end
+
+    -- Hide hostage rescue tasks with the same target before the task_id merge.
+    dedupe_hostage_tasks(tasks)
+
+    -- Merge: group same task_id into multi-variant cards, remove exact duplicates
+    local t_merge_start = os.clock()
+    Log.merge_begin()
+    merge_with_duplicates(tasks)
+    Log.merge_end(string.format("category=%s merge details", tostring(category)))
+    Log.stats_merge((os.clock() - t_merge_start) * 1000)
+
+    -- Expand stash tasks with multiple candidates into multi-variant cards
+    local t_stash_start = os.clock()
+    Log.stash_begin()
+    expand_stash_candidates(tasks)
+    Log.stats_stash((os.clock() - t_stash_start) * 1000)
+
+    -- Expand bounty tasks with multiple target candidates into multi-variant cards
+    local t_bounty_start = os.clock()
+    expand_bounty_candidates(tasks)
+    Log.info("PREP", "expand_bounty_candidates: %.1fms", (os.clock() - t_bounty_start) * 1000)
+
+    Log.flush()
+end
+
+-- Faulty Task Diagnostic Logging
+
+--- Logs exhaustive diagnostic information for a faulty task.
+--- Collects every available data point so the root cause of a faulty state
+--- can be determined from the log alone.
+function log_faulty_details(task_obj)
+    local task_id = task_obj.task_id
+    local task_ini = task_manager.task_ini
+    local W = Log.write
+
+    W("[ERR][FAULT] FAULTY DETAIL ─────────────────────────────────────────")
+    -- A. Identification
+    W("  key=%s task_id=%s npc_id=%s", tostring(task_obj.key), tostring(task_id), tostring(task_obj.npc_id))
+    W("  npc_name=%s category=%s script=%s", tostring(task_obj.npc_name), tostring(task_obj.category), tostring(task_obj.script))
+
+    -- B. Task object state
+    W("  has_details=%s task_title=%s task_details=%s task_icon=%s",
+        tostring(task_obj.has_details),
+        tostring(task_obj.task_title),
+        tostring(task_obj.task_details and task_obj.task_details:sub(1, 120) or nil),
+        tostring(task_obj.task_icon))
+    W("  task_description=%s faulty=%s wtf=%s offline=%s reached_limit=%s",
+        tostring(task_obj.task_description and task_obj.task_description:sub(1, 80) or nil),
+        tostring(task_obj.faulty), tostring(task_obj.wtf),
+        tostring(task_obj.offline), tostring(task_obj.reached_limit))
+    W("  capture_tracked=%d", task_obj.capture_tracked or 0)
+
+    -- task_var
+    local tv = task_obj.task_var
+    if tv then
+        if type(tv) == "table" then
+            local tv_keys = {}
+            for k, _ in pairs(tv) do table.insert(tv_keys, k) end
+            table.sort(tv_keys)
+            W("  task_var: type=table keys=%s", table.concat(tv_keys, ","))
+        else
+            W("  task_var: type=%s value=%s", type(tv), tostring(tv))
+        end
+    else
+        W("  task_var: nil")
+    end
+
+    -- Bounty / fetch
+    W("  bounty_target_id=%s", tostring(task_obj.bounty_target_id))
+    if task_obj.fetch_sec then
+        W("  fetch_sec=%s fetch_count=%s", tostring(task_obj.fetch_sec), tostring(task_obj.fetch_count))
+    else
+        W("  fetch_sec=nil fetch_count=nil")
+    end
+
+    -- C. INI fields
+    if task_id then
+        local on_job_descr      = task_ini:r_string_ex(task_id, "on_job_descr")
+        local fetch_descr       = task_ini:r_string_ex(task_id, "fetch_descr")
+        local fetch_func        = task_ini:r_string_ex(task_id, "fetch_func")
+        local title_key         = task_ini:r_string_ex(task_id, "title")
+        local title_tr          = title_key and game.translate_string(title_key) or nil
+        local icon_val          = task_ini:r_string_ex(task_id, "icon")
+        local descr_key         = task_ini:r_string_ex(task_id, "descr")
+        local descr_tr          = descr_key and game.translate_string(descr_key) or nil
+        local cat_override      = task_ini:r_string_ex(task_id, "task_category_override")
+        local nta_task_details  = task_ini:r_string_ex(task_id, "nta_task_details")
+
+        W("  ON_JOB_DESCR: %s", tostring(on_job_descr))
+        W("  FETCH_DESCR: %s", tostring(fetch_descr))
+        W("  FETCH_FUNC: %s", tostring(fetch_func))
+        W("  title_key=%s title_tr=%s", tostring(title_key), tostring(title_tr and title_tr:sub(1, 80) or nil))
+        W("  icon=%s", tostring(icon_val))
+        if descr_key then
+            W("  descr_key=%s descr_tr=%s", tostring(descr_key), tostring(descr_tr and descr_tr:sub(1, 120) or nil))
+        else
+            W("  descr_key=nil")
+        end
+        W("  task_category_override=%s", tostring(cat_override))
+        W("  nta_task_details=%s", tostring(nta_task_details and nta_task_details:sub(1, 120) or nil))
+    else
+        W("  task_id is nil - cannot read INI fields")
+    end
+
+    -- D. Capture state
+    local pda_shown = false
+    pcall(function()
+        pda_shown = ActorMenu.get_pda_menu():IsShown()
+    end)
+    W("  CAPTURE: flag=%s processed_data_match=%s npc_id_match=%s pda_shown=%s",
+        tostring(capture_next_flag),
+        tostring(currently_processed_task_data == task_obj),
+        tostring(currently_processed_npc_id == task_obj.npc_id),
+        tostring(pda_shown))
+
+    -- E. NPC state
+    local npc_obj = task_obj.npc_id and level.object_by_id(task_obj.npc_id)
+    if npc_obj then
+        local ok_alive, npc_alive = pcall(function() return npc_obj:alive() end)
+        local npc_section = "err"
+        pcall(function() npc_section = npc_obj:section() end)
+        local npc_comm = "err"
+        pcall(function() npc_comm = npc_obj:character_community() end)
+        W("  NPC: online=true alive=%s community=%s section=%s", tostring(ok_alive and npc_alive), tostring(npc_comm), tostring(npc_section))
+    else
+        W("  NPC: offline (id=%s)", tostring(task_obj.npc_id))
+    end
+
+    -- F. Override state
+    local ov_enabled, ov_deferred = false, 0
+    pcall(function()
+        ov_enabled, ov_deferred = z_taskboard_overrides.get_override_state()
+    end)
+    W("  OVERRIDE: enabled=%s deferred=%d", tostring(ov_enabled), ov_deferred)
+
+    -- G. IGI system
+    local has_igi_module = not not _G.igi_generic_task
+    local has_igi_cache  = false
+    local has_igi_desc   = not not _G.igi_description
+    local has_igi_new_api = false
+    local has_igi_old_api = false
+    if has_igi_module and task_id then
+        has_igi_cache = not not (igi_generic_task.TASK_SETUP and igi_generic_task.TASK_SETUP[task_id])
+    end
+    if has_igi_desc then
+        has_igi_new_api = not not igi_description.get_task_text_values
+        has_igi_old_api = not not igi_description.get_postpone_intel
+    end
+    W("  IGI: module=%s cache=%s description=%s new_api=%s old_api=%s",
+        tostring(has_igi_module), tostring(has_igi_cache), tostring(has_igi_desc),
+        tostring(has_igi_new_api), tostring(has_igi_old_api))
+
+    -- H. Blacklist
+    local is_blacklisted = blacklist_helper and blacklist_helper.TaskBlacklist and not not blacklist_helper.TaskBlacklist[task_id]
+    W("  BLACKLIST: %s", tostring(is_blacklisted))
+
+    -- I. Task manager
+    local in_available = false
+    if axr_task_manager and axr_task_manager.available_tasks then
+        local av = axr_task_manager.available_tasks[task_obj.npc_id]
+        if av then
+            for _, tid in ipairs(av) do
+                if tid == task_id then in_available = true; break end
+            end
+        end
+    end
+    local in_task_info = false
+    pcall(function()
+        local tm = task_manager.get_task_manager()
+        in_task_info = not not (tm and tm.task_info and tm.task_info[task_id])
+    end)
+    W("  TASK_MANAGER: in_available=%s in_task_info=%s", tostring(in_available), tostring(in_task_info))
+
+    -- J. Quest-specific data
+    local bounty_id = nil
+    pcall(function()
+        if axr_task_manager and axr_task_manager.bounties_by_id then
+            bounty_id = axr_task_manager.bounties_by_id[task_id]
+        end
+    end)
+    W("  BOUNTY: bounties_by_id=%s", tostring(bounty_id))
+
+    local save_v = nil
+    pcall(function()
+        save_v = load_var(db.actor, task_id)
+    end)
+    if save_v then
+        if type(save_v) == "table" then
+            local sv_keys = {}
+            for k, _ in pairs(save_v) do table.insert(sv_keys, k) end
+            table.sort(sv_keys)
+            W("  SAVE_VAR: type=table keys=%s", table.concat(sv_keys, ","))
+        else
+            W("  SAVE_VAR: type=%s value=%s", type(save_v), tostring(save_v))
+        end
+    else
+        W("  SAVE_VAR: nil")
+    end
+
+    W("[ERR][FAULT] FAULTY END ─────────────────────────────────────────────")
+end
+
+-- Task Detail Resolution
+
+--- Writes IGI details directly into task_obj. Returns true if IGI data was found.
+local function resolve_igi_details(task_obj)
+    if not igi_generic_task then return false end
+
+    local task_id = task_obj.task_id
+    local cache = task_id and igi_generic_task.TASK_SETUP[task_id]
+    if not cache then return false end
+
+    local fetch_section, fetch_amount
+
+    -- New IGI API
+    if igi_description and igi_description.get_task_text_values then
+        if cache.requirements and cache.entities then
+            for _, entity in ipairs(cache.entities) do
+                if entity.section_name then
+                    fetch_section = entity.section_name
+                    fetch_amount  = entity.amount or 1
+                    break
+                end
+            end
+        end
+
+        local title, text, icon = igi_description.get_task_text_values(cache)
+        local details_text = text or ""
+
+        if a_ui_pda_inventory_cache and fetch_section then
+            a_ui_pda_inventory_cache.register_fetch_task_params(task_id, fetch_section, fetch_amount)
+            local count_text = a_ui_pda_inventory_cache.get_cached_fetch_count_text(fetch_section, fetch_amount)
+            if count_text ~= "" then
+                details_text = details_text .. "\n" .. count_text
+            end
+        end
+
+        task_obj.task_title   = title
+        task_obj.task_details = details_text
+        task_obj.task_icon    = icon
+        task_obj.faulty       = (text:gsub("\\n", "") == "")
+        task_obj.wtf          = true
+        Log.dbg("PREP", "resolve_igi_details: NEW api resolved key=%s", tostring(task_obj.key))
+        if task_obj.faulty then
+            log_faulty_details(task_obj)
+        end
+        return true
+    end
+
+    -- Old IGI API
+    if igi_description and igi_description.get_postpone_intel then
+        if cache.setup then
+            for _, entry in pairs(cache.setup) do
+                if type(entry) == "table"
+                    and entry.entity_type == "item"
+                    and entry.section_name
+                then
+                    fetch_section = entry.section_name
+                    fetch_amount  = entry.amount or entry.how_much or 1
+                    break
+                end
+            end
+        end
+
+        local igi_details = igi_description.get_postpone_intel(cache)
+        local details_text = igi_details.text or ""
+
+        if a_ui_pda_inventory_cache and fetch_section then
+            a_ui_pda_inventory_cache.register_fetch_task_params(task_id, fetch_section, fetch_amount)
+            local count_text = a_ui_pda_inventory_cache.get_cached_fetch_count_text(fetch_section, fetch_amount)
+            if count_text ~= "" then
+                details_text = details_text .. "\n" .. count_text
+            end
+        end
+
+        task_obj.task_title   = igi_details.caption
+        task_obj.task_details = details_text
+        task_obj.task_icon    = igi_details.icon
+        task_obj.faulty       = (details_text:gsub("\\n", "") == "")
+        task_obj.wtf          = true
+        Log.dbg("PREP", "resolve_igi_details: OLD api resolved key=%s", tostring(task_obj.key))
+        if task_obj.faulty then
+            log_faulty_details(task_obj)
+        end
+        return true
+    end
+
+    Log.dbg("PREP", "resolve_igi_details: no IGI api available for key=%s", tostring(task_obj.key))
+    return false
+end
+
+--- Resolves details for UI display. Reads/writes directly on task_obj.
+--- Returns task_obj if details found or faulty (task_obj.faulty=true), false if no details available.
+function get_task_details_for_ui(task_obj)
+    -- 1. Already captured (add_tasks_details wrote fields directly)
+    if task_obj.task_title or task_obj.task_details then
+        Log.stats_cache(1, 0)
+        -- Per-key trace suppressed (was noisy); cache hit is the common case.
+        return task_obj
+    end
+
+    -- 2. IGI system - writes into task_obj
+    if resolve_igi_details(task_obj) then
+        Log.stats_cache(1, 0)
+        return task_obj
+    end
+
+    -- 3. Faulty: has_details=true but no data found anywhere
+    if task_obj.has_details then
+        task_obj.faulty = true
+        Log.warn("PREP", "get_task_details_for_ui: FAULTY key=%s task_id=%s on_job_descr=%s fetch_descr=%s",
+            tostring(task_obj.key), tostring(task_obj.task_id),
+            tostring(not not (task_obj.task_id and task_manager.task_ini:r_string_ex(task_obj.task_id, "on_job_descr"))),
+            tostring(not not (task_obj.task_id and task_manager.task_ini:r_string_ex(task_obj.task_id, "fetch_descr")))
+        )
+        Log.stats_fail()
+        log_faulty_details(task_obj)
+        return task_obj
+    end
+
+    Log.stats_cache(0, 1)
+    Log.dbg("PREP", "get_task_details_for_ui: no details key=%s", tostring(task_obj.key))
+    return false
+end
+
+-- Active Task Management
+
+cancel_tasks = {}
+
+function get_active_game_tasks()
+    local tm = task_manager.get_task_manager()
+    if not tm then return {} end
+
+    local tasks = {}
+    for task_id, task in pairs(tm.task_info) do
+        if task and task.t then
+            tasks[task_id] = task
+        end
+    end
+    return tasks
+end
+
+function purge_stale_cancel_entries()
+    local active = get_active_game_tasks()
+    local i = 1
+    local purged = 0
+    while i <= #cancel_tasks do
+        if not active[cancel_tasks[i].task_id] then
+            Log.dbg("CANCEL", "purge_stale_cancel_entries: purging key=%s task_id=%s", tostring(cancel_tasks[i].key), tostring(cancel_tasks[i].task_id))
+            table.remove(cancel_tasks, i)
+            purged = purged + 1
+        else
+            i = i + 1
+        end
+    end
+    if purged > 0 then
+        Log.info("CANCEL", "purge_stale_cancel_entries: purged %d stale entries, remaining=%d", purged, #cancel_tasks)
+    end
+end
+
+--- Removes all tasks with the same task_id from board_data (duplicate quest slots).
+--- Called after accept_task since only one instance of a task_id can be active.
+local function remove_duplicate_tasks(task_id, exclude_key)
+    local removed = 0
+    for cat_name, tasks in pairs(board_data) do
+        local i = 1
+        while i <= #tasks do
+            if tasks[i].task_id == task_id and tasks[i].key ~= exclude_key then
+                Log.dbg("CANCEL", "remove_duplicate_tasks: removed key=%s (same task_id=%s as accepted)",
+                    tostring(tasks[i].key), tostring(task_id))
+                table.remove(tasks, i)
+                removed = removed + 1
+            else
+                i = i + 1
+            end
+        end
+        if #tasks == 0 then
+            board_data[cat_name] = nil
+        end
+    end
+    if removed > 0 then
+        Log.info("CANCEL", "remove_duplicate_tasks: %d duplicates removed for task_id=%s", removed, tostring(task_id))
+        board_dirty = true
+    end
+    return removed
+end
+
+--- Accepts a task by its unique key. Copies task_obj for cancel_tasks (shallow copy).
+function accept_task(key)
+    local task_obj = entry_cache[key]
+    if not task_obj then
+        Log.warn("ACCEPT", "accept_task: key=%s NOT FOUND in entry_cache", tostring(key))
+        Log.stats_fail()
+        return false
+    end
+
+    -- Guard: NPC must be alive and online to accept the task.
+    -- If the quest giver died or unloaded between DrawTaskList and the click,
+    -- silently drop the task (no give_task, no UI alert). The board will be
+    -- rebuilt via board_dirty on the next Update() pass.
+    local npc = task_obj.npc_id and level.object_by_id(task_obj.npc_id)
+    if not npc or not npc:alive() then
+        Log.dbg("ACCEPT", "accept_task: NPC dead/gone, silently dropped key=%s task_id=%s npc_id=%s",
+            tostring(key), tostring(task_obj.task_id), tostring(task_obj.npc_id))
+
+        -- 1. Remove from entry_cache
+        entry_cache[key] = nil
+
+        -- 2. Remove from board_data: top-level entries + variant duplicates.
+        -- Multi-variant cards keep their primary; if a variant row is dropped,
+        -- the card degrades to single-variant or fewer variants. If the
+        -- primary itself is dropped and no variants remain, the whole card
+        -- disappears on the next DrawTaskList pass.
+        for cat_name, tasks in pairs(board_data) do
+            local i = 1
+            while i <= #tasks do
+                local t = tasks[i]
+                if t.key == key then
+                    table.remove(tasks, i)
+                    -- don't increment i; next item shifts into position
+                elseif t.has_variants and t.duplicates then
+                    -- Remove from duplicates list of a multi-variant primary
+                    for di, dup in ipairs(t.duplicates) do
+                        if dup.key == key then
+                            table.remove(t.duplicates, di)
+                            break
+                        end
+                    end
+                    -- Degrade to single-variant if no variants left
+                    if #t.duplicates == 0 then
+                        t.has_variants = false
+                        t.duplicates   = nil
+                    end
+                    i = i + 1
+                else
+                    i = i + 1
+                end
+            end
+        end
+
+        -- 3. Flag board for full redraw on next Update()
+        board_dirty = true
+
+        return false
+    end
+
+    Log.info("ACCEPT", "accept_task: key=%s script=%s task_id=%s npc_id=%s", tostring(key), tostring(task_obj.script), tostring(task_obj.task_id), tostring(task_obj.npc_id))
+
+    -- Write back this NPC's task_var before give_task so the correct
+    -- save_var is active (another NPC with same task_id may have overwritten it).
+    if task_obj.task_var then
+        save_var(db.actor, task_obj.task_id, task_obj.task_var)
+        Log.dbg("ACCEPT", "accept_task: wrote task_var for key=%s", tostring(key))
+    end
+    -- Clear stash candidates after accepting a stash variant.
+    -- task_var may be a non-table (boolean/number/string) - type-check first.
+    if type(task_obj.task_var) == "table" and task_obj.task_var.stash_type then
+        save_var(db.actor, task_obj.task_id .. "_stash_candidates", nil)
+        if task_obj.task_var.target_id then
+            save_var(db.actor, tostring(task_obj.task_var.target_id), task_obj.task_id)
+        end
+        Log.dbg("ACCEPT", "accept_task: cleared stash candidates for key=%s", tostring(key))
+    end
+    -- Clear bounty candidates after accepting a bounty variant
+    if task_obj.script == "tasks_bounty" then
+        save_var(db.actor, task_obj.task_id .. "_bounty_candidates", nil)
+        Log.dbg("ACCEPT", "accept_task: cleared bounty candidates for key=%s", tostring(key))
+    end
+    -- Restore bounty target_id so the correct target is assigned
+    if task_obj.bounty_target_id and axr_task_manager and axr_task_manager.bounties_by_id then
+        axr_task_manager.bounties_by_id[task_obj.task_id] = task_obj.bounty_target_id
+        Log.dbg("ACCEPT", "accept_task: wrote bounty_target_id=%s for key=%s",
+            tostring(task_obj.bounty_target_id), tostring(key))
+    end
+    -- Register chosen bounty target squad for offline combat
+    if task_obj.bounty_target_id and task_obj.script == "tasks_bounty" then
+        local se = alife_object(task_obj.bounty_target_id)
+        if se and se.group_id and se.group_id ~= 65535 then
+            local squad = alife_object(se.group_id)
+            if squad then
+                sim_offline_combat.task_squads[squad.id] = true
+                Log.dbg("ACCEPT", "accept_task: registered squad=%d for offline combat key=%s",
+                    tostring(squad.id), tostring(key))
+            end
+        end
+    end
+    -- Write fetch data back so the correct item is active
+    if task_obj.fetch_sec then
+        save_var(db.actor, task_obj.task_id .. "_fetch", task_obj.fetch_sec)
+        if task_obj.fetch_count then
+            save_var(db.actor, task_obj.task_id .. "_fetch_count", task_obj.fetch_count)
+        end
+        Log.dbg("ACCEPT", "accept_task: wrote fetch for key=%s sec=%s count=%s",
+            tostring(key), tostring(task_obj.fetch_sec), tostring(task_obj.fetch_count))
+    end
+
+    currently_processed_npc_id = task_obj.npc_id
+    task_manager.get_task_manager():give_task(task_obj.task_id, task_obj.npc_id)
+    currently_processed_npc_id = nil
+
+    -- Restore task_var if give_task's on_init overwrote it with different values
+    if task_obj.task_var then
+        local new_var = load_var(db.actor, task_obj.task_id)
+        if new_var then
+            local changed = false
+            if type(task_obj.task_var) == "table" then
+                for k, v in pairs(task_obj.task_var) do
+                    if new_var[k] ~= v then changed = true; break end
+                end
+            else
+                -- Non-table task_var (boolean, number, string): compare directly
+                if new_var ~= task_obj.task_var then changed = true end
+            end
+            if changed then
+                save_var(db.actor, task_obj.task_id, task_obj.task_var)
+                Log.dbg("ACCEPT", "accept_task: restored task_var for key=%s", tostring(key))
+            end
+        end
+    end
+    -- Restore bounty target_id if give_task overwrote it
+    if task_obj.bounty_target_id and axr_task_manager and axr_task_manager.bounties_by_id then
+        if axr_task_manager.bounties_by_id[task_obj.task_id] ~= task_obj.bounty_target_id then
+            axr_task_manager.bounties_by_id[task_obj.task_id] = task_obj.bounty_target_id
+            Log.dbg("ACCEPT", "accept_task: restored bounty_target_id=%s for key=%s",
+                tostring(task_obj.bounty_target_id), tostring(key))
+        end
+    end
+    -- Restore fetch data if give_task overwrote it
+    if task_obj.fetch_sec then
+        local new_sec = load_var(db.actor, task_obj.task_id .. "_fetch")
+        if new_sec ~= task_obj.fetch_sec then
+            save_var(db.actor, task_obj.task_id .. "_fetch", task_obj.fetch_sec)
+            if task_obj.fetch_count then
+                save_var(db.actor, task_obj.task_id .. "_fetch_count", task_obj.fetch_count)
+            end
+            Log.dbg("ACCEPT", "accept_task: restored fetch for key=%s sec=%s",
+                tostring(key), tostring(task_obj.fetch_sec))
+        end
+    end
+
+    -- Update NPC info in case it changed since scan
+    local npc = level.object_by_id(task_obj.npc_id)
+    if npc then
+        task_obj.npc_name      = npc:character_name()
+        task_obj.npc_community = npc:character_community()
+        task_obj.npc_icon      = npc:character_icon()
+    end
+
+    table.insert(cancel_tasks, copy_for_cancel(task_obj))
+
+    -- Remove other tasks with same task_id (only one instance can be active)
+    remove_duplicate_tasks(task_obj.task_id, task_obj.key)
+
+    Log.info("ACCEPT", "accept_task: done, cancel_tasks count=%d", #cancel_tasks)
+    return true
+end
+
+function get_cancel_task_npc_name(key)
+    -- Per-render call; suppress logging (was very noisy).
+    for _, entry in ipairs(cancel_tasks) do
+        if entry.key == key then
+            if entry.npc_name and entry.npc_name ~= "" then
+                return entry.npc_name
+            end
+            local npc = entry.npc_id and level.object_by_id(entry.npc_id)
+            if npc then
+                return npc:character_name()
+            end
+            return entry.task_id
+        end
+    end
+    return key
+end
+
+entry_cache = {}
+
+-- Cached bounty target pool (collected once per refresh, reused across categories)
+local bounty_pool = nil
+
+function clear_cached_data()
+    Log.info("RESET", "clear_cached_data")
+    entry_cache             = {}
+    capture_next_flag       = false
+    bounty_pool             = nil
+    bg_affected_categories  = nil
+
+    if a_ui_pda_inventory_cache then
+        a_ui_pda_inventory_cache.clear_fetch_task_params()
+    end
+end
+
+-- Dirty Flags (read by UI, set by data layer)
+
+board_dirty           = false  -- full rebuild of categories + task list
+categories_dirty      = false  -- incremental category update (new from BG)
+active_category_dirty = false  -- active category got new tasks, needs re-render
+bg_affected_categories = nil  -- set of category names that received new tasks from BG batches
+
+-- Background Generation
+
+--- BG status for UI to display progress counter.
+bg_status = { processed = 0, total = 0 }
+
+--- BG state: new refresh cancels any running process by incrementing generation.
+local bg_state = {
+    generation      = 0,
+    batch_counter   = 0,
+    queue           = {},
+    total_bg_npcs   = 0,
+    processed_npcs  = 0,
+}
+
+local function update_bg_status()
+    local state = bg_state
+    local processed = state.processed_npcs
+    local total     = state.total_bg_npcs
+
+    bg_status.processed = processed
+    bg_status.total     = total
+end
+
+--- Processes one background batch. Called via pcall wrapper (process_background_batch)
+--- to avoid killing the CTE chain on error.
+local function do_background_batch()
+    local state = bg_state
+    local current_gen = state.generation
+    local queue = state.queue
+
+    if current_gen ~= bg_state.generation then
+        Log.dbg("BG", "BG: stale callback gen=%d current=%d -- skipped", current_gen, bg_state.generation)
+        return
+    end
+    if not queue or #queue == 0 then
+        Log.dbg("BG", "BG: empty queue gen=%d -- done", current_gen)
+        update_bg_status()
+        return
+    end
+
+    local threshold = config.bg_npcs_per_frame or BG_NPCS_PER_FRAME
+    local remaining = #queue
+    local batch = {}
+    for i = 1, math.min(threshold, remaining) do
+        table.insert(batch, table.remove(queue, 1))
+    end
+    state.processed_npcs = state.processed_npcs + #batch
+
+    local t0 = os.clock()
+    generate_tasks_for_npcs(batch)
+    local t_gen = os.clock()
+
+    -- Merge new tasks into existing board_data
+    local new_data = get_prepared_task_data(batch)
+    local existing = board_data
+    if type(existing) ~= "table" then existing = {} end
+
+    local new_task_count = 0
+    local dedup_skipped = 0
+    local affected = {}  -- categories that received new tasks in this batch
+    for effect_name, tasks in pairs(new_data) do
+        if not existing[effect_name] then
+            existing[effect_name] = {}
+        end
+        for _, task_obj in ipairs(tasks) do
+            -- Soft dedup: skip only if exact same key (same NPC + same task_id) already exists.
+            -- Same task_id from different NPCs are kept - they become variants after merge.
+            local is_dup = false
+            for _, existing_task in ipairs(existing[effect_name]) do
+                if existing_task.key == task_obj.key then
+                    Log.dbg("BG", "BG dedup: skipped key=%s (exact duplicate)", tostring(task_obj.key))
+                    entry_cache[task_obj.key] = nil
+                    is_dup = true
+                    dedup_skipped = dedup_skipped + 1
+                    break
+                end
+            end
+            if not is_dup then
+                table.insert(existing[effect_name], task_obj)
+                affected[effect_name] = true
+                new_task_count = new_task_count + 1
+            end
+        end
+    end
+    if dedup_skipped > 0 then
+        Log.dbg("BG", "BG dedup: %d identical tasks skipped during merge", dedup_skipped)
+    end
+
+    filter_valid_tasks(existing)
+    local t_merge = os.clock()
+
+    local total_tasks = 0
+    local total_categories = 0
+    for effect_name, tasks in pairs(existing) do
+        total_categories = total_categories + 1
+        total_tasks = total_tasks + #tasks
+    end
+
+    board_data = existing
+
+    -- Set dirty flags instead of calling UI directly
+    if new_task_count > 0 then
+        categories_dirty = true
+        -- Merge affected categories into the persistent set (accumulates across
+        -- batches until the UI consumes it in Update()).
+        if not bg_affected_categories then
+            bg_affected_categories = {}
+        end
+        for k, _ in pairs(affected) do
+            bg_affected_categories[k] = true
+        end
+    end
+
+    -- Auto-prepare descriptions for small categories
+    auto_prepare_small_categories()
+
+    local t_flags = os.clock()
+
+    Log.info("BG", "BG#%d | batch=%d/%d gen=%.1fms merge=%.1fms flags=%.1fms total=%.1fms | +tasks=%d total=%d/%d%s",
+        current_gen, #batch, threshold,
+        (t_gen - t0) * 1000, (t_merge - t_gen) * 1000,
+        (t_flags - t_merge) * 1000, (t_flags - t0) * 1000,
+        new_task_count, total_tasks, total_categories,
+        new_task_count == 0 and " (skip redraw)" or "")
+
+    Log.flush()
+    update_bg_status()
+
+    if #queue > 0 then
+        bg_state.batch_counter = bg_state.batch_counter + 1
+        local interval = config.bg_frame_interval or BG_FRAME_INTERVAL
+        z_taskboard_overrides.original_CreateTimeEvent(
+            "z_taskboard_bg", "b" .. current_gen .. "_" .. bg_state.batch_counter,
+            interval, process_background_batch
+        )
+    else
+        Log.info("BG", "BG#%d complete -- all background NPCs processed", current_gen)
+    end
+end
+
+--- CTE callback: wraps batch in pcall to keep chain alive on error.
+function process_background_batch()
+    local ok, err = pcall(do_background_batch)
+    if not ok then
+        Log.error("BG", "BG ERROR: %s", tostring(err))
+        Log.stats_fail()
+        local queue = bg_state.queue
+        if queue and #queue > 0 then
+            bg_state.batch_counter = bg_state.batch_counter + 1
+            local interval = config.bg_frame_interval or BG_FRAME_INTERVAL
+            Log.warn("BG", "BG: recovering after error, remaining=%d", #queue)
+            z_taskboard_overrides.original_CreateTimeEvent(
+                "z_taskboard_bg", "b" .. bg_state.generation .. "_" .. bg_state.batch_counter,
+                interval, process_background_batch
+            )
+        else
+            Log.info("BG", "BG: no more NPCs after error -- stopping")
+        end
+    end
+    return true
+end
+
+--- Cancels running BG generation by bumping generation; stale callbacks exit on mismatch.
+local function cancel_background_generation()
+    bg_state.generation = bg_state.generation + 1
+    bg_state.queue = {}
+    Log.dbg("BG", "cancel_background_generation: gen=%d", bg_state.generation)
+end
+
+-- Reset Pipeline
+
+--- Board refresh: nearest NPCs immediate, rest in BG. Descriptions loaded lazily on click,
+--- or auto-prepared for small categories (<= MAX_AUTO_PREPARE tasks).
+--- No UI calls -- sets dirty flags for UI to pick up in Update().
+function reset_taskboard()
+    local current_time = time_global()
+    if current_time - last_refresh_time < REFRESH_COOLDOWN * 1000 then
+        Log.warn("RESET", "reset_taskboard: cooldown, skipping")
+        return
+    end
+    last_refresh_time = current_time
+
+    cancel_background_generation()
+
+    clear_cached_data()
+    purge_stale_cancel_entries()
+
+    Log.start_refresh()
+
+    local t_start = os.clock()
+    local npc_ids = scan_nearby_npcs()
+    local t_scan = os.clock()
+    Log.stats_scan((t_scan - t_start) * 1000)
+
+    -- Split into immediate and background groups (ids stay valid across frames)
+    local threshold = config.immediate_npc_threshold or IMMEDIATE_NPC_THRESHOLD
+    local immediate_npc_ids = {}
+    local background_npc_ids = {}
+    for i, npc_id in ipairs(npc_ids) do
+        if i <= threshold then
+            table.insert(immediate_npc_ids, npc_id)
+        else
+            table.insert(background_npc_ids, npc_id)
+        end
+    end
+    Log.stats_npcs(#immediate_npc_ids, #background_npc_ids)
+
+    -- Phase 1: generate tasks for nearest NPCs
+    generate_tasks_for_npcs(immediate_npc_ids)
+    local t_gen = os.clock()
+    Log.stats_gen((t_gen - t_scan) * 1000)
+
+    -- Phase 2: build category structure from immediate NPCs
+    board_data = get_prepared_task_data(immediate_npc_ids)
+    filter_valid_tasks(board_data)
+    auto_prepare_small_categories()
+    local t_prep = os.clock()
+    -- prep_ms already accumulated via Log.stats_prep inside prepare_category_descriptions
+
+    local imm_tasks = 0
+    local imm_cats = 0
+    for effect_name, tasks in pairs(board_data) do
+        imm_cats = imm_cats + 1
+        imm_tasks = imm_tasks + #tasks
+    end
+    Log.stats_tasks(imm_tasks, imm_cats)
+
+    -- Set dirty flag -- UI will pick this up in Update()
+    board_dirty = true
+
+    local t_draw = os.clock()
+    Log.stats_draw((t_draw - t_prep) * 1000)
+
+    -- IMMEDIATE prep total = wall-clock time between end-of-gen and end-of-prep.
+    -- This includes get_prepared_task_data + filter_valid_tasks +
+    -- auto_prepare_small_categories (which itself runs prepare_category_descriptions
+    -- -> prep + merge + stash). Show the same breakdown as SUMMARY so the two
+    -- lines are reconcilable: prep_total = wall-clock, [prep/merge/stash] =
+    -- accumulated stats from inside prepare_category_descriptions.
+    local s = Log.stats
+    local prep_acc   = s and s.prep_ms  or 0
+    local merge_acc  = s and s.merge_ms or 0
+    local stash_acc  = s and s.stash_ms or 0
+    Log.info("IMMEDIATE", "scan=%.1fms gen=%.1fms prep_total=%.1fms [prep=%.1fms merge=%.1fms stash=%.1fms] draw=%.1fms FREEZE=%.1fms | npcs=%d/%d tasks=%d/%d",
+        (t_scan - t_start) * 1000, (t_gen - t_scan) * 1000,
+        (t_prep - t_gen) * 1000, prep_acc, merge_acc, stash_acc,
+        (t_draw - t_prep) * 1000,
+        (t_draw - t_start) * 1000,
+        #immediate_npc_ids, #background_npc_ids, imm_tasks, imm_cats)
+
+    -- Phase 3: queue remaining NPCs for BG processing
+    if #background_npc_ids > 0 then
+        bg_state.generation = bg_state.generation + 1
+        bg_state.batch_counter = 0
+        bg_state.queue = background_npc_ids
+        bg_state.total_bg_npcs = #background_npc_ids
+        bg_state.processed_npcs = 0
+
+        update_bg_status()
+
+        local interval = config.bg_frame_interval or BG_FRAME_INTERVAL
+        Log.info("BG", "BACKGROUND | gen=%d npcs=%d per_frame=%d interval=%.2fs",
+            bg_state.generation, #background_npc_ids,
+            config.bg_npcs_per_frame or BG_NPCS_PER_FRAME, interval)
+        bg_state.batch_counter = 1
+        z_taskboard_overrides.original_CreateTimeEvent(
+            "z_taskboard_bg", "b" .. bg_state.generation .. "_1", interval,
+            process_background_batch
+        )
+    else
+        bg_status.processed = 0
+        bg_status.total = 0
+    end
+
+    Log.end_refresh()
+end
+
+-- Save / Load
+
+local SAVE_VERSION = 1
+local SAVE_KEY     = "tb_cancel_tasks"
+
+local function on_save_state(m)
+    local tasks = {}
+    for _, obj in ipairs(cancel_tasks) do
+        table.insert(tasks, copy_task_obj(obj))
+    end
+    m[SAVE_KEY] = {
+        version = SAVE_VERSION,
+        data    = tasks,
+    }
+    Log.dbg("SAVE", "on_save_state: saved %d cancel tasks", #cancel_tasks)
+end
+
+local function on_load_state(m)
+
+    local saved = m[SAVE_KEY]
+    if type(saved) ~= "table" then return end
+    if saved.version ~= SAVE_VERSION then
+        Log.warn("SAVE", "on_load_state: old cancel_tasks version %s, discarding", tostring(saved.version))
+        m[SAVE_KEY] = nil
+        return
+    end
+
+    cancel_tasks = {}
+    for _, obj in ipairs(saved.data or {}) do
+        if obj.key and obj.task_id then
+            table.insert(cancel_tasks, obj)
+        end
+    end
+    Log.dbg("SAVE", "on_load_state: loaded %d cancel tasks", #cancel_tasks)
+end
+
+-- Entry Point
+
+local function on_settings_loaded()
+    load_config()
+end
+
+function on_game_start()
+    RegisterScriptCallback("save_state", on_save_state)
+    RegisterScriptCallback("load_state", on_load_state)
+    RegisterScriptCallback("on_game_load", on_settings_loaded)
+    RegisterScriptCallback("on_option_change", on_settings_loaded)
+    Log.info("INIT", "on_game_start: registered callbacks")
+end

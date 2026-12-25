@@ -1,0 +1,13 @@
+<string_table>
+			<string id="st_wpn_korth_nxs">
+		<text>Korth NXS .357</text>
+	</string>
+	<string id="st_wpn_korth_nxs_descr">
+		<text>The NXS is an high end, 8 shots capacity revolver manufactured by the renowned German company Korth, and it is chambered in .357 magnum. This weapon is built on a large frame (the same platform used for the company’s .44 Remington Magnum revolvers) and its modern looks feature a ventilated barrel shroud for faster cooling and remarkable aesthetics. The hammer-forged precision barrel is housed with integrated Picatinny rails on top and bottom, for the option of a variety of accessories, making it very versatile. The cylinder includes a cut to accommodate moon clips for high reloading speeds. Finally, the NXS is finished in DLC, which makes this revolver as durable as it is beautiful… and deadly.
+                \n \n
+                %c[ui_yellow]Attachments: \n
+		%c[d_purple] + Silencers: %c[ui_gray_2] None. \n
+		%c[d_purple] + Scopes/Sights: %c[ui_gray_2] Barska electro sight, Micro T1, Aimpoint Red Dot, Aimpoint COMPM4S, Docter Sight III, Deltapoint Pro Red Dot, RMR Red Dot, EOTech XPS3-0, Votatu H3L-G, Steiner Optics SBAL-PL, Feyachi RSL-18, Aimpoint COMPM4, Sightmark Wolverine, Sig Sauer Romeo 7, Vortex Strikefire II, Sig Sauer Bravo 4, Homemade collimator, Makeshift collimator, Osprey Global 734, NcStar VADOTP3942G, Leupold HAMR.
+</text>
+	</string>
+</string_table>
