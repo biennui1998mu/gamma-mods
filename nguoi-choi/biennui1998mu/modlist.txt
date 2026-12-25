@@ -1,0 +1,888 @@
+# List của biennui1998mu, 652 mod đang bật. Dòng dưới nạp sau và thắng.
+
+== 1- Audio
++ 2- Main Menu Theme - Deathcard Cabin - Grokitach
++ 3- Soundscape Overhaul - Solarint
++ 4- Injury Audio Extended - DesmanMetzger
++ 5- Anomaly Radio Extended - DesmanMetzger
++ 6- EFT Aim Rattle - Qudix
++ 7- EFT Jump and Land SFX - HarukaSai
++ 8- Better Merc voicelines - YankeeGolf
++ 9- Exo Servomotor Sounds - HarukaSai
++ 10- Better sound - Grokitach
++ 11- Preblowout Murder - Ethylia
++ 12- PDA Radio Extended - Starcry_
++ 13- Quieter Wood Boxes Breaking - cringeybabey
++ 15- Voiced Actor - DesmanMetzger
++ 16- Hit Effects - Wepl
++ 17- Inventory open close sound - HollidayW
++ 18- Ambient Music Pack - Wojach
++ 19- Horror Overhaul - DesmanMetzger
++ 20- EFT footsteps and tinnitus 1.1 - Souvlakii
+
+== 21- Visual
++ 23- THAP Rework - IENCE
++ 24- Skies Redux - d_nan
++ 25- High Res Loading Screens - Bazingarrey
++ 26- High Res PDA Maps - Bazingarrey
++ 28- Black Jack - Feel_Fried
++ 29- Dux's Innemurable Characters Kit - DuxFortis
++ 30- Dux's Innemurable Characters Kit Blackjack patch - DuxFortis
++ 31- Fixed Vanilla Models and Textures - Blackgrowl
++ 32- FVM Nosorogs models - Blackgrowl
++ 33- HD mutant models and textures - Umbrellord
++ 34- Nicer Flashlights - shortnamesalex
++ 35- Wet Surfaces Fix - CryoManne
++ 36- Better Rain texture - Detron
+
+== 38- Animations
++ 39- RemadeAnimations - ChadSTALKEREnjoyer
++ 40- Food Drugs and Drinks Animations FDDA - Feel_Fried
++ 41- LowerSprintAnimaiton - Skieppy
++ 42- Camera Reanimation INERTIA - IENCE
+
+== 43- Gameplay
++ 45- Stealth Overhaul - xcvb
++ 46- Outfits Affects Movespeed - arti
++ 47- Powered Exos - arti
++ 48- Powered Exos ExoServomotorSounds patch - arti
++ 49- Skill System - Haruka
++ 50- Disable Burnt Fuzz - _STYX_
++ 51- Tougher important NPCs and companions - hexef
++ 52- Perk-Based Artefacts - Demonized
++ 56- Phantoms at low psy health - xcvb
+
+== 57- Stashes
++ 58- New Stashes Location - Tweaki_Breeki
++ 59- Fixes bugged stashes - Tweaki_Breeki
++ 60- Stash Overhaul - Grokitach
++ 61- Stash Overhaul TBFix - Grokitach
++ 62- Stash Overhaul No Loot - Grokitach
++ 63- Stash Overhaul BAS - Grokitach
+
+== 64- Gunplay
++ 65- Fluid Aim - Skieppy
++ 66- EFT Reposition Main - sneaky
++ 67- JSRS - Solarint
++ 68- FAL animations - Souvlaki
++ 69- AWAR - JCesarN
++ 70- EFT Reposition AWAR patch - sneaky
++ 71- Weapons Reanimation and Rebalance - Blindside
++ 72- Adjustable Scope View - sneaky
++ 73- EFT Reposition BWRR patch - sneaky
++ 74- EFT Reposition BWRR vanilla stats patch - sneaky
++ 75- JSRS BWRR patch - sneaky
++ 76- Boomsticks and Sharpsticks - Mich
++ 76- BAS patch 28-12-21 (2nd 76) - Mich
++ 77- EFT Reposition BAS patch - sneaky
++ 78- EFT Reposition BAS JSRS patch - sneaky
++ 79- Better silenced BAS shotguns - Karlack
++ 80- MP7 Replacer - PYP
++ 81- MP7 Reposition - PYP
++ 82- Abakan Replacer - Strogglet15
++ 83- Abakan Replacer patch - Strogglet15
++ 84- Saiga 12K replacer - Strogglet15
++ 85- Saiga 12K replacer patches - Strogglet15
++ 86- G36Pack - Strogglet15
++ 87- G36Pack patch - Strogglet15
++ 88- Dragunov Replacer - Strogglet15
++ 89- Dragunov Replacer patch - Strogglet15
++ 90- EFT Reposition Gun's Replacers patch - sneaky
++ 91- Pretty Pistols Pack - Blackgrowl
++ 92- Vityaz Replacer Remake - Blackgrowl
++ 93- Fire Mode Switcher - TheVoidPancake
+- 94- Tacticool scopes - jaymorrow
++ 95- Doom-like weapon inspection - Grokitach
++ 96- BAS Stealth sound fix - Unknown
++ 97- CLAD lasers for BAS - Nrsy
++ 98- Better Bolt Animations - TheShinyHaxorus
++ 99- BAS Scopes Extravaganza red dots - Kuez
++ 100- BAS Scopes Extravaganza 2d scopes - Kuez
++ 101- BAS scopes extravaganza 2D shader-based scopes patch - Kuez
++ 102- UMP Reanimation - FIREBREATH
++ 103- L96 Reanimation - FIREBREATH
++ 104- L96 Reanimation JSRS patch - FIREBREATH
++ 105- Re-sound for BAS snipers and pistols - Rex1534
++ 106- Remove (BAS) label from guns names - Joheed
+
+== 107- QoL
++ 108- Remove dropping weapons from damage - Great_Day
++ 109- MCM Mod Configuration Menu - RavenAscendant
++ 110- SortingPlus - RavenAscendant
++ 111- Immersive Sleep - tkcrits
++ 113- Knife Pistol in Binocular Slot - RavenAscendant
++ 114- Aslan Lottery Fixes - Starcry_
++ 115- Campfire slowly regens life - arti
++ 116- Dialogues Expanded - indyora
++ 117- Gotta Go Fast - Grokitach
++ 118- Gotta go Also Slow - reter
++ 119- HD Glowsticks - r3zy
++ 120- Glowsticks position - Kidzukami
++ 121- He is with me - RavenAscendant
++ 122- Zone Tales in Loading Screens - Oni
++ 123- Modular Tweaks - Vintar0
++ 124- Nitpickers Modpack - Ishmaeel
++ 125- New Safe Zones - Tweaki_Breeki
++ 126- Companions no headlamps in Stealth - Tweaki_Breeki
++ 127- Toggle Scope - Ishmaeel
++ 128- Guide Tasks Fix - RavenAscendant
++ 129- Mask Reflections - shader fix - Grokitach
++ 130- Decreased Bush Earing distance for NPC - Blindside
++ 131- Life granter Counter - ToothlessShark
++ 132- Companion anti awol - Skieppy
++ 134- Weapons Drop on bodies - Jabbers
++ 135- Undercover Communications - Banjaji
++ 136- Previous weapon is automatically pulled after closing PDA - Demonized
+- 137- Auto-Zoomed Out Scope Draw - Demonized
+
+== 138- Craft and Repair
++ 139- Craft and Repair Overhaul - Grokitach
++ 140- Weapon Parts Overhaul - arti
++ 141- Fixed Crafting with Multi-Use Items - thisisntmysteamid
++ 143- Keep Crafting Window Opened - Demonized
++ 144- Prefer Best Disassembly Tool - Demonized
++ 145- Ammo Maker - arti
++ 146- Ammo Maker BAS Patch - arti
++ 147- Streamlined Upgrades - arti
++ 148- Outfit Drop Chance - arti
++ 149- Upgrades pricing overhaul - KronQ
+
+== 150- Progression
++ 152- Configurable loot condition - dph
++ 153- More Dynamic Tasks - xcvb
++ 154- RF Receiver Tasks - Tweaki_Breeki
++ 155- UNISG Trader Fix - Qball
++ 156- No Exos in the South - Grokitach
++ 157- Fixed Player Thermal Res - Indescript
++ 158- ABF - Jurkonov
++ 159- Extra level transitions - Demonized
++ 160- Military not attacked by duty at Rostok - GhenTuong
++ 161- Improved player and NPCs ranks (longer for player, faster for companions) - mandothreesixtee
+
+== 162- UI
++ 163- Identification UI - CrookR
++ 164- Hunger Thirst Sleep UI 0.71 - xcvb
++ 166- New sorting tabs - Bartoche
++ 167- New sorting tabs htsb patch - Bartoche
++ 168- Alternative icons - Strogglet15
+- 169- Body Dots on Minimap - RavenAscendant
++ 170- New mutants icons parts - TDLemon
++ 171- Instant tooltip - RavenAscendant
++ 172- Cost in tooltip - RavenAscendant
++ 173- Parts in tooltip - Demonized
++ 174- Save Name Change - RavenAscendant
++ 175- Battery Warning - RavenAscendant
++ 176- Encyclopedia Messages Restored - RavenAscendant
++ 177- Minimap Toggle - RavenAscendant
++ 178- Free Zoom - SlowVibe
+
+== 180- High Priority
++ 181- Ballistics Overhaul (GBOOBS) - Grokitach
++ 182- GBOOBS vanilla ammo - Grokitach
++ 183- GBOOBS BWRR patch - Grokitach
++ 184- Body Health System - Grokitach
++ 185- Shader Driven Scopes - CrookR
++ 186- Shader Driven Scopes BAS patch - CrookR
+
+== 187- Shaders
+
+== 191- Icons
++ 192- Cr3pis Iconpack Helmet Less Armors - Cr3pis
+- 193- Maids HD Icons (right click and reinstall if you want to use it) - Maids
+
+== 194- DLTX
++ 195- Better blood decals - Ni7L5T
++ 196- DLTX Minimodpack - Demonized
++ 197- New Storylines (DLTX minimodpack) - Demonized
+- 198- Mystery of the Zone new quest - Hisalute
+
+== 199- Minimap (pick one)
+- 200- Compass instead of minimap (more immersive) - Raven800
++ 201- SquareDOV (square minimap) - RavenAscendant
+
+== 202- Optional
++ 203- YACS Better Campfire Saves (forces campfire saves but they are better) - Ishmaeel
++ 205- Old to ammo to new ammo converter (less item bloat) - Great_Day
++ 206- Areas transition without confirmation (smoother gameflow) - Tom_Sharikov
+- 208- Ironman Roguelite (for easier ironman lovers) - Jabbers
+- 210- Disables Music in game but not in main menu (if you do not like the new OST) - Ishmaeel
++ 311- NPC Stop Looting Dead Bodies - DTTheGunslinger
+- 212- Trader Destockifier (shrinks and randomize traders stocks) - Demonized
+- 214- New Item Highlight (not really necessary but some people like it) - RavenAscendant
+- 381- Mugging Squads - Demonized
+- 420- Tactical Compass -  explorerbee
+- Dark Valley Lamp Remover (better FPS at Bandit Base)
+- No Tinnitus Sound Effects
+- Suppressors do not Increase Jam Probability
++ No Weapon Jam Chance at Full Condition
++ No Extra Gamemode Options in New Game Menu
+
+== 215- Good addons with issues and bugs
++ 452- Interaction Dot Marks - Catspaw
+- 380- Anomaly Subtitles - AntGlobes
+- 216- Duty Expansion (dialogue camera issues, nimble and spore dialogues heavy bugs) - GhenTuong
+- 217- DNPCAV NPCs wear armor you give them (Crash to desktop sometimes with shift transfer) - RavenAscendant
+- 218- Quick Companion Teleport (teleports rescue mission targets) - RazorShultz
+- 219- Combine all items (potential crash with some items) - Demonized
+- 220- Companions Inventory Unlock (enable only to clear your companions inventory from time to time) - RavenAscendant
+
+== 221- Warfare (Optional, Warfare mode is unstable)
+- 222- Warfare A Life overhaul - Vintar0
+- 223- Fluid Relations - Favkis_Nexerade
+- 459- Afterglow Ending Crash Fix - yaaargle
+
+== 224- Newly added addons
++ 225- Placeable Campfires - xcvb
++ 226- Display Campfires on Map - Maid
++ 227- Increased Companions Distance - Dhatri
++ 230- Repair Bonuses in Details Window - Demonized
++ 233- AUGmented Weapon Pack - Firebreath
++ 234- Dynamic Anomalies Overhaul - Demonized
++ 235- Weapon Cover Tilt - Demonized
++ 238- Binocular Reanimation - Firebreath
++ 239- Torch Reanimation - Ishtar
+- 240- Anomaly's Name Update for Stalkers ANUS - Grulag
+- 241- Simple Autumn Retexture No leaves - Daedalus-Prime
+- 242- Gardener of the Zone Textures - YuriVernadsky
++ 243- AUGmented Weapon Pack Addons - Firebreath
++ 245- Hideout Furniture - Aoldri
++ 246- Gunslinger Controller Suicide - Demonized
++ 247- Player Icon Fix - MissingnoBW
++ 248- Night Mutants - xcvb
++ 249- Backpack Icons - DeadEnvoy
++ 250- Better Bullet Casing - toxicfox777
++ 251- Better Portraits Icons - Lauta_ro
+- 252- Tooltip in Corner - RavenAscendant
++ 253- Attach Patches with hotkey - Demonized
++ 254- Better RF Receiver sound - Coverdrave
++ 255- Coffee in the Zone - sticknou
++ 256- Water Flask Animation Rework - Apathy_Knight
+- 258- 2D Scopes 21-9 Resolution Patch - Kuez
+- 259- 2D Scopes 16-10 Resolution Patch - Kuez
+- 260- 2D Scopes 32-9 Resolution Patch - Kuez
++ 262- MP412 Rex Reanimation - Aoldri
++ 265- NPCs Die in Emissions for Real - TheMrDemonized
++ 266- UMP Reanimation Addons - FIREBREATH
++ 267- Dynamic Dialog UI - Demonized
++ 268- VSSK Reanimation and Remodel - BarryBogs
++ 269- HQ Glass Overlay - Cr3pis
++ 276- Dark Signal Mutants Audio - Shrike
++ 277- Tommy Gun - Firebreath
++ 278- Kar 98 Remodel and Reanimation - JadeyMoyaison
++ 279- Crafting Info in Tooltips - Utjan
++ 280- Gunslinger Controller Audio Improved - DesmanMetzger
++ 281- Axes Remodel and Reanimation - BarryBogs
++ 282- GAMMA Loading Screens - CS Eden
++ 283- Autumn No Leaves LOD Fix - owencraig08
++ 284- Headlamp Reanimated - Celestrilia
++ 286- High-level Toolkits Include Low-level Toolkits - ilrathcxv
++ 288- ACE52 Rifle Replacer - Firebreath
++ 313- ACE52 Rifle Replacer Patches - Firebreath
++ 291- Configurable Balanced Mutants - izperehoda
++ 292- Ithaca M37 Shotgun - Blackgrowl
++ 293- PDA Taskboard - iTheon
++ 294- Autolooter - iTheon
++ 295- Descriptive Stash Coordinates - Aoldri
++ 296- Custom Companions Squad Size -  CatspawMods
++ 297- Safer Hip Model Replacer -  gyiafdsgyil
++ 298- Pseudodogs and Psydogs Remodel and Retexture - KynesPeace
++ 299- Blind Dogs Remodel and Retexture - KynesPeace
+- 300- Blood pool with trails and steps - xcvb
+- 301- Immersive Skinning - Utjan
++ 302- Minimalist companion UI - Kageeskl
++ 303- Dark Signal UI Audio - Shrike
++ 304- Dark Signal Weather and Ambiance Audio - Shrike
++ 306- Modular Compass Minimap -  lifestorock
++ 308- Tactical Fonts for Anomaly 1k - CryoManne
+- 309- Tactical Fonts for Anomaly 2k - CryoManne
+- 310- Tactical Fonts for Anomaly 4k - CryoManne
++ 367- 9x39 Family Beautification - Blackgrowl
++ 312- Gunslinger Guns for Anomaly - Teivazcz & Gunslinger Team
++ 315- SVU Reanimation & Remodel - BarryBogs
++ 316- SPAS12 Reanimation & Remodel - Firebreath
++ 317- SPAS12 Reanimation & Remodel Addons - Firebreath
++ 318- BAS Saiga Reanimation v2 - Synd1cate
++ 319- Vihr Reanimation - SeDzhiMol
++ 320- PP2000 Remodel & Reanimation - SeDzhiMol
++ 321- 9a91 Reanimation - SeDzhiMol
++ 322- Tactical Torch Reanimation - Skywhyz
++ 323- Alternative Boars - KynesPeace
++ 324- Alternative Fleshes - KynesPeace
++ 325- Alternative Cats - KynesPeace
++ 326- Miserable Axe and Sledgehammer Retexture - Reconboi
++ 327- Semi Radiant AI - xcvb
++ 328- Higher Rank NPCs Headlight Disabled - KraizerX
++ 329- Fair Fast Travel 2.7+ - Catspaw
++ 331- Barrier Defense Task Emission Fix - Catspaw
++ 332- QoL Patch to Tweak_Breeki's RF Receiver Hidden Packages - Cookbook
++ 333- Fixed Artefacts Colision and Visuals - KronQ and Longreed
++ 435- Fixed Artifact for Anomaly - Strogglet15
++ 334- Defended Lab X10 - _Shen_
++ 336- Item UI Improvements - Utjan
++ 337- QoL Bundle - Utjan
++ 338- Soulslike Gamemode - Jabbers
++ 339- XM4 Rifle - KeatonB_08
++ 341- Extra Level Transitions Rostok Garbage Yantar Facing Fix - Qball
++ 344- Lesser Camera Sway When Hit - PsychologicalBit
++ 345- HUD Icons Time - bvcx
++ 346- Controller Sound Replacer - TJGSASQUATCH
++ 347- MP7 Remodel and Reanimation - SeDzhiMol
++ 348- FN F2000 Remodel and Reanimation - SeDzhiMol
++ 349- Hideout Furniture Expansion - Maid & HarukaSai
++ 350- Ledge Grabbing - Demonized
++ 351- M249 Reanimation - NickolasNikova
++ 352- SV98 Reanimation - NickolasNikova
++ 353- RPD Reanimation - NickolasNikova
++ 354- AK12 Reanimation - SeDzhiMol
++ 355- Steyr Scout - JMerc75
++ 356- Lurker HD Remodel - KeatonB_08 & KynesPeace
++ 357- Grey Tree Barks Begone - Joe325
++ 358- Global Map Rework - DeadEnvoy
++ 359- Pretty Pistols Reanimated - FIREBREATH
++ 361- BAS SR-2M Reanimated - Synd1cate
++ 362- No More Flashlights on BAS Weapons - MotaRin
++ 363- Winchester 1892 - billwa
++ 364- Alternative Bloodsuckers - KynesPeace
++ 366- AS VAL Reanimation - SeDzhiMol
++ 369- Psysucker Redone - gergi2000
++ 370- Smooth Campfire Illumination - MrWhite
++ 371- FDDA Enhanced Animations - Mirrowel & MFS Team & Gunslinger Team
++ Boomsticks and Sharpsticks 2022 Guns
++ 372- Guitar Position Fix - VodoXleb
++ 373- Gunslinger Binoculars - vektacitys
++ 374- Stealth Kill Detection Fix - Catspaw
+- 375- THAP Re-work - Max_im16
++ 378- FDDA Enhanced Animations - lizzardman
++ 382- Guitar Animation - Daiviey
++ 384- Armsel Protecta Reanimation - NickolasNikova
++ 385- Even More Hideout Furnitures - facelessez
++ 386- PS6 Voin and Aztec NPCs Overhaul - Strogglet15
++ 389- Meadow Terrain Mask Fix - zorius
++ 390- Workshop Parts Inventory - strangerism
++ 392- NPCs Don't Attack Boxes - OnTuMuCT
++ 393- Disassembly Item Tweaks - Asshall
++ 394- Return Menu Music - Mirrowel
+- 395- Pripyat Department Store Open Doors - ComradeCatilina
++ 396- Glowsticks Reanimated - lizzardman
++ 399- Tosox Mini Mods Repo - Tosox
++ 400- Bar Map Edits - Karobeccary
++ 403- New Tasks - iTheon
++ 404- DesertTech MDR Pack - Andtheherois & Bert
++ 405- IWP Benelli - frostychun
++ 406- Random RPK Reanimation - Firebreath
++ 407- IWP MP9 - frostychun
++ 408- BAS Pistols Reanimation Pack - frostychun
+- 412- Busyhands Detection and Blame - RavenAscendant
++ 413- Milspec PDA - Catspaw
++ 414- Alternative Pseudogiants - KynesPeace
++ 440- Alternative Snorks - KynesPeace
++ 415- M98B Reanimation - frostychun
++ 418- Dynamic Icons Indicators - HarukaSai
++ 419- Artefacts Belt Scroller - Demonized
++ 424- Weapon Inertia Expanded - lizzardman
++ 425- Dynamic News Manager Fixes and Tweaks - dEmergence
++ 426- Dynamic Emission Cover - Utjan
++ Teamson & Oleh's Bullet and Grenade Impact Sounds
++ Oleh's Bolt Impact Sounds
++ 432- BRN-180 Assault Rifle - JMerc75
++ 433- UDP-9 Carbine - Pilliii
+- 439- The Covenant Weapon Pack for DX9 - TCWP Team
++ 443- Photo of a Loved One Animated - Apathy_Knight
++ 445- M60 Texture Improved - Kryiron
++ 446- Quick Action Wheel - HarukaSai
++ 448- New Player Experience - strangerism
++ Yet Another Knife Reanimation - lizzardman
++ 450- Useful Idiots - bellyillish
++ 451- Ashot and Yar Special Delivery Quest - FreeStalkerLhan
++ 453- Items Model Drop After Usage - Kute
++ 455- EFT RSH-12 - frostychun
++ 458- Repair Notifications - SaloEater
++ 460- Item Sources In Details - SaloEater
++ 462- Procedural Movement Animations - party_50
++ 464- Inventory Open Lag Reducer - sea-ex
++ 467- Lower Weapon Sprint Optimized - Spaicrab
++ 468- Inventory Antifreeze - Demonized
+- 469- Spatial Audio Rework - Kute
++ 473- Hideout Cat for Hideout Furniture - DoktorDauerfeuer
++ 470- Gadgets for Hideout Furniture - DoktorDauerfeuer
++ 474- Arena Crowd Sound Reactions Restored - MFB
++ 475- TARP Tent Apparatus Remains Positioned - zorius
++ 477- Tasks Guide Spot - SaloEater
++ 480- Squad Filler - xcvb
++ 481- Non-Linear ADS - Verdatim
++ 484- Fast Pistol Swap - Verdatim
++ 485- Escape From Tarkov MTS-255 Shotgun Revolver - frostychun
++ 486- Billwa's Weapon Collection - SeDzhiMol & Billwa
++ 487- MAC10 Quality Control - SoulCrystal
++ 489- SVT-40 'n AVT-40 - Blackgrowl
++ 490- MSBS Grot - Bert
++ 491- Uzi Family - SoulCrystal
+- 492- Fair Autocomplete Tasks Enhanced - Priler
++ 494- Pathfinder Clash Routing and A-life Pathing Manager - Jack_Harris
++ 495- Weapon Armor Trading Fix - ilrathcxv
++ 496- UI Fixes - Jack_Harris
++ 497- Better Upgrade Tooltips - verdatim
++ 498- Smart Melee Targeting - Jack_Harris
++ 499- Drop Disassemble On Press - Stimpestamp
++ 501- Zone Recycle Bin - Catspaw
+
+== G.A.M.M.A. Economy and Craft
++ G.A.M.M.A. Achievements Balance
++ G.A.M.M.A. Armors repair like WPO
++ G.A.M.M.A. Armors no integrated helmet
++ G.A.M.M.A. Arti Recipes Overhaul
++ G.A.M.M.A. Cooking Overhaul
++ G.A.M.M.A. Crafting Tools Weight Reduce
++ G.A.M.M.A. Difficulty Presets Rebalance
++ G.A.M.M.A. Disable WPO Overheat
++ G.A.M.M.A. Dynamic Despawner
++ G.A.M.M.A. Dynamic Loot Balance
++ G.A.M.M.A. Dynamic Tasks Balance
++ G.A.M.M.A. Economy (don't disable, turn on Black Market to buy gear)
++ G.A.M.M.A. Cannot Sell Guns and Armors
++ G.A.M.M.A. Economy no BAS injection
++ G.A.M.M.A. Exo Balance
++ G.A.M.M.A. Expert toolkits tier 5
++ G.A.M.M.A. Helmets need armor repair kits
++ G.A.M.M.A. Killing Friends Reduces Goodwill
++ G.A.M.M.A. Lottery Rebalance
++ G.A.M.M.A. Medications Balance
++ G.A.M.M.A. No trade with random stalkers
++ G.A.M.M.A. NPC Loadouts
++ G.A.M.M.A. NPC Loot Claim Remade
++ G.A.M.M.A. Rare Stashes Balance
++ G.A.M.M.A. Starter items are not broken
++ G.A.M.M.A. Starting Loadouts
++ G.A.M.M.A. Starting Locations
++ G.A.M.M.A. Artefacts Reinvention
+
+== G.A.M.M.A. HUD
++ G.A.M.M.A. UI
++ G.A.M.M.A. Minimalist HUD
++ G.A.M.M.A. Icons
++ G.A.M.M.A. Icons Cr3pis Ammo
++ G.A.M.M.A. Icons replacer and fixes
++ G.A.M.M.A. Postprocess Effects
++ Roadside's Lens Flares
+
+== G.A.M.M.A. Combat and Balance
++ G.A.M.M.A. Actor Damage Balancer
++ G.A.M.M.A. Armors Balancing
++ G.A.M.M.A. Bandage and Tourniquet Reanimation
++ G.A.M.M.A. BAS anm fixes
++ G.A.M.M.A. Better Quick Release System
++ G.A.M.M.A. Close Quarter Combat
++ G.A.M.M.A. Enhanced Recoil
++ G.A.M.M.A. Guns easier cleaning
++ G.A.M.M.A. MP7 Replacer EFT position
++ G.A.M.M.A. Miracle Machine Remake
++ G.A.M.M.A. Agroprom Underground Remake
++ G.A.M.M.A. Agroprom Underground Transition Randomizer
++ G.A.M.M.A. Mutants Overhaul
++ G.A.M.M.A. NPC Spawns
++ G.A.M.M.A. Outfits Balances
++ G.A.M.M.A. P90 One Handed
++ G.A.M.M.A. Psy Fields in the North
++ G.A.M.M.A. Psy rework
++ G.A.M.M.A. Quick Action Wheel Balance
++ G.A.M.M.A. Radiation Effects Overhaul
++ G.A.M.M.A. Radiation Dynamic Areas
++ G.A.M.M.A. Sin and Mutants are Allies
++ G.A.M.M.A. Skill System Balance
++ G.A.M.M.A. Sleep Balance
+- G.A.M.M.A. UMP Position
++ G.A.M.M.A. Large Files
++ 421- AK Family Reanimation - NickolasNikova
++ 423- Mossberg 590 Reanimation - SoulCrystal
++ G.A.M.M.A. Weapon Pack
++ G.A.M.M.A. Wepl Hit Effects Rework
++ Blackgrowl's Extra Guns Replacers
+
+== G.A.M.M.A. Audio
++ G.A.M.M.A. Better Mercs Voices
++ G.A.M.M.A. Desman Horror Overhaul fixes
++ G.A.M.M.A. DNPCAV Crash Fix
++ G.A.M.M.A. Footsteps
++ G.A.M.M.A. No harmonica
++ G.A.M.M.A. More guitar tracks
++ G.A.M.M.A. Soundscape Overhaul
++ G.A.M.M.A. Soundtrack
+
+== G.A.M.M.A. Fixes
++ G.A.M.M.A. 3D PDA and Headlamp Animations
++ G.A.M.M.A. Additional Storylines fixes
++ G.A.M.M.A. Alife fixes
++ G.A.M.M.A. Alife optimization
++ G.A.M.M.A. Anim Checker
++ G.A.M.M.A. Arzsi's Mutants Bleeding Fixes
++ G.A.M.M.A. Binoculars Rework
++ G.A.M.M.A. Books Pass Time
++ G.A.M.M.A. Burer Fix
++ G.A.M.M.A. Burnt Fuzz Balance
++ G.A.M.M.A. Camera reanimation fixes
++ G.A.M.M.A. Crook's Identification UI Fix
++ G.A.M.M.A. Disguise does not remove patches
++ G.A.M.M.A. Quests Rebalance
++ G.A.M.M.A. Items Parts Fixes
++ G.A.M.M.A. Keybinds fixes
++ G.A.M.M.A. Fast Transfer fix
+- G.A.M.M.A. Hands Legs Models Swap
++ G.A.M.M.A. Heavy Metal Magazines
++ G.A.M.M.A. Light Sources Spawner
++ G.A.M.M.A. No Masks Textures
++ G.A.M.M.A. No NPC Friendly Fire
+- G.A.M.M.A. No PDA Stutters
++ G.A.M.M.A. Not so instant tooltip
++ G.A.M.M.A. Optimised World Models
++ G.A.M.M.A. Part Type Fixer
++ G.A.M.M.A. Reliable Animation Settings
++ G.A.M.M.A. Rostok Mutant Arena Remover
++ G.A.M.M.A. Scopes radius fixes
++ G.A.M.M.A. Spawn Overlays
+- G.A.M.M.A. Snipers Remover
++ G.A.M.M.A. Stealth Crash Fix
++ G.A.M.M.A. Tutorials
++ G.A.M.M.A. Upgrades Overhaul
++ G.A.M.M.A. Weathers
++ G.A.M.M.A. Vehicles in Darkscape
++ G.A.M.M.A. Vehicles Edits
++ G.A.M.M.A. Voiced Actor
++ 479- Voiced Actor Refined - SaloEater
++ G.A.M.M.A. X10 spawn rebalance
++ G.A.M.M.A. ZCP 1.4 Balanced Spawns
++ G.A.M.M.A. MCM values - Rename to keep your personal changes
++ A_triangle's NPC Weapon Position Tweak
++ AlphaLion's Reworked Stash Quest and Map Markers
++ Anomaly 1.5.2 fixes
++ Asnen's and Grok's Better Cigarettes Animations
++ Ayra's Better Glowsticks Position
++ Burn's Optimised World Models
++ Catspaw's Timed Tutorial Prompts
++ Cypret's SafeSpawn
++ Damien's Bolt Fix
++ Darkasleif's Cars Fixes
++ Darkasleif's More Vodka Trades
++ Darkasleif's Nimble Upgrades Guns
++ Darkasleif's Stop Selling Documents
++ Darkasleif's Text Edits
++ Data's Cigarette Replacer
++ Demonized FDDA New Time Events
++ Demonized More Dangerous Phantoms
++ Fermuto's Part Disassembly Fix
++ FishWings XR Reach Task Script Fix
++ Frosty's NPC Weapons Reposition
+- Fuji's ISG Teleport
++ G_FLAT's and Grok's Hunting Kit Rework
++ G_FLAT's Indirect Parts Favoriter
++ G_FLAT's Individualy Recruitable Companions
++ G_FLAT's Inventory Anti-Closing
++ G_FLAT's Msv Above Radiation Icon
++ G_FLAT's Gavrilenko Tasks Fix
++ G_FLAT's More Measurement Task Maps
++ G_FLAT's Remember Belt Items
++ G_FLAT's Status Icons Always Shown
++ G_FLAT's Unusable Parts Handler
++ Garbage Transition Point in Rostok CLOSER
++ Grok's & Bert's Casings Falling Sounds
++ Grok's and Darkasleif's Armor Exchange
++ Grizzy's Guns Inertia
++ Grulag's In-game G.A.M.M.A. Manual
++ ilrathCXV's Meat Spoiling Timer in Tooltips
++ Kute's Free Zoom Rewrite
++ 330- Personal Adjustable Waypoint - Catspaw
++ LSZ AI Tweaks
+- Optional Modern UI font
+- Lizzardman's Field Strip Colors
++ LVutner's Shader Corner Shadow Fix
++ Momopate's Loot Stabilizer
++ Momopate's Detailed Weapon Stats
++ Momopate's Improved Pulses
++ Maid's and Grok's BaS Dynamic Zoom Enabler
++ Norfair's Saiga12 Textures Improvements
++ Nullpath's KSG23
++ Oflin's and Noot Noot's Pointless Yellow Task Recoloring DLTX
++ Particles Cinematic VFX 3.5 1.1.2 BOTZ YAWM
++ Razfarg's Scroll Fix
++ Solarint's New Piano Songs
++ Teivaz's Gunslinger Exo Animations Port
++ 368- Attachment Alignment Fixes - Tiskar & Burn
++ Teepo's Speed Fix
++ Tiskar's colored upgrade kit icons
++ Tiskar's repair threshold Icon replacers
++ Tiskar's weapon part color clarity fix
++ Trabopap's Field Strip Shows Parts Health
++ SaloEater's Voiced Actor Gamma Patch
++ SaloEater's Replace Shows Parts Health
++ SilverBlack's Gas Mask Sounds
++ Simpington's Cocaine Animation for GAMMA
++ Veerserif's Hideout Furniture Craft and Trade
++ SixSloth's & Veerserif's Hideout Furnitures 2.2.1 GAMMA patch
++ Slugler's & Andtheherois's No old ammo in wheel
++ Serious Workshop optimization
++ 471- Craft From Stashes - tetrider
++ Wildkins's Ammo Parts on Hover
++ Wildkins's DAO Svarog Patch
++ xcvb's Guards Spawner
++ G.A.M.M.A. AI Rework
++ G.A.M.M.A. NPCs Faster Reactions
++ G.A.M.M.A. Vices are free
+- G.A.M.M.A. NPCs cannot see through foliage - Tosox Version
+- G.A.M.M.A. Mutant Unstucker Remade
+- Log spam remover
+- Blindside's Knife Animations
+- Unlimited Stashes Weight
+- Warfare Patch
+- Turn this on if you stutter
+- Fix for saves made before 10-10-22
++ 274- Dark Signal Audio Pack - Shrike
++ 275- Dark Signal Footsteps - Shrike
++ 285- Dark Signal Blowout and Anomalies Audio - Shrike
++ G.A.M.M.A. Silenced Shots Audio AI Comments
++ G.A.M.M.A. Dark Signal Audio Lite
++ Retrogue's Additional Weapons
++ 422- Desert Eagle Re-animated - TheShinyHaxorus
++ 411- Renegades Fixed Ports Collection - Cr3pis
++ 436- Alpha AKM Reanimation - SeDzhiMol
++ 410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50
++ 461- GAMMA Immaculate Munitions Pack GIMP - andtheherois
++ 465- Laser Settings - Borksy
++ 289- Grass Tweaks (reinstall for different options) - Aydin
++ 188- Enhanced Shaders - KennShade
++ 189- Beef's NVG - theRealBeef
++ 416- Devices of Anomaly Redone - BarryBogs
++ 190- Screen Space Shaders 24 - Ascii1457
++ 290- Atmospherics Shaders Weathers and Reshade Latest - Hippobot
++ 476- Precomputed Gasmask Noise - SoulCrystal & LVutner
++ 388- Aydins Grass Tweaks SSS Terrain LOD Compatibility - aytabag
++ G.A.M.M.A. Short Psi Storms
++ 287- G.A.M.M.A. Massive Text Overhaul Project - SageDaHerb and Dr.Pr1nkos
++ 447- FDDA Redone - lizzardman
++ G.A.M.M.A. HUD Animation Overlap Crash Fix
+- No BNVG FDDA Redone Patch
++ 417- New Extensible RF Sources - Catspaw
++ G.A.M.M.A. Guns Have No Condition
++ G.A.M.M.A. Repair Kit Renaming
++ Oleh's Streamlined Weapon VFX
++ Oleh's Weapons Sounds Tweaks and Fixes
++ Oleh's Extended MovementSFX
++ Oleh's Miscellaneous Sound Improvements
++ Oleh's NPC Footstep Sounds
++ Oleh's Sounds MCM Menu and Utilities
++ 360- GAMMA Reload Timing Fix - aegis27
++ 437- Weighted NPC Random Loadouts - SD
++ 438- Sights and Optics Retexture - Meowie
++ 442- Expanded & Fixed Maps - HailTheMonolith
++ G.A.M.M.A. Deer Hunter as 338 Federal
+
+== Realistic Magazines
+- 261- Ammo Check - Ishmaeel
+- 502- GAMMA Mags Reloaded - Andtheherois
++ G.A.M.M.A. Unjam Reload on the same key
++ G.A.M.M.A. Inspect on double tap F disabler
+
+== Alternative Addons & Patches
+- 449- Dynamic Aspect Ratio Tweaks (fixes for widescreen) - bellyillish
+- 457- RETUNE Ambiant Sounds - Aphrodite_child
+- DX9 Compatibility Patch
+- Meatchunk's prefetcher for G.A.M.M.A (needs 12Gb of Free RAM)
+- Pre-0.9 Saves Fix
+- Pre-0.9.3.1 Saves Fix
+- Pre-0.9.4 Saves Fix
+- Demonized Death Animations
+- 340- Black Market (Buyable Gear) - SalamanderAnder & nox
++ Momopate's Barrel Condition Effects Display
+- 343- G.A.M.M.A. Traduccion Espanola - vdltman
+- G.A.M.M.A. No Copyrighted Music
++ G.A.M.M.A. New Main Menu
++ Anomaly 1.5.3 Shaders Fix
++ G.A.M.M.A. Accurate Defense Values
++ SaloEater's Double Click to Use Tools
++ SaloEater's Remember HFE's Stove Slot
++ SaloEater's Use Package Only Once
++ 463- Tasks QoL Pack - Serious
++ 478- Custom iTheon's PDA Taskboard - lizzardman
++ Scrunkly's Collection of Mods
+- Despawn Hospital Barricade by Jack Harris
++ Disable Bounty Squads by Jack Harris
++ Jack Harris's Anti Lag
++ Jack Harris's Better Knife Skinning
++ Jack Harris's HUBs Tweaks
++ Oleh's Package Loot Rework
++ Oleh's Tasks Crash Fixes
++ Oleh's Fluid Weapon Draw and Reload
++ Maybelline's Restore XCV phantoms
++ Blobs Zaton SIN Defence
+- 377- GAMMA Portugues Brasileiro Traducao - PedroAmaral89
+- 307- French Rework Improved Translation & Enhanced Style - Thundard
+
+== G.A.M.M.A. Disabled (DO NOT ACTIVATE)
+- 14- Angry Chimera growl - Tweaki_Breeki
+- 22- Agressor Reshade - Awene
+- 27- Fairer Thermal Anomalies - Tweaki_Breeki
+- 37- Dynamic Tonemap Extended - TheMrDemonized
+- 44- Bounty Squads Extended - Vintar0
+- 53- Companions carry weight tweak - sneaky
+- 54- Lsz AI tweak - IgorNitch
+- 55- Mutants Bleeding - Arszi
+- 112- FDDA Immersive Sleep Patch - Feel_fried
+- 133- No more companions friendly fire - RavenAscendant
+- 142- Fixed Crafting with Multi-Use Items WPO patch - thisisntmysteamid
+- 151- Cordon Early Game Tweak - siXMan
+- 164- Hunger Thirst Sleep UI - xcvb
+- 165- Hunger Thirst Sleep UI htsb knifebinoc patches - xcvb
+- 179- Better Stats Bar - Demonized
+- 204- Limited Fast Travel (walking is good for your health) - Demonized
+- 207- Mags Redux (Disable G.A.M.M.A. Unjam Reload) - RavenAscendant
+- 209- Death Animations (if you like shooting extra ammo on dead people) - xcvb
+- 211- NPC Loot Claim (NPCs will kill you if you loot what they killed) - Vintar0 & Nullblank
+- 213- Trader Overhaul (if you do not want the true GAMMA experience) - AGoodSetOfPistol
+- 228- Russian Localization - oneonline911
+- 229- Monsters Unstucker - Demonized
+- 231- More Aggressive NPC Looting (harder game, do not use with NPC Loot Claim) - Demonized
+- 232- Xenotech Protects Cordon Base - Malac88
+- 236- 1st Person Visible Body Ported from SWM - Wang_Laoshi & SWM Team
+- 237- Bizon Replacer - Blackgrowl
+- 244- Weird Tasks Framework - Igigog
+- 257- Zone Customization Project (ZCP) - Diphenhydramine-HCl
+- 263- Safe Areas Transitions - Darkasleif
+- 270- Headlamp Animation Fix - RavenAscendant
+- 272- Grulag's Dead Bushes - Grulag
+- 273- Longreed's fixed artefacts spawns under maps - Longreed
+- 305- Dux Characters Kit Voices Pack - Demonized
+- 335- Auto-Stacking Items - Zatura
+- 342- Desert Eagle Gunslinger Port - Dizmok & Pieuvre
+- 376- Barbed Wire Shadow Fix - VodkaPivin
+- 379- Get out of my way you stupid NPC - NewbieRus
+- 397- Outfits Animation - lizzardman
+- 383- Headgear Animations - lizzardman
+- 409- Mark Switch - party50 & meowie
+- 427- IWP SV98 3DSS - Andtheherois & IWP Team
+- 428- Authentic Reticle for 3DSS - Napolemon
+- 429- The Covenant Weapon Pack 3DSS - Andtheherois & TCWP Team
+- 430- M98B 3DSS Update - Andtheherois & frostychun
+- 431- 3DSS ISG AK Makeover - Andtheherois & BAS Team
+- 434- 3DSS M4A1 Siber Reanimation - Andtheherois
+- 441- HOWA20 Makeover - Andtheherois & Phant0m
+- 444- Thick Russian Reticles - Napolemon
+- 454- Spawning Shenanigans Prevention - Kute
+- 456- FDDA Redone Fixes - Kute
+- 466- PDA Map Location Labels and Faction Icons - mmmint
+- 482- Xlib - damian_sirbu
+- 483- Alife Plus - damian_sirbu
+- 493- Alife Guard - damian_sirbu
+- 500- Prone Fix - Dorns
+- Anomaly Magazines Redux (need to disable GAMMA unjam reload same key)
+- ATHI's Mags Redux Mod Madness 19.1.2025+
+- Apathy's Better Detector Position
+- Banger's Silencers Icons Fix
+- Blindside's MP412 Rex Reanimation Module by Kute
+- Flueno's Safer Artifact Melting
+- Jaku's Improved Shaders v1.2
+- Ishmaeel's Kill Tracker
+- Raven's Tooltips on the Side
+- Redotix99's Walking Reanimation
+- R3zy's Detectors Enhanced Shaders Patch
+- Tiskar's & Burn's Attachment Alignment Fixes
+- Shaders cumulative pack for GAMMA
+- G.A.M.M.A. Bounty Squad Kill
+- G.A.M.M.A. Bounty Squads Rework
+- G.A.M.M.A. Fast Travel Limiter Rebalance
+- G.A.M.M.A. FDDA Rework
+- G.A.M.M.A. Free Zoom v3
+- G.A.M.M.A. Press Key to Drop Item
+- G.A.M.M.A. YACS no quit
+- Grulag's Halved Stalkers Population at Hubs
+- Mags Buyable at Traders
+- Petrenka's Improved Russian Translation
+- ZCP 1.5d
+
+== G.A.M.M.A. End of List
+
+== G.A.M.M.A. Disabled
+- 190- Screen Space Shaders - Ascii1457
+- 190- Screen Space Shaders 15.0 - Ascii1457
+- 190- Screen Space Shaders 23 - Ascii1457
+- 190- Screen Space Shaders 7 - Ascii1457
+- 190- Screen Space Shaders latest - Ascii1457
+- 207- Anomaly Magazines (Disable G.A.M.M.A. Unjam Reload) - RavenAscendant
+- 236- Body Awareness - Wang_Laoshi
+- 245- Hideout Furniture 1.2.0 - Aoldri
+- 264- Barry's Better Knives Animations - BarryBogs
+- 271- G.A.M.M.A. Large Files - GAMMA Team
+- 290- Atmospherics Shaders Weathers and Reshade - Hippobot
+- 291- Gunslinger Groza Replacer - Teivazcz
+- 296- Atmospherics Shaders Weathers and Reshade - Hippobot
+- 302- Minimalist companion UI moddb - Kageeskl
+- 307- GAMMA French Patch - XDomWeedX
+- 310- Dark Signal Weather and Ambiance Audio - Shrike
+- 314- Retrogue's Additional Weapons - Retrogue
+- 329- Fair Fast Travel - Catspaw
+- 365- Boomsticks and Sharpsticks 2022 Guns - Mitch & Team
+- 387- MK18 Mjlonir Reanimation - NickolasNikova
+- 391- Hideout Furniture Expansion Ammo Box Patch - pesta
+- 398- Parallax Reflex Sights - party_50
+- 401- Overheat Gunsmoke - party_50
+- 402- Radial Quickslots - NLTP_ASHES
+- 472- Dark Signal Amplified Footsteps Extended - Shrike & oleh5230
+- 488- Worldwide Mercs - LouisAzeemTaj
+- 76- Boomsticks and Sharpsticks New (keep disabled) - Mich
+- 92- Vityaz Replacer - Blackgrowl
+- Barnacle's Double Click to Place Furniture
+- Barnacle's Double Click to Use Tools
+- Barnacle's Hostage Dialogue Fix
+- Daimenex's Quick Melee Fixes
+- Darkasleif's and iTheon's Parts Condition Color Thresholds Changes
+- Darkasleif's Parts Condition Color Thresholds Changes
+- G.A.M.M.A Fast Transfer fix
+- G.A.M.M.A. Companions Rework
+- G.A.M.M.A. Economy
+- G.A.M.M.A. Hip quest rewrite
+- G.A.M.M.A. January PDA crash fix
+- G.A.M.M.A. NPCs cannot see through foliage
+- Grulag's Dead Bushes
+- Jaku's Improved Shaders
+- Lifestorock's Bleak Fall Redux Performance
+- Longreed's fixed artefacts spawns under maps
+- Meatchunk's prefetcher for G.A.M.M.A
+- Momopate's Anti Savecum
+- No logs
+- Reshade Disabler
+- Solarint's JSRS v5 GAMMA Patch
+- Teivaz Gunslinger Knives Quick Melee
+- Tiskar's Attachment Alignment Fixes
+
+== Mods of Mod
++ Black Market Extended
++ NotSoperatorsDrinksCompendium
++ N.D.A. (NPCs Die in Anomalies) - Priler
++ UI Rework G.A.M.M.A. Style - Sota
++ [Kmack] Kar98k Remodel
++ [Kmack] Handgun Expansion
++ jp_korth_nxs_v1.51
++ [Kmack] Mosin Trio
++ [Kmack] UMP45 Remodel
++ [Kmack] Barrett M82 Remodel
++ [Kmack] SR2 Veresk Remodel
++ [Kmack & Teivaz] HK MP7 Reanimation
++ [Kmack] Beretta 1301
++ Winchester_Model_1887_Shotgun.2
++ Winchester_1886_and_Marlin_Dark_Tracker_Lever_Action_Rifles.3
++ M1 Garand
++ Smith and Wesson Model 1917 Revolver
++ [GRYF] Saiga Remodel
++ [SoulCrystal] Shell Particles Redone
++ Shells fix
++ REPACK NITPICKER 1.2
++ M.H.P. [Hands pack]
++ [Maka & Kmack] Anomaly Hands Modernization Project
++ Painter of the Zone OVERHAUL
++ Long_Range_Blood_Decals
++ Animated_Campfire_Ignition
++ Ammo Check - Priler
++ Inspect Weapons Expanded
++ Sprint_Cancel_Aim_and_Lean_Toggle_
++ [UPD 13.5] Custom iTheons PDA Taskboard Gamma
++ D.O.G.M.A
++ Universal_Animations_2
++ xrRazom Co-op
++ Anh Em Zone Fixpack
