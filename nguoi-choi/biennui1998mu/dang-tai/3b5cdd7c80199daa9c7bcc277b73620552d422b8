@@ -1,0 +1,15 @@
+function on_game_start()
+    if ammo_check_weapons and ammo_check_weapons.ammo_check_override then
+        
+        ammo_check_weapons.ammo_check_override["wpn_saiga12s_m2"] = { 
+            anim = "anm_ammo_check", 
+            sound = "snd_ammo_check" 
+        }
+        
+
+        if ammo_check_weapons.clear_config_cache then
+            ammo_check_weapons.clear_config_cache()
+        end
+        
+    end
+end

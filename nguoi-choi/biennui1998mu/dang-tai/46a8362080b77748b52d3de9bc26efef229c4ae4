@@ -1,0 +1,3 @@
+![6]
+x_ammo_4.6x30_fmj = 5, recipe_ammo_2, casing_p,1,powder_1,3,bullet_pistol,1
+x_ammo_4.6x30_ap = 5, recipe_ammo_2, casing_p,1,powder_1,6,bullet_pistol_ap,1

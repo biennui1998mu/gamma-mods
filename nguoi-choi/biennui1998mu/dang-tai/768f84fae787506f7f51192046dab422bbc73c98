@@ -1,0 +1,350 @@
+;----- INFO
+: ---- These configs replace the standard ones (left) by the ones (right)
+
+;snd_shoot_actor_first						→ seq_first
+;snd_shoot_actor_first_indoor				→ seq_first_i
+;snd_silncer_shot_actor_first				→ seq_first_s
+;snd_silncer_shot_actor_first_indoor		→ seq_first_si
+
+;snd_shoot_actor							→ seq_blocks_section
+;snd_shoot_actor_indoor						→ seq_blocks_section_i
+;snd_silncer_shot_actor				    	→ seq_blocks_section_s
+;snd_silncer_shot_actor_indoor				→ seq_blocks_section_si
+
+![wpn_mp7]
+
+rpm 				 						= 1091
+
+;-------------------------------------------- FOLEY SOUNDS ------------------------------------------------;
+
+snd_draw                						= weapons\mp7\handling\mp7_teivaz_deploy1
+snd_draw1                						= weapons\mp7\handling\mp7_teivaz_deploy2
+snd_draw2                						= weapons\mp7\handling\mp7_teivaz_deploy3
+snd_draw3                						= weapons\mp7\handling\mp7_teivaz_deploy4
+snd_holster             						= weapons\mp7\handling\mp7_teivaz_holster
+snd_reload              						= weapons\mp7\handling\mp7_teivaz_reload_partial1
+snd_reload1              						= weapons\mp7\handling\mp7_teivaz_reload_partial2
+snd_reload2              						= weapons\mp7\handling\mp7_teivaz_reload_partial3
+snd_reload3              						= weapons\mp7\handling\mp7_teivaz_reload_partial4
+snd_reload_empty        						= weapons\mp7\handling\mp7_teivaz_reload_empty1
+snd_reload_empty1        						= weapons\mp7\handling\mp7_teivaz_reload_empty2
+snd_reload_empty2        						= weapons\mp7\handling\mp7_teivaz_reload_empty3
+snd_reload_empty3        						= weapons\mp7\handling\mp7_teivaz_reload_empty4
+snd_reload_misfire      						= weapons\mp7\handling\mp7_teivaz_unjam1
+snd_reload_misfire1      						= weapons\mp7\handling\mp7_teivaz_unjam2
+snd_reload_misfire2      						= weapons\mp7\handling\mp7_teivaz_unjam3
+snd_reload_misfire3      						= weapons\mp7\handling\mp7_teivaz_unjam4
+snd_bore                						= $no_sounds
+snd_empty										= weapons\mp7\handling\mp7_teivaz_dead_trigger
+snd_empty_first									= weapons\mp7\handling\mp7_teivaz_hammer
+snd_switch_mode									= weapons\mp7\handling\mp7_teivaz_firemode_switch
+
+scripted_snd_bore                               = weapons\mp7\handling\mp7_teivaz_inspect1
+scripted_snd_bore_variant1                      = weapons\mp7\handling\mp7_teivaz_inspect2
+scripted_snd_bore_variant2                      = weapons\mp7\handling\mp7_teivaz_inspect3
+scripted_snd_bore_variant3                      = weapons\mp7\handling\mp7_teivaz_inspect4
+scripted_snd_bore_empty                         = weapons\mp7\handling\mp7_teivaz_inspect_empty1
+scripted_snd_bore_empty_variant1                = weapons\mp7\handling\mp7_teivaz_inspect_empty2
+scripted_snd_bore_empty_variant2                = weapons\mp7\handling\mp7_teivaz_inspect_empty3
+scripted_snd_bore_empty_variant3                = weapons\mp7\handling\mp7_teivaz_inspect_empty4
+scripted_snd_bore_jammed                        = weapons\mp7\handling\mp7_teivaz_inspect_jammed1
+scripted_snd_bore_jammed_variant1               = weapons\mp7\handling\mp7_teivaz_inspect_jammed2
+scripted_snd_bore_jammed_variant2               = weapons\mp7\handling\mp7_teivaz_inspect_jammed3
+scripted_snd_bore_jammed_variant3               = weapons\mp7\handling\mp7_teivaz_inspect_jammed4
+
+scripted_snd_ammo_check                         = weapons\mp7\handling\mp7_teivaz_magcheck1
+scripted_snd_ammo_check_variant1                = weapons\mp7\handling\mp7_teivaz_magcheck2
+scripted_snd_ammo_check_variant2                = weapons\mp7\handling\mp7_teivaz_magcheck3
+scripted_snd_ammo_check_variant3                = weapons\mp7\handling\mp7_teivaz_magcheck4
+scripted_snd_ammo_check_empty                   = weapons\mp7\handling\mp7_teivaz_magcheck1
+scripted_snd_ammo_check_empty_variant1          = weapons\mp7\handling\mp7_teivaz_magcheck2
+scripted_snd_ammo_check_empty_variant2          = weapons\mp7\handling\mp7_teivaz_magcheck3
+scripted_snd_ammo_check_empty_variant3          = weapons\mp7\handling\mp7_teivaz_magcheck4
+scripted_snd_ammo_check_jammed                  = weapons\mp7\handling\mp7_teivaz_magcheck1
+scripted_snd_ammo_check_jammed_variant1         = weapons\mp7\handling\mp7_teivaz_magcheck2
+scripted_snd_ammo_check_jammed_variant2         = weapons\mp7\handling\mp7_teivaz_magcheck3
+scripted_snd_ammo_check_jammed_variant3         = weapons\mp7\handling\mp7_teivaz_magcheck4
+
+scripted_snd_sprint_end                         = weapons\mp7\handling\mp7_teivaz_sprint_end
+scripted_snd_sprint_end_jammed                  = weapons\mp7\handling\mp7_teivaz_sprint_end
+scripted_snd_sprint_end_empty                   = weapons\mp7\handling\mp7_teivaz_sprint_end
+scripted_snd_sprint_start                       = weapons\mp7\handling\mp7_teivaz_sprint_start
+scripted_snd_sprint_start_jammed                = weapons\mp7\handling\mp7_teivaz_sprint_start
+scripted_snd_sprint_start_empty                 = weapons\mp7\handling\mp7_teivaz_sprint_start
+
+;----------------------------------------------- CUSTOM PSEUDO CYCLIC "SEQ" SHOOTING SOUNDS (for Actor) -----------------------------------------------;
+
+snd_shoot_first                             = %no_sound
+snd_shoot_first_indoor                      = %no_sound
+snd_shoot_actor                             = %no_sound
+snd_shoot_actor_indoor                      = %no_sound
+snd_shoot_actor_first						= %no_sound
+snd_shoot_actor_first_indoor				= %no_sound
+
+snd_silncer_shot_first                      = %no_sound
+snd_silncer_shot_first_indoor               = %no_sound
+snd_silncer_shot_actor                      = %no_sound
+snd_silncer_shot_actor_indoor               = %no_sound
+snd_silncer_shot_actor_first                = %no_sound
+snd_silncer_shot_actor_first_indoor         = %no_sound
+
+snd_shoot                                   = wpn_mp7_kmack_snd_shoot_npc_seq
+snd_shoot_indoor                            = wpn_mp7_kmack_snd_shoot_npc_indoor_seq
+
+snd_silncer_shot                            = wpn_mp7_kmack_snd_shoot_suppressed_npc_seq
+snd_silncer_shot_indoor                     = wpn_mp7_kmack_snd_shoot_suppressed_npc_indoor_seq
+
+seq_blocks_enabled   						= true
+seq_blocks_section   						= wpn_mp7_kmack_blocks
+seq_blocks_section_s   						= wpn_mp7_kmack_blocks_suppressed
+seq_blocks_section_i 						= wpn_mp7_kmack_blocks_indoor
+seq_blocks_section_si 						= wpn_mp7_kmack_blocks_suppressed_indoor
+
+seq_first 			 						= weapons\mp7\seq\mp7_seq_outdoor_01, weapons\mp7\seq\mp7_seq_outdoor_02, weapons\mp7\seq\mp7_seq_outdoor_03, weapons\mp7\seq\mp7_seq_outdoor_04, weapons\mp7\seq\mp7_seq_outdoor_05, weapons\mp7\seq\mp7_seq_outdoor_06
+seq_first_s 			 					= weapons\mp7\seq\suppressed\mp7_seq_outdoor_suppressed_01, weapons\mp7\seq\suppressed\mp7_seq_outdoor_suppressed_02, weapons\mp7\seq\suppressed\mp7_seq_outdoor_suppressed_03, weapons\mp7\seq\suppressed\mp7_seq_outdoor_suppressed_04
+seq_first_i			 						= weapons\mp7\seq\indoor\mp7_seq_indoor_01, weapons\mp7\seq\indoor\mp7_seq_indoor_02, weapons\mp7\seq\indoor\mp7_seq_indoor_03, weapons\mp7\seq\indoor\mp7_seq_indoor_04, weapons\mp7\seq\indoor\mp7_seq_indoor_05, weapons\mp7\seq\indoor\mp7_seq_indoor_06
+seq_first_si								= weapons\mp7\seq\indoor_suppressed\mp7_seq_indoor_suppressed_01, weapons\mp7\seq\indoor_suppressed\mp7_seq_indoor_suppressed_02, weapons\mp7\seq\indoor_suppressed\mp7_seq_indoor_suppressed_03, weapons\mp7\seq\indoor_suppressed\mp7_seq_indoor_suppressed_04
+
+seq_reset_ms 								= 83
+;-- if no shot happens during this time (ms), the sequence resets: next shot starts a new burst
+;-- (seq_first, block_pos=1). Pure "trigger released" detector, no sound is played because of it.
+
+[wpn_mp7_kmack_blocks]
+snd_1_layer									= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_01, 1.0, 0.008
+snd_1_layer1								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_02, 1.0, 0.008
+snd_1_layer2								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_03, 1.0, 0.008
+snd_1_layer3								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_04, 1.0, 0.008
+snd_1_layer4								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_05, 1.0, 0.008
+snd_1_layer5								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_06, 1.0, 0.008
+snd_1_layer6								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_07, 1.0, 0.008
+snd_1_layer7								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_08, 1.0, 0.008
+snd_1_layer8								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_09, 1.0, 0.008
+snd_1_layer9								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_10, 1.0, 0.008
+snd_1_layer10								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_11, 1.0, 0.008
+snd_1_layer11								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_12, 1.0, 0.008
+snd_1_layer12								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_13, 1.0, 0.008
+snd_1_layer13								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_14, 1.0, 0.008
+snd_1_layer14								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_15, 1.0, 0.008
+snd_1_layer15								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_16, 1.0, 0.008
+snd_1_layer16								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_17, 1.0, 0.008
+snd_1_layer17								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_18, 1.0, 0.008
+snd_1_layer18								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_19, 1.0, 0.008
+snd_1_layer19								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_20, 1.0, 0.008
+snd_1_layer20								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_21, 1.0, 0.008
+snd_1_layer21								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_22, 1.0, 0.008
+snd_1_layer22								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_23, 1.0, 0.008
+snd_1_layer23								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_24, 1.0, 0.008
+snd_1_layer24								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_25, 1.0, 0.008
+snd_1_layer25								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_26, 1.0, 0.008
+snd_1_layer26								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_27, 1.0, 0.008
+snd_1_layer27								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_28, 1.0, 0.008
+snd_1_layer28								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_29, 1.0, 0.008
+snd_1_layer29								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_30, 1.0, 0.008
+snd_1_layer30								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_31, 1.0, 0.008
+snd_1_layer31								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_32, 1.0, 0.008
+snd_1_layer32								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_33, 1.0, 0.008
+snd_1_layer33								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_34, 1.0, 0.008
+snd_1_layer34								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_35, 1.0, 0.008
+snd_1_layer35								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_36, 1.0, 0.008
+snd_1_layer36								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_37, 1.0, 0.008
+snd_1_layer37								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_38, 1.0, 0.008
+snd_1_layer38								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_39, 1.0, 0.008
+snd_1_layer39								= weapons\mp7\seq\blocks\mp7_outdoor_unsuppressed_loop_block_40, 1.0, 0.008
+
+[wpn_mp7_kmack_blocks_indoor]
+snd_1_layer									= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_01, 1.0, 0.008
+snd_1_layer1								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_02, 1.0, 0.008
+snd_1_layer2								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_03, 1.0, 0.008
+snd_1_layer3								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_04, 1.0, 0.008
+snd_1_layer4								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_05, 1.0, 0.008
+snd_1_layer5								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_06, 1.0, 0.008
+snd_1_layer6								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_07, 1.0, 0.008
+snd_1_layer7								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_08, 1.0, 0.008
+snd_1_layer8								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_09, 1.0, 0.008
+snd_1_layer9								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_10, 1.0, 0.008
+snd_1_layer10								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_11, 1.0, 0.008
+snd_1_layer11								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_12, 1.0, 0.008
+snd_1_layer12								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_13, 1.0, 0.008
+snd_1_layer13								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_14, 1.0, 0.008
+snd_1_layer14								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_15, 1.0, 0.008
+snd_1_layer15								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_16, 1.0, 0.008
+snd_1_layer16								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_17, 1.0, 0.008
+snd_1_layer17								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_18, 1.0, 0.008
+snd_1_layer18								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_19, 1.0, 0.008
+snd_1_layer19								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_20, 1.0, 0.008
+snd_1_layer20								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_21, 1.0, 0.008
+snd_1_layer21								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_22, 1.0, 0.008
+snd_1_layer22								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_23, 1.0, 0.008
+snd_1_layer23								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_24, 1.0, 0.008
+snd_1_layer24								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_25, 1.0, 0.008
+snd_1_layer25								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_26, 1.0, 0.008
+snd_1_layer26								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_27, 1.0, 0.008
+snd_1_layer27								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_28, 1.0, 0.008
+snd_1_layer28								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_29, 1.0, 0.008
+snd_1_layer29								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_30, 1.0, 0.008
+snd_1_layer30								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_31, 1.0, 0.008
+snd_1_layer31								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_32, 1.0, 0.008
+snd_1_layer32								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_33, 1.0, 0.008
+snd_1_layer33								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_34, 1.0, 0.008
+snd_1_layer34								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_35, 1.0, 0.008
+snd_1_layer35								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_36, 1.0, 0.008
+snd_1_layer36								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_37, 1.0, 0.008
+snd_1_layer37								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_38, 1.0, 0.008
+snd_1_layer38								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_39, 1.0, 0.008
+snd_1_layer39								= weapons\mp7\seq\blocks\indoor\mp7_indoor_unsuppressed_loop_block_40, 1.0, 0.008
+
+[wpn_mp7_kmack_blocks_suppressed]
+snd_1_layer									= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_01, 1.0, 0.008
+snd_1_layer1								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_02, 1.0, 0.008
+snd_1_layer2								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_03, 1.0, 0.008
+snd_1_layer3								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_04, 1.0, 0.008
+snd_1_layer4								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_05, 1.0, 0.008
+snd_1_layer5								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_06, 1.0, 0.008
+snd_1_layer6								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_07, 1.0, 0.008
+snd_1_layer7								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_08, 1.0, 0.008
+snd_1_layer8								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_09, 1.0, 0.008
+snd_1_layer9								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_10, 1.0, 0.008
+snd_1_layer10								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_11, 1.0, 0.008
+snd_1_layer11								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_12, 1.0, 0.008
+snd_1_layer12								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_13, 1.0, 0.008
+snd_1_layer13								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_14, 1.0, 0.008
+snd_1_layer14								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_15, 1.0, 0.008
+snd_1_layer15								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_16, 1.0, 0.008
+snd_1_layer16								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_17, 1.0, 0.008
+snd_1_layer17								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_18, 1.0, 0.008
+snd_1_layer18								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_19, 1.0, 0.008
+snd_1_layer19								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_20, 1.0, 0.008
+snd_1_layer20								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_21, 1.0, 0.008
+snd_1_layer21								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_22, 1.0, 0.008
+snd_1_layer22								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_23, 1.0, 0.008
+snd_1_layer23								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_24, 1.0, 0.008
+snd_1_layer24								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_25, 1.0, 0.008
+snd_1_layer25								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_26, 1.0, 0.008
+snd_1_layer26								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_27, 1.0, 0.008
+snd_1_layer27								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_28, 1.0, 0.008
+snd_1_layer28								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_29, 1.0, 0.008
+snd_1_layer29								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_30, 1.0, 0.008
+snd_1_layer30								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_31, 1.0, 0.008
+snd_1_layer31								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_32, 1.0, 0.008
+snd_1_layer32								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_33, 1.0, 0.008
+snd_1_layer33								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_34, 1.0, 0.008
+snd_1_layer34								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_35, 1.0, 0.008
+snd_1_layer35								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_36, 1.0, 0.008
+snd_1_layer36								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_37, 1.0, 0.008
+snd_1_layer37								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_38, 1.0, 0.008
+snd_1_layer38								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_39, 1.0, 0.008
+snd_1_layer39								= weapons\mp7\seq\blocks\suppressed\mp7_outdoor_suppressed_loop_block_40, 1.0, 0.008
+
+[wpn_mp7_kmack_blocks_suppressed_indoor]
+snd_1_layer									= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_01, 1.0, 0.008
+snd_1_layer1								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_02, 1.0, 0.008
+snd_1_layer2								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_03, 1.0, 0.008
+snd_1_layer3								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_04, 1.0, 0.008
+snd_1_layer4								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_05, 1.0, 0.008
+snd_1_layer5								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_06, 1.0, 0.008
+snd_1_layer6								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_07, 1.0, 0.008
+snd_1_layer7								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_08, 1.0, 0.008
+snd_1_layer8								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_09, 1.0, 0.008
+snd_1_layer9								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_10, 1.0, 0.008
+snd_1_layer10								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_11, 1.0, 0.008
+snd_1_layer11								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_12, 1.0, 0.008
+snd_1_layer12								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_13, 1.0, 0.008
+snd_1_layer13								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_14, 1.0, 0.008
+snd_1_layer14								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_15, 1.0, 0.008
+snd_1_layer15								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_16, 1.0, 0.008
+snd_1_layer16								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_17, 1.0, 0.008
+snd_1_layer17								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_18, 1.0, 0.008
+snd_1_layer18								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_19, 1.0, 0.008
+snd_1_layer19								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_20, 1.0, 0.008
+snd_1_layer20								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_21, 1.0, 0.008
+snd_1_layer21								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_22, 1.0, 0.008
+snd_1_layer22								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_23, 1.0, 0.008
+snd_1_layer23								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_24, 1.0, 0.008
+snd_1_layer24								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_25, 1.0, 0.008
+snd_1_layer25								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_26, 1.0, 0.008
+snd_1_layer26								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_27, 1.0, 0.008
+snd_1_layer27								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_28, 1.0, 0.008
+snd_1_layer28								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_29, 1.0, 0.008
+snd_1_layer29								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_30, 1.0, 0.008
+snd_1_layer30								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_31, 1.0, 0.008
+snd_1_layer31								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_32, 1.0, 0.008
+snd_1_layer32								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_33, 1.0, 0.008
+snd_1_layer33								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_34, 1.0, 0.008
+snd_1_layer34								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_35, 1.0, 0.008
+snd_1_layer35								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_36, 1.0, 0.008
+snd_1_layer36								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_37, 1.0, 0.008
+snd_1_layer37								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_38, 1.0, 0.008
+snd_1_layer38								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_39, 1.0, 0.008
+snd_1_layer39								= weapons\mp7\seq\blocks\suppressed_indoor\mp7_indoor_suppressed_loop_block_40, 1.0, 0.008
+
+;-------------------------------------------- NPC SHOT SOUNDS Collections ------------------------------------------------;
+
+[wpn_mp7_kmack_snd_shoot_npc_seq]
+snd_1_layer														   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_very_close_distance1
+snd_1_layer1													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_very_close_distance2
+snd_1_layer2													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_very_close_distance3
+snd_1_layer3													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_very_close_distance4
+snd_1_layer4													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_very_close_distance5
+snd_1_layer5													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_very_close_distance6
+snd_2_layer														   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_close_distance1
+snd_2_layer1													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_close_distance2
+snd_2_layer2													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_close_distance3
+snd_2_layer3													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_close_distance4
+snd_3_layer														   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_medium_distance1
+snd_3_layer1													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_medium_distance2
+snd_3_layer2													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_medium_distance3
+snd_3_layer3													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_medium_distance4
+snd_4_layer														   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_far_distance1
+snd_4_layer1													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_far_distance2
+snd_4_layer2													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_far_distance3
+snd_4_layer3													   = weapons\mp7\mono\mp7_shoot_unsuppressed_outdoor_far_distance4
+
+[wpn_mp7_kmack_snd_shoot_npc_indoor_seq]
+snd_1_layer														   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_very_close_distance1
+snd_1_layer1													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_very_close_distance2
+snd_1_layer2													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_very_close_distance3
+snd_1_layer3													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_very_close_distance4
+snd_2_layer														   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_close_distance1
+snd_2_layer1													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_close_distance2
+snd_2_layer2													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_close_distance3
+snd_2_layer3													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_close_distance4
+snd_3_layer														   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_medium_distance1
+snd_3_layer1													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_medium_distance2
+snd_3_layer2													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_medium_distance3
+snd_3_layer3													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_medium_distance4
+snd_4_layer														   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_far_distance1
+snd_4_layer1													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_far_distance2
+snd_4_layer2													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_far_distance3
+snd_4_layer3													   = weapons\mp7\mono\indoor\mp7_shoot_unsuppressed_indoor_far_distance4
+
+[wpn_mp7_kmack_snd_shoot_suppressed_npc_seq]
+snd_1_layer														   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_very_close_distance1
+snd_1_layer1													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_very_close_distance2
+snd_1_layer2													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_very_close_distance3
+snd_1_layer3													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_very_close_distance4
+snd_2_layer														   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_close_distance1
+snd_2_layer1													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_close_distance2
+snd_3_layer														   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_medium_distance1
+snd_3_layer1													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_medium_distance2
+snd_4_layer														   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_far_distance1
+snd_4_layer1													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_far_distance2
+snd_4_layer2													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_far_distance3
+snd_4_layer3													   = weapons\mp7\mono\suppressed\mp7_shoot_suppressed_outdoor_far_distance4
+
+[wpn_mp7_kmack_snd_shoot_suppressed_npc_indoor_seq]
+snd_1_layer														   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_very_close_distance1
+snd_1_layer1													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_very_close_distance2
+snd_1_layer2													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_very_close_distance3
+snd_1_layer3													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_very_close_distance4
+snd_2_layer														   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_close_distance1
+snd_2_layer1													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_close_distance2
+snd_2_layer2													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_close_distance3
+snd_2_layer3													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_close_distance4
+snd_3_layer														   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_medium_distance1
+snd_3_layer1													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_medium_distance2
+snd_3_layer2													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_medium_distance3
+snd_3_layer3													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_medium_distance4
+snd_4_layer														   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_far_distance1
+snd_4_layer1													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_far_distance2
+snd_4_layer2													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_far_distance3
+snd_4_layer3													   = weapons\mp7\mono\suppressed\indoor\mp7_shoot_suppressed_indoor_far_distance4

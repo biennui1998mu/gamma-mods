@@ -1,0 +1,7 @@
+![wpn_mp7]
+
+;base_type
+ammo_4.6x30_fmj = mp7_4.6x30
+
+
+[wpn_mp7_navy_kit]:wpn_mp7

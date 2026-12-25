@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+	<string id="st_addon_sil_btmp7">
+		<text>Brugger & Thomet MP7 Suppressor</text>
+	</string>
+	<string id="st_addon_sil_btmp7_s">
+		<text>B&T MP7</text>
+	</string>
+	<string id="st_addon_sil_btmp7_descr">
+		<text>
+The MP7 suppressor was developed by B&T in close collaboration with Heckler and Koch and designed specifically for the high performance MP7 submachine gun. The MP7 suppressor is the ideal choice for this weapon system and has been successfully in service with countless top-tier professional MP7 elements for many years.
+		</text>
+	</string>	
+</string_table>

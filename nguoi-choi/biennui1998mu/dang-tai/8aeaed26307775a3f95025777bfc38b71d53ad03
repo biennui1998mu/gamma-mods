@@ -1,0 +1,13 @@
+[wpn_sil_btmp7]:wpn_addon_silencer
+visual          = dynamics\weapons\wpn_upgrade\wpn_sil_btmp7_world.ogf
+cost			= 10250
+inv_name		= st_addon_sil_btmp7
+inv_name_short	= st_addon_sil_btmp7_s
+description		= st_addon_sil_btmp7_descr
+inv_weight		= 0.675
+
+icons_texture      = ui\mp7_kmack_icons
+inv_grid_width     = 2
+inv_grid_height    = 1
+inv_grid_x         = 0
+inv_grid_y         = 8

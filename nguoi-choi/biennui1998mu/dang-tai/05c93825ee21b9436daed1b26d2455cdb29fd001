@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+
+	<string id="st_camo_kmack_arctic">
+		<text>Arctic</text>
+	</string>
+	<string id="st_camo_kmack_blue_tiger">
+		<text>Blue Tiger</text>
+	</string>
+	<string id="st_camo_kmack_desert">
+		<text>Desert</text>
+	</string>
+	<string id="st_camo_kmack_digital">
+		<text>Digital</text>
+	</string>
+	<string id="st_camo_kmack_fall">
+		<text>Fall</text>
+	</string>
+	<string id="st_camo_kmack_red_tiger">
+		<text>Red Tiger</text>
+	</string>
+	<string id="st_camo_kmack_urban">
+		<text>Urban</text>
+	</string>
+	<string id="st_camo_kmack_woodland">
+		<text>Woodland</text>
+	</string>	
+	
+</string_table>

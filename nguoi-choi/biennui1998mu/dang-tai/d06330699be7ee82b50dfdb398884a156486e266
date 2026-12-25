@@ -1,0 +1,12 @@
+; wpn_mp7_rattle.ltx — sprint/aim rattle config for the Teivaz x KMACK MP7
+; drop-in for my_rattle_override.script
+
+[list]
+wpn_mp7
+
+[wpn_mp7]
+class     = mp7
+limit     = 20         ; sprint_mp7-01.ogg ... sprint_mp7-020.ogg
+limit_aim = 20         ; mp7-01.ogg ... mp7-020.ogg ...  (optional) | 0 or absent = aim sounds not overridden
+volume    = 1.0
+frequency = 0.98

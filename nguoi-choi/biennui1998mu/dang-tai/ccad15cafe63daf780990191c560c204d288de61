@@ -1,0 +1,35 @@
+local PACK_NAME = "Kmack MP7"
+
+local PROFILE = {
+    -- The MP7 kit already has a built-in light model/bone. Do not allow external
+    -- modular flashlight items; use the framework's invisible carrier path.
+    mode = "built_in",
+    sections = {
+        "wpn_mp7_navy_kit",
+    },
+}
+
+local CONFIG = {
+    page = "kmack_mp7",
+    rebuild_reason = "Kmack MP7 settings changed",
+    numbers = {
+        range = { def = 26, min = 5, max = 80 },
+        cone_deg = { def = 24, min = 8, max = 60 },
+    },
+}
+
+function get_default_range()
+    return CONFIG.numbers.range.def
+end
+
+function get_default_cone_deg()
+    return CONFIG.numbers.cone_deg.def
+end
+
+function on_game_start()
+    if utlf and utlf.setup_builtin_light_pack then
+        utlf.setup_builtin_light_pack(PACK_NAME, PROFILE, CONFIG)
+    else
+        printf("[utlf_kmack_mp7] compatible framework script not available")
+    end
+end
