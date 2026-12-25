@@ -1,0 +1,16 @@
+![addons_table]
+halberd_kit		= scope
+
+[halberd_kit]:addon
+visual				                                = dynamics\weapons\wpn_tac_kit_cases\wpn_tac_kit_case_small.ogf
+cost                		                        = 300000
+inv_name        		                            = st_addon_halberd_kit
+inv_name_short  		                            = st_addon_halberd_kit
+description    			                            = st_addon_halberd_descr
+inv_weight        		                            = 12.1
+icons_texture                                       = ui\halberd_kit_icon
+inv_grid_width     = 4
+inv_grid_height    = 2
+inv_grid_x         = 0
+inv_grid_y         = 0
+repair_type                                         = scope

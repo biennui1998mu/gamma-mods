@@ -1,0 +1,375 @@
+;------------------------------------------------------------------------------------------------
+![wpn_m82]:identity_immunities,weapon_probability,default_weapon_params,wpn_m82_sounds
+        GroupControlSection         = spawn_group
+        $npc                        = on
+        $prefetch                   = 8
+        $spawn                      = "weapons\m82"
+        scheduled                   = off
+        cform                       = skeleton
+        parent_section              = wpn_m82
+       
+        class                       = WP_SVD
+        slot                        = 2
+        animation_slot              = 2
+        ef_main_weapon_type         = 3
+        ef_weapon_type              = 11
+        hand_dependence             = 1
+        single_handed               = 0
+        
+        inv_name                    = st_wpn_m82
+        inv_name_short              = st_wpn_m82
+        description                 = st_wpn_m82_descr
+
+		icons_texture               = ui\m82_kmack_icons
+		inv_grid_width     = 6
+		inv_grid_height    = 2
+		inv_grid_x         = 0
+		inv_grid_y         = 0
+
+		upgr_icon_path     = ui\m82_kmack_icons
+		upgr_icon_x        = 300
+		upgr_icon_y        = 0
+		upgr_icon_width    = 400
+		upgr_icon_height   = 100
+        
+        kind                        = w_sniper
+        inv_weight                  = 12.07
+        cost                        = 50000
+        repair_type                 = rifle_7
+        weapon_class                = sniper_rifle
+        
+        hud                         = wpn_m82_hud
+        visual                      = dynamics\weapons\wpn_m82\wpn_m82.ogf
+        position                    = -0.026, -0.077, 0
+        orientation                 = 0, 0, 0
+        fire_point                  = 0, 0.129, 0.942
+        fire_point2                 = 0, 0.129, 0.942
+        strap_bone0                 = bip01_spine2
+        strap_bone1                 = bip01_spine1
+        strap_position              = -0.15, -0.15, 0.45
+        strap_orientation           = -25, -189, 65
+        ph_mass                     = 12
+        
+        flame_particles             = weapons\generic_weapon06
+        ;smoke_particles             = amik\weapons\smoke_particles\smoke_particles_01
+        
+		shell_point		 			= 0, 0.129, 0.192
+		shell_dir		 			= 0, 0, 0.4
+		;shell_particles			= weapons\762x51
+
+        light_disabled              = false
+        light_color                 = 0.6, 0.5, 0.3
+        light_range                 = 4.0
+        light_time                  = 0.2
+        light_var_color             = 0.05
+        light_var_range             = 0.5
+        
+        upgrades                    = up_gr_firstab_svd, up_gr_seconab_svd, up_gr_thirdab_svd, up_gr_fourtab_svd, up_gr_fourtcd_svd, up_gr_fourtef_svd
+        installed_upgrades          =
+        upgrade_scheme              = upgrade_scheme_svd
+
+        
+        fire_modes                  = 1
+        ammo_class                  = ammo_12.7x55_fmj, ammo_12.7x55_fmj_bad, ammo_12.7x55_fmj_verybad, ammo_12.7x55_ap, ammo_12.7x55_ap_bad, ammo_12.7x55_ap_verybad
+        ammo_current                = 10
+        ammo_elapsed                = 0
+        ammo_limit                  = 10
+        ammo_mag_size               = 10
+        startup_ammo                = 10
+
+        scopes                      = halberd_kit, halberd_kit_off
+        scope_status                = 1
+        scope_dynamic_zoom          = on
+        scope_name                  = wpn_addon_scope
+        scope_texture               = 
+        scope_x                     = 53
+        scope_y                     = 7
+
+	    scope_zoom_factor               = 7.5
+	    min_scope_zoom_factor			= 30
+	    magnifications					= 4-16
+
+	    s3ds_reticle_type 	= 2
+	    ms_count 			= 3
+	    ms_colors 			= scope_black, scope_red_dim, scope_red
+
+        s3ds_exit_pupil                  = 0.45
+        s3ds_eye_relief                  = 4.39
+        s3ds_ffp                         = 1
+        s3ds_reticle_size                = 4.2
+	    s3ds_reticle_type 	= 2
+	    ms_count 			= 3
+	    ms_colors 			= scope_black, scope_red_dim, scope_red
+	
+lewd_lens_hide_enabled       = true
+lewd_lens_hide_bone          = lens
+lewd_lens_hide_delays        = 0.1,0
+lewd_lens_hide_aim_mode      = true, false, false
+
+use_alt_aim_hud			= true
+
+silencer_name                            = 
+silencer_status                          = 0
+silencer_x                               = 225
+silencer_y                               = 12
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_time                      = 0.2
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+;silencer_smoke_particles                 = weapons\generic_shoot_00
+        
+        grenade_launcher_status     = 0
+        
+        hit_impulse                 = 50
+        hit_power                   = 3.0
+        hit_type                    = fire_wound
+        fire_distance               = 1800
+        bullet_speed                = 853
+        rpm                         = 100
+        rpm_empty_click             = 200
+        
+        use_aim_bullet              = true
+        time_to_aim                 = 0.0 ;  1.0
+        zoom_enabled                = true
+        zoom_rotate_time            = 0.35
+        reload_dof                  = 0, 0.5, 5, 2.2
+        control_inertion_factor = 1.0f
+        crosshair_inertion          = 10
+        fire_dispersion_base        = 0.1
+        fire_dispersion_condition_factor = 0.001
+        
+        misfire_probability         = 0.005
+        misfire_start_condition     = 0.7 ;  0.8
+        misfire_start_prob          = 0.006
+        misfire_end_condition       = 0.1
+        misfire_end_prob            = 0.08
+        
+        condition_queue_shot_dec    = 0.0025
+        condition_shot_dec          = 0.0025
+        
+        cam_return                  = 2.0
+        cam_relax_speed             = 4.5
+        cam_dispersion              = 4.5
+        cam_dispersion_frac         = 1.0
+        cam_dispersion_inc          = 4.5
+        cam_max_angle               = 50.0
+        cam_max_angle_horz          = 50.0
+        cam_step_angle_horz         = 0.25
+        zoom_cam_relax_speed        = 0.75
+        zoom_cam_dispersion         = 1.25
+        zoom_cam_dispersion_frac    = 1.0
+        zoom_cam_dispersion_inc     = 2.5
+        zoom_cam_max_angle          = 50.0
+        zoom_cam_max_angle_horz     = 50.0
+        zoom_cam_step_angle_horz    = 1.8
+        
+        PDM_disp_accel_factor       = 3.0
+        PDM_disp_base               = 1.3
+        PDM_disp_crouch             = 1.0
+        PDM_disp_crouch_no_acc      = 1.0
+        PDM_disp_vel_factor         = 3.0
+        
+        cam_relax_speed_ai          = 360
+        zoom_cam_relax_speed_ai     = 120.75
+        holder_fov_modifier         = 0.75
+        holder_range_modifier       = 2.00
+        min_radius                  = 50
+        max_radius                  = 90
+        hit_probability_gd_novice   = 1.0
+        hit_probability_gd_stalker  = 1.0
+        hit_probability_gd_veteran  = 1.0
+        hit_probability_gd_master   = 1.0
+        
+        kill_msg_x                  = 0
+        kill_msg_y                  = 0
+        kill_msg_width              = 98
+        kill_msg_height             = 23
+ 
+;-------------------------------------------------------------------------Particles---------------------------------------------------------------------
+silencer_smoke_particles                 = weapons\generic_shoot_00
+smoke_particles				             = ghost_particles\weapons\flame_eft_ak
+silencer_smoke_particles   		         = ghost_particles\weapons\generic_smoke_eft_sil	
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+;-------------------------------------------------------------------------Sounds---------------------------------------------------------------------
+snd_bore                                           = $no_sound
+snd_draw                                           = wpn\barrettm82\m82_show
+snd_reload                                         = wpn\barrettm82\m82_reload_part
+snd_reload_empty                                   = wpn\barrettm82\m82_reload_full
+snd_reload_misfire                                 = wpn\barrettm82\m82_misfire
+
+scripted_snd_bore                                  = wpn\barrettm82\m82_bore
+scripted_snd_bore_empty                            = wpn\barrettm82\m82_bore_empty
+scripted_snd_bore_aim                              = wpn\barrettm82\$no_sound
+scripted_snd_bore_aim_empty                        = wpn\barrettm82\$no_sound
+scripted_snd_ammo_check                            = wpn\barrettm82\m82_mag_check
+scripted_snd_ammo_check_empty                      = wpn\barrettm82\m82_mag_check
+scripted_snd_ammo_check_aim                        = wpn\barrettm82\$no_sound
+scripted_snd_ammo_check_aim_empty                  = wpn\barrettm82\$no_sound
+
+snd_silncer_shot	                     = wpn_big_snd_silenced
+
+snd_silncer_shot_actor                   = wpn\barrettm82\m82_sd_close_1
+snd_silncer_shot_actor1                   = wpn\barrettm82\m82_sd_close_2
+snd_silncer_shot_actor2                   = wpn\barrettm82\m82_sd_close_3
+snd_silncer_shot_actor3                   = wpn\barrettm82\m82_sd_close_4
+;----------------------------------------------------------------------------------------------------------------------------------------------------- 
+
+![wpn_m82_hud]:hud_base
+        item_visual                 = anomaly_weapons\wpn_m82\wpn_m82_hud.ogf
+        attach_place_idx            = 0
+        zoom_hide_crosshair         = true
+        
+        item_position               = 0, 0, 0
+        item_orientation            = 0, 0, 0
+        
+        hands_orientation                = 2.564018, 0.011047, 0
+        hands_orientation_16x9           = 2.564018, 0.011047, 0
+        hands_position                   = -0.000162, -0.008028, 0.046444
+        hands_position_16x9              = -0.000162, -0.008028, 0.046444
+
+        aim_hud_offset_alt_pos           = -0.086355, -0.029361, 0.049919
+        aim_hud_offset_alt_pos_16x9      = -0.086355, -0.029361, 0.049919
+        aim_hud_offset_alt_rot           = 0.002045, 0.008403, 0.838255
+        aim_hud_offset_alt_rot_16x9      = 0.002045, 0.008403, 0.838255
+		
+        aim_hud_offset_pos               = 0.002169, 0.027637, -0.010891
+        aim_hud_offset_pos_16x9          = 0.002169, 0.027637, -0.010891
+        aim_hud_offset_rot               = 0.00019, -8.8e-05, -0.003985
+        aim_hud_offset_rot_16x9          = 0.00019, -8.8e-05, -0.003985
+
+        lowered_hud_offset_pos           = 0.141947, -0.038614, 0.003196
+        lowered_hud_offset_pos_16x9      = 0.141947, -0.038614, 0.003196
+        lowered_hud_offset_rot           = -0.259601, -0.776548, 0.444251
+        lowered_hud_offset_rot_16x9      = -0.259601, -0.776548, 0.444251
+            
+anm_hide                    = barrettm82_hide
+anm_idle                    = barrettm82_idle, idle
+anm_idle_aim                = barrettm82_aim_idle
+anm_idle_aim_moving         = barrettm82_walk
+anm_idle_aim_moving_crouch  = barrettm82_walk
+anm_idle_moving             = barrettm82_walk
+anm_idle_sprint             = barrettm82_sprint, idle, 1.1
+anm_reload                  = barrettm82_rpa
+anm_reload_empty            = barrettm82_rfu
+anm_reload_misfire          = barrettm82_misfire
+anm_reload_misfire_aim      = barrettm82_misfire_aim, barrettm82_misfire		
+anm_shots                   = barrettm82_shooo
+anm_shots_aim               = barrettm82_shooo_aim, barrettm82_shooo
+anm_show                    = barrettm82_darow
+		
+anm_ammo_check              = barrettm82_magcheck, barrettm82_magcheck
+anm_ammo_check_empty        = barrettm82_magcheck, barrettm82_magcheck_empty
+anm_ammo_check_aim          = barrettm82_aim_idle, idle
+anm_ammo_check_aim_empty    = barrettm82_aim_idle, idle
+anm_bore                    = barrettm82_osmotr
+anm_bore_empty              = barrettm82_osmotr_empty
+anm_bore_aim                = barrettm82_aim_idle, idle
+anm_bore_aim_empty          = barrettm82_aim_idle, idle
+		
+anm_sprint_start            = barrettm82_sprint_start
+anm_sprint_end              = barrettm82_sprint_end
+		
+anm_idle_aim_start          = barrettm82_aim_start
+anm_idle_aim_end            = barrettm82_aim_end
+              
+fire_bone                   = muzzle
+fire_point                  = 0,0,0
+ 
+ts_pattern_sprint_start            = .+, anm_idle_sprint, anm_sprint_start, 1
+ts_pattern_sprint_end              = anm_idle_sprint, ^anm_idle.*, anm_sprint_end
+ts_strict_sprint_end_move          = anm_sprint_start, anm_idle_moving, anm_sprint_end
+
+;------------------------------------KIT-------------------------------------------------- 
+[wpn_m82_halberd_kit]:wpn_m82
+hud                                      = wpn_m82_halberd_kit_hud
+visual                                   = dynamics\weapons\wpn_m82\wpn_m82_halberd_world.ogf
+
+        inv_weight                       = 5.5
+		
+		icons_texture               = ui\m82_kmack_icons
+		inv_grid_width     = 7
+		inv_grid_height    = 2
+		inv_grid_x         = 0
+		inv_grid_y         = 4
+
+		upgr_icon_path     = ui\m82_kmack_icons
+		upgr_icon_x        = 350
+		upgr_icon_y        = 200
+		upgr_icon_width    = 480
+		upgr_icon_height   = 100
+		
+silencer_name                            = wpn_sil_sr25
+silencer_status                          = 1
+silencer_x                               = 225
+silencer_y                               = 12
+		
+		scope_status            		 = 1
+		scope_dynamic_zoom				 = on
+        scope_texture                    =
+	    scope_zoom_factor               = 7.5
+	    min_scope_zoom_factor			= 30
+	    magnifications					= 4-16
+	
+        s3ds_exit_pupil                  = 0.45
+        s3ds_eye_relief                  = 4.39
+        s3ds_ffp                         = 1
+        s3ds_reticle_size                = 4.2
+        s3ds_image_type                  = 2
+	    s3ds_reticle_type 	= 2
+	    ms_count 			= 0
+	    ms_colors 			= scope_red
+	
+        laser_status                             = true
+		
+[wpn_m82_halberd_kit_hud]:wpn_m82_hud
+        item_visual                      = anomaly_weapons\wpn_m82\wpn_m82_halberd_hud.ogf
+		
+        aim_hud_offset_alt_rot           = 0.00019, -8.8e-05, 0.838255
+        aim_hud_offset_alt_rot_16x9      = 0.00019, -8.8e-05, 0.838255
+		
+        lowered_hud_offset_pos           = 0.141947, -0.038614, 0.003196
+        lowered_hud_offset_pos_16x9      = 0.141947, -0.038614, 0.003196
+        lowered_hud_offset_rot           = -0.259601, -0.776548, 0.444251
+        lowered_hud_offset_rot_16x9      = -0.259601, -0.776548, 0.444251
+		
+        aim_hud_offset_alt_pos           = -0.060709, -0.071516, 0.049919
+        aim_hud_offset_alt_pos_16x9      = -0.060709, -0.071516, 0.049919
+        aim_hud_offset_alt_rot           = 0.00019, -8.8e-05, 0.838255
+        aim_hud_offset_alt_rot_16x9      = 0.00019, -8.8e-05, 0.838255
+		
+;------------------------------------KIT THERMAL OFF-------------------------------------------------- 
+
+[wpn_m82_halberd_kit_off]:wpn_m82
+hud                                      = wpn_m82_halberd_kit_off_hud
+visual                                   = dynamics\weapons\wpn_m82\wpn_m82_halberd_world.ogf
+
+        inv_weight                       = 5.5
+		
+
+silencer_name                            = wpn_sil_sr25
+silencer_status                          = 1
+silencer_x                               = 225
+silencer_y                               = 12
+		
+		scope_status            		 = 1
+        scope_zoom_factor                = 12
+		min_scope_zoom_factor			 = 45
+		scope_dynamic_zoom				 = on
+        scope_texture                    =
+
+        s3ds_exit_pupil                  = 0.45
+        s3ds_eye_relief                  = 4.39
+        s3ds_ffp                         = 1
+        s3ds_reticle_size                = 4.2
+		
+        laser_status                             = true
+		
+[wpn_m82_halberd_kit_off_hud]:wpn_m82_hud
+        item_visual                      = anomaly_weapons\wpn_m82\wpn_m82_halberd_off_hud.ogf
+		
+        aim_hud_offset_alt_pos           = -0.060709, -0.071516, 0.049919
+        aim_hud_offset_alt_pos_16x9      = -0.060709, -0.071516, 0.049919
+        aim_hud_offset_alt_rot           = 0.00019, -8.8e-05, 0.838255
+        aim_hud_offset_alt_rot_16x9      = 0.00019, -8.8e-05, 0.838255

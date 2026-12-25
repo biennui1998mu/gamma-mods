@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+
+	<string id="st_addon_halberd_kit">
+		<text> "Halberd" Kit </text>
+	</string>
+	<string id="st_addon_halberd_descr">
+		<text>Expanding on the already ridiculous Barrett M82, this kit turns the weapon into a stealthy (psuedo)giant killer. Adds a custom .50bmg suppressor, hybring flip thermal optic and a laser because why not.</text>
+	</string>
+</string_table>
