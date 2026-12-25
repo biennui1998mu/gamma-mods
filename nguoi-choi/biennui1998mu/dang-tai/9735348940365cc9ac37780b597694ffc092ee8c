@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+
+	<string id="st_addon_verdeckt_kit">
+		<text> "Verdeckt" Ghillie Kit </text>
+	</string>
+	<string id="st_addon_verdeckt_descr">
+		<text>This kit adds a new ghillie net system onto the rifle. Deriving from the German word for "covert," this kit should do well to hide you better in dense foliage and keep you out of sight, especially when paired with a ghillie suit. Offers Slightly improved ballisitcs due to rigorous cleaning regime and well kept parts. </text>
+	</string>
+</string_table>

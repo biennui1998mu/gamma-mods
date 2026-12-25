@@ -1,0 +1,46 @@
+local TEMP = {
+	section = "wpn_shiv",
+	pos = { 384.98541259766,22.637668609619,280.95544433594 },
+	lvid = 854163,
+	gvid = 1400,
+}
+
+local spawned_ids = {} --[[@as table<number, boolean>]]
+
+function actor_on_first_update()
+	local actor = db.actor
+	if not actor then
+		return
+	end
+
+	local level_name = level.name()
+	if level_name ~= "k01_darkscape" then
+		return
+	end
+
+	local temp_pos = TEMP.pos
+	local pos = vector():set(temp_pos[1], temp_pos[2], temp_pos[3])
+
+	local se_obj = alife_create_item(
+		TEMP.section,
+		{ pos, TEMP.lvid, TEMP.gvid }
+	)
+	assert(se_obj, "Failed to create item: " .. TEMP.section)
+
+	spawned_ids[se_obj.id] = true
+end
+
+function actor_on_item_take(item)
+	local item_id = item.id
+
+	if not spawned_ids[item_id] then
+		return
+	end
+
+	spawned_ids[item_id] = nil
+end
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+	RegisterScriptCallback("actor_on_item_take", actor_on_item_take)
+end

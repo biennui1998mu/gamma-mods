@@ -1,0 +1,17 @@
+![wpn_shiv_hud]
+        aim_hud_offset_alt_pos           = -0.088525, -0.025972, -0.095707
+        aim_hud_offset_alt_pos_16x9      = -0.088525, -0.025972, -0.095707
+        aim_hud_offset_alt_rot           = 0.051866, 0.01164, 0.620601
+        aim_hud_offset_alt_rot_16x9      = 0.051866, 0.01164, 0.620601
+		
+![wpn_obrez_hud]
+        aim_hud_offset_alt_pos           = -0.088525, -0.025972, -0.095707
+        aim_hud_offset_alt_pos_16x9      = -0.088525, -0.025972, -0.095707
+        aim_hud_offset_alt_rot           = 0.051866, 0.01164, 0.620601
+        aim_hud_offset_alt_rot_16x9      = 0.051866, 0.01164, 0.620601
+		
+![wpn_mosin_k_hud]
+        aim_hud_offset_alt_pos           = -0.091029, -0.045876, -0.09208
+        aim_hud_offset_alt_pos_16x9      = -0.091029, -0.045876, -0.09208
+        aim_hud_offset_alt_rot           = 0.041396, 0.023753, 0.618973
+        aim_hud_offset_alt_rot_16x9      = 0.041396, 0.023753, 0.618973
