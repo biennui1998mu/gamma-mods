@@ -1,0 +1,26 @@
+local defaults = {
+	disable_weapon_stock = false,
+	disable_outfit_stock = false,
+	force_full_stock = false,
+}
+
+function get(key)
+	local value = ui_mcm and ui_mcm.get("black_market/" .. key)
+	if value == nil then
+		return defaults[key]
+	end
+	return value
+end
+
+function on_mcm_load()
+	return {
+		id = "black_market",
+		sh = true,
+		gr = {
+			{id = "title", type = "slide", link = "ui_options_slider_player", text = "ui_mcm_black_market_title", size = {512, 50}, spacing = 20},
+			{id = "disable_weapon_stock", type = "check", val = 1, def = false},
+			{id = "disable_outfit_stock", type = "check", val = 1, def = false},
+			{id = "force_full_stock", type = "check", val = 1, def = false},
+		},
+	}
+end

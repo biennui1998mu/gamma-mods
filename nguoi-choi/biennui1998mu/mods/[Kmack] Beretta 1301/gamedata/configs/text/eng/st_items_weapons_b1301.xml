@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+	<string id="st_wpn_b1301">
+		<text>Beretta 1301</text>
+	</string>
+	<string id="st_wpn_b1301_s">
+		<text>1301</text>
+	</string>
+	<string id="st_wpn_b1301_descr">
+		<text>
+		The Beretta 1301 is a lightweight, semi-automatic 12-gauge shotgun renowned for its exceptional reliability, fast cycling, and soft recoil thanks to Beretta's Blink gas operating system. 
+		Originally developed for law enforcement, competition, and home defense, the 1301 has earned a reputation as one of the most dependable tactical shotguns available.\n \n
+		%c[ui_gray_3]ATTACHMENTS:\n
+		%c[d_purple] • %c[ui_gray_2] Huxwrx Ventum® 12k.\n
+		%c[d_purple] • %c[ui_gray_2] SilencerCo Salvo12®.\n
+		</text>
+	</string>	
+	
+	<string id="st_beretta_unload_shell">
+		<text>
+		Unload Shell From Side Slot
+		</text>
+	</string>
+	
+	<!-- mcm settings -->
+	<string id="ui_mcm_menu_kmack_beretta">
+		<text>
+		Kmack Beretta 1301
+		</text>
+	</string>
+	<string id="kmack_beretta_mcm_title">
+		<text>
+		Kmack Beretta 1301
+		</text>
+	</string>
+	
+	
+	<string id="ui_mcm_kmack_beretta_no_side_saddle_swap">
+		<text>
+		Disable Side Saddle Swap
+		</text>
+	</string>
+	
+	<string id="ui_mcm_kmack_beretta_no_emergency_reload">
+		<text>
+		Disable Emergency Reload
+		</text>
+	</string>
+</string_table>

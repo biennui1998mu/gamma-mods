@@ -1,0 +1,78 @@
+-- Extension script for weapon_cover_tilt_positions.script file
+-- Open weapon_cover_tilt_positions.script file for instructions
+
+if weapon_cover_tilt_positions then
+
+	if not weapon_cover_tilt_positions.weapon_offsets then
+		weapon_cover_tilt_positions.weapon_offsets = {}
+	end
+	
+	local o = weapon_cover_tilt_positions.weapon_offsets
+    
+o["wpn_fort14"] = {
+    x = 0.050000000745058,
+    y = 0.31999999284744,
+    z = -0.14000000059605,
+}
+
+o["wpn_bloodoath"] = {
+    x = 0.050000000745058,
+    y = 0.31999999284744,
+    z = -0.14000000059605,
+}
+
+o["wpn_browninghp"] = {
+    x = 0.059999998658895,
+    y = 0.34999999403954,
+    z = -0.14000000059605,
+}
+
+o["wpn_pdp"] = {
+    x = 0.03999999910593,
+    y = 0.31999999284744,
+    z = -0.12999999523163,
+}
+
+o["wpn_usms"] = {
+    x = 0.050000000745058,
+    y = 0.31000000238419,
+    z = -0.15999999642372,
+}
+
+o["wpn_liberty"] = {
+    x = 0.050000000745058,
+    y = 0.31000000238419,
+    z = -0.15999999642372,
+}
+
+o["wpn_usp45pm"] = {
+    x = 0.03999999910593,
+    y = 0.33000001311302,
+    z = -0.15000000596046,
+}
+
+o["wpn_usp9"] = {
+    x = 0.03999999910593,
+    y = 0.33000001311302,
+    z = -0.090000003576279,
+}
+
+o["wpn_ppq5"] = {
+    x = 0.03999999910593,
+    y = 0.33000001311302,
+    z = -0.17000000178814,
+}
+
+o["wpn_cinder"] = {
+    x = 0.03999999910593,
+    y = 0.33000001311302,
+    z = -0.17000000178814,
+}
+
+o["wpn_cr920"] = {
+    x = 0.03999999910593,
+    y = 0.33000001311302,
+    z = -0.17000000178814,
+}
+	
+	end

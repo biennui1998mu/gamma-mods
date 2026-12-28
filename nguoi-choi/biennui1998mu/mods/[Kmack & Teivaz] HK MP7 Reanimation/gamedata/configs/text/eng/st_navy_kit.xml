@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+
+	<string id="st_addon_navy_kit">
+		<text> "Navy" Kit </text>
+	</string>
+	<string id="st_addon_navy_kit_descr">
+		<text>A desert-camouflaged MP7 kit built out in a modern U.S. Navy SEAL-inspired setup, featuring a top mounted laser, flashlight, and raised red-dot optic for an effective CQB profile. Compact and versatile, this kit emphasizes low-profile handling and rapid target acquisition in close-quarters environments.</text>
+	</string>
+</string_table>

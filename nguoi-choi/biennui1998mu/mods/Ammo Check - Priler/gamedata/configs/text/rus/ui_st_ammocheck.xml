@@ -1,0 +1,1145 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+    <!-- Ammo_Check Messages -->
+    <string id="st_ac_overfull">
+        <text>Полный</text>
+    </string>
+    <string id="st_ac_plus1">
+        <text>Полный +1</text>
+    </string>
+    <string id="st_ac_oitc">
+        <text>Один в патроннике</text>
+    </string>
+    <string id="st_ac_empty_mag_oitc">
+        <text>Магазин пуст, один в патроннике</text>
+    </string>
+    <string id="st_ac_no_mag_oitc">
+        <text>Нет магазина, один в патроннике</text>
+    </string>
+    <string id="st_ac_empty_mag_prefix">
+        <text>Магазин пуст</text>
+    </string>
+    <string id="st_ac_no_mag_prefix">
+        <text>Нет магазина</text>
+    </string>
+    <string id="st_ac_just_one">
+        <text>Остался один</text>
+    </string>
+    <string id="st_ac_full">
+        <text>Полный</text>
+    </string>
+    <string id="st_ac_approx">
+        <text>Прибл.</text>
+    </string>
+    <string id="st_ac_chamber">
+        <text>Патронник</text>
+    </string>
+    <string id="st_ac_nearly_full">
+        <text>Почти полный</text>
+    </string>
+    <string id="st_ac_more_half">
+        <text>Больше половины</text>
+    </string>
+    <string id="st_ac_about_half">
+        <text>Около половины</text>
+    </string>
+    <string id="st_ac_nearly_empty">
+        <text>Почти пусто</text>
+    </string>
+    <string id="st_ac_less_half">
+        <text>Меньше половины</text>
+    </string>
+    <string id="st_ac_near_empty">
+        <text>Почти пусто</text>
+    </string>
+    <string id="st_ac_empty">
+        <text>Пусто</text>
+    </string>
+    <string id="st_ac_jammed">
+        <text>Заклинило</text>
+    </string>
+    <string id="st_ac_noMag">
+        <text>Нет магазина</text>
+    </string>
+    <string id="st_ac_grenade">
+        <text>Граната заряжена</text>
+    </string>
+    <string id="st_ac_loaded">
+        <text>Заряжено:</text>
+    </string>
+    <string id="st_ac_noAmmo">
+        <text>Патроны не требуются!</text>
+    </string>
+    <string id="st_ac_ammoLeft">
+        <text>осталось</text>
+    </string>
+    <string id="st_ac_magsredux_update">
+        <text>Устаревшая версия MagsRedux. Обновите с GitHub для лучшей работы.</text>
+    </string>
+
+    <!-- MCM Menu Header -->
+    <string id="ui_mcm_menu_rax_ammo_check">
+        <text>Проверка патронов</text>
+    </string>
+    <string id="ui_mm_title_rax_ammo_check">
+        <text>Проверка патронов</text>
+    </string>
+
+    <!-- Section Titles -->
+    <string id="ui_mcm_rax_ammo_check_title_display">
+        <text>Отображение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_hud">
+        <text>HUD</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_behavior">
+        <text>Поведение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_anim">
+        <text>Анимации</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_keys">
+        <text>Управление</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_debug">
+        <text>Отладка</text>
+    </string>
+
+    <!-- Display Settings -->
+    <string id="ui_mcm_rax_ammo_check_display_show_message">
+        <text>Показывать сообщение о патронах</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_message_desc">
+        <text>Отображать сообщение после проверки. Отключите, чтобы оставалась только анимация без вывода сообщения на экран.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_hide_msg_on_inspect">
+        <text>Скрывать сообщение только при анимации осмотра</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_hide_msg_on_inspect_desc">
+        <text>Если вкл., сообщение скрывается ТОЛЬКО для оружия с настоящей анимацией осмотра (anm_ammo_check). Оружие с фейковой перезарядкой, циклом затвора, опусканием или скрытием по-прежнему показывает сообщение. Требует "Показывать сообщение о патронах" вкл.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_usecolor">
+        <text>Цветные сообщения</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_usecolor_desc">
+        <text>Окрашивать сообщения в зависимости от количества патронов (красный - мало, белый - много).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_ammo_type">
+        <text>Цветной тип/тег патрона</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_ammo_type_desc">
+        <text>Также окрашивать название и тег типа патрона в собственный цвет патрона (AP, HP, FMJ и т.д.). Если выключено, тип/тег патрона остается белым везде, а сообщение об уровне сохраняет свой цвет. Требует включенных цветных сообщений.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_intensity">
+        <text>Яркость цвета</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_intensity_desc">
+        <text>Яркость цветных сообщений. Меньше значение - тусклее цвета.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_display_mode">
+        <text>Режим отображения</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_display_mode_desc">
+        <text>Выберите, как отображается боезапас: текстом, числом, и тем и другим, или как в Tarkov (грубо «Прибл. N» с округлением до 5, либо «Full»/«Empty»).</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_text">
+        <text>Только текст</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_numeric">
+        <text>Только числа</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_both">
+        <text>Текст и числа</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_tarkov">
+        <text>Как в Tarkov (прибл.)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_minimalist_bar">
+        <text>Минималистичная шкала</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_minimalist_bar_desc">
+        <text>Заменяет сообщение о патронах минималистичной шкалой из 6 блоков (закрашенные блоки = остаток патронов) вместо текста или цифр. Также обрабатывает "один в патроннике" (+), пустой/отсутствующий магазин (X______), клин (X) и гранату (o). Переопределяет режим отображения. При включённых цветных сообщениях шкала окрашивается по уровню боезапаса.</text>
+    </string>    <string id="ui_mcm_rax_ammo_check_display_custom_render">
+        <text>Альт. рендер текста</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_custom_render_desc">
+        <text>Продвинутая отрисовка текста. Рисует сообщение о патронах как стилизованный оверлей HUD (выбор шрифта, размера и положения на экране, с тенью) вместо стандартной строки.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_family">
+        <text>Шрифт альт. рендера</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_family_desc">
+        <text>Семейство шрифта для альт. рендера текста.</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_graffiti">
+        <text>Graffiti</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_letterica">
+        <text>Letterica</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_system">
+        <text>Системный</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_letterica_pure">
+        <text>Letterica (чистый)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_size">
+        <text>Размер шрифта альт. рендера</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_size_desc">
+        <text>Размер шрифта для альт. рендера текста.</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_small">
+        <text>Маленький</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_medium">
+        <text>Средний</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_large">
+        <text>Большой</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_large_plus">
+        <text>Большой+</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_xlarge">
+        <text>Очень большой</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_position">
+        <text>Положение альт. рендера</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_position_desc">
+        <text>Где на экране появляется сообщение альт. рендера текста.</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_tl">
+        <text>Сверху слева</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_tr">
+        <text>Сверху справа</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_center">
+        <text>По центру</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_bottom">
+        <text>Снизу по центру</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_br">
+        <text>Снизу справа</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_bl">
+        <text>Снизу слева</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_left">
+        <text>У прицела - слева</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_top">
+        <text>У прицела - сверху</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_right">
+        <text>У прицела - справа</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_bottom">
+        <text>У прицела - снизу</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_cursor_gap">
+        <text>Расстояние до прицела</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_cursor_gap_desc">
+        <text>Расстояние (в пикселях) от прицела до сообщения для положений "У прицела". На остальные положения не влияет.</text>
+    </string>    <string id="ui_mcm_rax_ammo_check_display_show_ammo_type">
+        <text>Показывать тип патронов</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_type_desc">
+        <text>Показывать название типа патронов (например, "9x19 BP", "5.45x39 ПС").</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_tag">
+        <text>Показывать метку патронов</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_tag_desc">
+        <text>Добавлять метку классификации патронов: (AP), (HP), (FMJ), (SL), (BK).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_ammo">
+        <text>Показывать тип патрона в патроннике</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_ammo_desc">
+        <text>На сообщениях "1 в патроннике" (остался только патрон в патроннике, без магазина или с пустым), также показывать, какой это патрон. Требует Magazines Redux с включённой опцией "оставлять патрон в патроннике".</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_mismatch">
+        <text>Показывать несовпадающий патрон в патроннике</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_mismatch_desc">
+        <text>Когда патрон в патроннике другого типа, чем верхний патрон в магазине, показывать оба в одну строку при любом уровне заполнения как "&lt;уровень&gt; (магазин) + 1 (патронник)", например "Полный (9x18 FMJ) + 1 (9x18 AP)" или "Около половины (9x18 FMJ) + 1 (9x18 AP)". В режиме отображения "Как в Тарков" часть для патронника показывает только тег, например "Около половины (9x18 FMJ) + 1 (AP)". Если типы совпадают, показывается обычное сообщение. Требует Magazines Redux с включенной опцией "сохранять патрон в патроннике".</text>
+    </string>    <string id="ui_mcm_rax_ammo_check_display_highlight_ammo_mode">
+        <text>Подсветка типа патронов</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_highlight_ammo_mode_desc">
+        <text>Окрашивать сообщение по типу патронов. "Нет" - цвет по уровню заполнения. "Всё сообщение" - вся строка цветом типа патронов. "Отдельной строкой" - метка на второй строке своим цветом. "Комбинированно" - основной текст/шкала сохраняют цвет уровня, а тип/метка патрона окрашиваются по типу (встроенно при Своём рендере текста, иначе на второй строке).</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_none">
+        <text>Нет</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_whole">
+        <text>Всё сообщение</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_combined">
+        <text>Комбинированно</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_separate">
+        <text>Отдельной строкой</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_msg_duration">
+        <text>Длительность сообщения</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_msg_duration_desc">
+        <text>Сколько секунд показывать сообщение о патронах.</text>
+    </string>
+
+    <!-- HUD Settings -->
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hidecounter">
+        <text>Скрыть счётчик патронов</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hidecounter_desc">
+        <text>Скрыть стандартный счётчик патронов на HUD для погружения.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hideicon">
+        <text>Скрыть иконку патронов</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hideicon_desc">
+        <text>Скрыть иконку типа патронов на HUD.</text>
+    </string>
+
+    <!-- Behavior Settings -->
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_check_grenade_mode">
+        <text>Проверка в режиме гранатомёта</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_check_grenade_mode_desc">
+        <text>Разрешить проверку, когда оружие в режиме подствольника.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_auto_check_reload">
+        <text>Авто-проверка после перезарядки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_auto_check_reload_desc">
+        <text>Автоматически показывать статус патронов после перезарядки.</text>
+    </string>
+
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_wpo_mode">
+        <text>Поведение исправного оружия</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_wpo_mode_desc">
+        <text>Как этот мод обрабатывает исправное (не заклинившее) оружие вместе с Weapon Parts Overhaul. "Без осмотра при устранении задержки": нажатие клавиши устранения задержки на исправном оружии только показывает его состояние (исправно / нет деталей), без анимации осмотра и без бесплатного выстрела без риска клина (бесплатный выстрел вместо этого выдаётся за анимации осмотра и проверки патронов). "Осмотр исправного оружия при перезарядке": нажатие перезарядки, когда она ничего не делает (магазин полон или нечем заряжать), проигрывает анимацию осмотра и даёт бесплатный выстрел без риска клина вместо бездействия. Заклинившее оружие всегда устраняет задержку как обычно. Требует Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="rax_ammo_check_hud_behavior_wpo_mode_lst_wpo_no_inspect">
+        <text>Без осмотра при устранении задержки (исправное)</text>
+    </string>
+    <string id="rax_ammo_check_hud_behavior_wpo_mode_lst_wpo_inspect_reload">
+        <text>Осмотр исправного оружия при перезарядке</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_no_jam_after_check">
+        <text>Бесплатный выстрел без клина после проверки патронов</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_no_jam_after_check_desc">
+        <text>Когда включено, выполнение анимации проверки патронов этого мода даёт тот же бесплатный выстрел без риска клина, который Weapon Parts Overhaul обычно даёт за осмотр оружия (физическая проверка засчитывается как обращение с оружием). Анимации осмотра из One-Key и Fire Mode тоже дают его, если выше включена опция "Без осмотра при устранении задержки". Работает только когда анимация действительно проигрывается (анимации включены, оружие не занято). Требует Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <!-- Animation Settings -->
+    <string id="ui_mcm_rax_ammo_check_animation_enable_animations">
+        <text>Включить анимации</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_enable_animations_desc">
+        <text>Главный переключатель анимаций. Если выкл. - только текстовое сообщение без анимации оружия.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_anim_mode">
+        <text>Анимация осмотра магазина</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_anim_mode_desc">
+        <text>Анимация для оружия БЕЗ анимации осмотра магазина. "По умолчанию" - убрать/достать оружие. "Опустить" - кратковременно опустить. "Имитация перезарядки" - анимация перезарядки без траты патронов.</text>
+    </string>
+    <string id="rax_ammo_check_animation_anim_mode_lst_anim_mode_default">
+        <text>По умолчанию (убрать/достать)</text>
+    </string>
+    <string id="rax_ammo_check_animation_anim_mode_lst_anim_mode_lower">
+        <text>Опустить оружие</text>
+    </string>
+    <string id="rax_ammo_check_animation_anim_mode_lst_anim_mode_fake_reload">
+        <text>Имитация перезарядки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_grenade_anim_mode">
+        <text>Анимация проверки в режиме гранатомёта</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_grenade_anim_mode_desc">
+        <text>Анимация при проверке боезапаса в режиме гранатомёта. По умолчанию - Опустить оружие, так как обычный путь проигрывает анимацию заряжания гранаты, что сбивает с толку. Требует включённой опции «Проверять в режиме гранатомёта».</text>
+    </string>
+    <string id="rax_ammo_check_animation_grenade_anim_mode_lst_gren_lower">
+        <text>Опустить оружие</text>
+    </string>
+    <string id="rax_ammo_check_animation_grenade_anim_mode_lst_gren_hide_show">
+        <text>Скрыть/Показать</text>
+    </string>
+    <string id="rax_ammo_check_animation_grenade_anim_mode_lst_gren_message">
+        <text>Только сообщение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_no_magazine_fallback">
+        <text>Без магазина</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_no_magazine_fallback_desc">
+        <text>Анимация, когда магазин не вставлен (только для оружия со съёмными магазинами MagsRedux). Скрыть/показать: смена оружия. Трясти/Опустить: короткая тряска оружия (или опускание для оружия без анимации осмотра). Нет: только сообщение.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_fallback">
+        <text>Внутренний магазин</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_fallback_desc">
+        <text>Анимация для оружия с внутренним магазином (дробовики, револьверы и т.д.), не входящего в специальные списки.</text>
+    </string>
+    <string id="rax_ammo_check_animation_no_magazine_fallback_lst_fallback_hide_show">
+        <text>Убрать/достать</text>
+    </string>
+    <string id="rax_ammo_check_animation_no_magazine_fallback_lst_fallback_lower">
+        <text>Трясти/Опустить оружие</text>
+    </string>
+    <string id="rax_ammo_check_animation_no_magazine_fallback_lst_fallback_none">
+        <text>Ничего (только сообщение)</text>
+    </string>
+    <string id="rax_ammo_check_animation_fake_reload_fallback_lst_fallback_hide_show">
+        <text>Убрать/достать</text>
+    </string>
+    <string id="rax_ammo_check_animation_fake_reload_fallback_lst_fallback_lower">
+        <text>Опустить оружие</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_empty_mag_fallback">
+        <text>Пустой магазин</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_empty_mag_fallback_desc">
+        <text>Анимация при проверке с пустым магазином. "Перезарядка" - анимация без загрузки патронов. "Осмотр" - anm_bore/idle. "Трясти/Опустить" - короткая тряска оружия (или опускание на оружии без анимации осмотра), как в опции "Без магазина".</text>
+    </string>
+    <string id="rax_ammo_check_animation_empty_mag_fallback_lst_empty_mag_reload_anim">
+        <text>Анимация перезарядки</text>
+    </string>
+    <string id="rax_ammo_check_animation_empty_mag_fallback_lst_empty_mag_animate">
+        <text>Осмотр (anm_bore/idle)</text>
+    </string>
+    <string id="rax_ammo_check_animation_empty_mag_fallback_lst_empty_mag_lower">
+        <text>Трясти/Опустить оружие</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_treat_one_chamber_as_non_empty">
+        <text>Считать "1 в патроннике" не пустым магазином</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_treat_one_chamber_as_non_empty_desc">
+        <text>По умолчанию (ВЫКЛ.), если в оружии остался только 1 патрон в патроннике (магазин сам по себе пуст), проигрывается anm_ammo_check_empty - магазин ведь действительно пустой. Включите, чтобы вернуться к стандартному поведению движка: anm_ammo_check (полный осмотр) проигрывается, так как общий боезапас > 0. Влияет только на оружие, у которого определена anm_ammo_check_empty в HUD-конфиге.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_cycle">
+        <text>Болтовые винтовки: передёргивать затвор</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_cycle_desc">
+        <text>Для болтовых винтовок (Kar98, Springfield и т.д.) проигрывать анимацию передёргивания затвора вместо запасной.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_force_bolt_cycle_external_mag">
+        <text>Принудительный цикл затвора для винтовок с внешним магазином</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_force_bolt_cycle_external_mag_desc">
+        <text>По умолчанию болтовые винтовки со съёмным магазином (L96A1, Remington 700, K98 Mauser Kit и т.п.) проигрывают фейковую перезарядку (anm_reload). Включите, чтобы они принудительно проигрывали явную анимацию цикла затвора (anm_open/anm_close). Полезно, если предпочитаете единообразное передёргивание для всех болтовых винтовок независимо от типа магазина.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_eject">
+        <text>Болтовые винтовки: выброс патрона</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_eject_desc">
+        <text>Реализм. При передёргивании затвора выбрасывается один патрон (попадает в инвентарь). Требует включения опции выше. Работает не со всеми винтовками.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_rack">
+        <text>Помповые: передёргивать цевьё</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_rack_desc">
+        <text>Для помповых дробовиков (Remington 870 и т.д.) проигрывать анимацию передёргивания цевья вместо запасной.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_eject">
+        <text>Помповые: выброс патрона</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_eject_desc">
+        <text>Реализм. При передёргивании цевья выбрасывается один патрон (попадает в инвентарь). Требует включения опции выше. Работает не со всеми дробовиками.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_ignore_list">
+        <text>Чёрный список оружия</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_ignore_list_desc">
+        <text>Пропускать имитацию перезарядки для оружия с кривыми анимациями. Для него будет использоваться запасная анимация. Список настраивается в ammo_check_weapons.script.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_busy_hands_delay">
+        <text>Задержка сообщения</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_busy_hands_delay_desc">
+        <text>Задержка перед показом сообщения (в секундах).</text>
+    </string>
+
+    <string id="ui_mcm_rax_ammo_check_animation_block_reload_during_check">
+        <text>Блокировать перезарядку во время проверки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_block_reload_during_check_desc">
+        <text>Не давать клавише перезарядки прерывать анимацию проверки боезапаса, пока она играет. Выключите, чтобы можно было отменить проверку перезарядкой.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_reload_warn">
+        <text>Клавишу проверки боезапаса нельзя назначить на перезарядку - сброшено. Для проверки по клавише перезарядки используйте One-Key Weapon Controls.</text>
+    </string>
+    <!-- Keybind Settings -->
+    <string id="ui_mcm_rax_ammo_check_keybind_keybind">
+        <text>Клавиша проверки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_keybind_desc">
+        <text>Клавиша для проверки боезапаса. Можно сочетать с клавишами-модификаторами. Её нельзя назначить на клавишу перезарядки: проверка срабатывала бы при каждой перезарядке, и анимации конфликтовали бы. Чтобы проверять боезапас по клавише перезарядки, включите One-Key Weapon Controls.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_update_mcm">
+        <text>Обновите MCM, чтобы менять клавишу. По умолчанию - T.</text>
+    </string>
+
+    <!-- Debug Settings -->
+    <string id="ui_mcm_rax_ammo_check_debug_debug_mode">
+        <text>Режим отладки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_debug_mode_desc">
+        <text>Режим тестирования анимаций. Numpad 0-9 - состояния оружия, Numpad * - список анимаций, +/- - задержка затвора.</text>
+    </string>
+
+    <!-- ### One Key Weapon Controls (optional feature) -->
+    <string id="ui_mcm_menu_rax_ammo_check_onekey">
+        <text>Проверка боезапаса - Одна клавиша</text>
+    </string>
+    <string id="ui_mm_title_rax_ammo_check_fastreload">
+        <text>Быстрая перезарядка</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_desc">
+        <text>Удерживайте модификатор и нажмите Перезарядку для ускоренной перезарядки, которая ВЫБРАСЫВАЕТ старый магазин на землю, а не оставляет его (тактическая быстрая перезарядка).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_mags_note">
+        <text>Требует мод на магазины (ATHI's Mags Reloaded) И Dynamic Reload Speeds. Dynamic Reload Speeds проигрывает ускоренную анимацию и синхронизирует звук перезарядки; без него Быстрая перезарядка не работает.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_enable">
+        <text>Включить быструю перезарядку</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_enable_desc">
+        <text>Главный переключатель быстрой перезарядки. По умолчанию ВЫКЛ. Отключается, пока включён One-Key Weapon Controls (он управляет клавишей Перезарядки).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_modifier">
+        <text>Модификатор быстрой перезарядки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_modifier_desc">
+        <text>Удерживайте этот модификатор вместе с клавишей Перезарядки для быстрой перезарядки. Обычная Перезарядка (без модификатора) остаётся обычной.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_speed_mult">
+        <text>Скорость перезарядки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_speed_mult_desc">
+        <text>Множитель скорости анимации быстрой перезарядки (1.25 = на 25% быстрее). Оставлен умеренным, так как звук перезарядки не ускоряется вместе с ней.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_max_combined_speed">
+        <text>Макс. скорость с быстрым магазином</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_max_combined_speed_desc">
+        <text>При заряжании "быстрого магазина" из Mags Madness (он сам ускоряет перезарядку, до примерно 35%) бонус быстрой перезарядки выше ограничивается так, чтобы ИТОГОВАЯ скорость перезарядки не превышала этот множитель (1.5 = не более чем на 50% быстрее в сумме). Наш бонус никогда не опускается ниже собственной скорости быстрого магазина; если это значение меньше множителя быстрого магазина, быстрая перезарядка просто ничего не добавляет. На обычные магазины не влияет.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_keep_last_mag">
+        <text>Сохранять последний магазин</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_keep_last_mag_desc">
+        <text>Запрещает быструю перезарядку, когда у вас нет другого снаряжённого магазина, чтобы вы не выбросили единственный. Если отключено, быстрая перезарядка без запасного магазина всё равно сбросит заряженный. Обычная перезарядка не затрагивается.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_direction">
+        <text>Направление выброса</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_direction_desc">
+        <text>В какую сторону выбрасывается сброшенный магазин относительно вашего взгляда. "Уронить" отключает бросок (магазин просто падает под ноги).</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_drop">
+        <text>Уронить (без броска)</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_forward">
+        <text>Вперёд</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_right">
+        <text>Вправо</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_left">
+        <text>Влево</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_back">
+        <text>Назад</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_down">
+        <text>Вниз</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_force">
+        <text>Сила броска</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_force_desc">
+        <text>Насколько сильно выбрасывается магазин (0 = просто уронить, 100 = сильный бросок). Не действует, если Направление выброса установлено на "Уронить".</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_enable">
+        <text>Замедлять обычную перезарядку</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_enable_desc">
+        <text>Противоположность быстрой перезарядки: делает анимацию любой обычной (не быстрой) перезарядки медленнее. На быструю перезарядку не влияет. По умолчанию выключено.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_pct">
+        <text>Замедление перезарядки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_pct_desc">
+        <text>Насколько медленнее проигрывается обычная перезарядка, в процентах (0 = без изменений, 25 = на 25% медленнее). Требует включенной опции "Замедлять обычную перезарядку". Рекомендуемый максимум: 10-15%. Дальше анимация рассинхронизируется со звуком перезарядки, который продолжает играть с исходной скоростью.</text>
+    </string>
+    <string id="ui_mm_title_rax_ammo_check_onekey">
+        <text>Управление оружием одной клавишей</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_desc">
+        <text>Назначить на одну клавишу несколько действий с оружием: нажатие - перезарядка, нажатие с модификатором - устранение клина, двойное нажатие - смена типа патронов, удержание - проверка боезапаса. Для действий с магазинами используется ATHI's Mags Reloaded, если установлен, иначе штатная перезарядка.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_enable">
+        <text>Включить управление одной клавишей</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_enable_desc">
+        <text>Главный переключатель. По умолчанию ВЫКЛ, клавиша Перезарядки работает как обычно. Включите, чтобы объединить перезарядку, устранение клина, смену патронов и проверку боезапаса на одной клавише.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_key_reload">
+        <text>Клавиша действия</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_key_reload_desc">
+        <text>Клавиша всех действий One Key. Может совпадать с клавишей перезарядки из настроек игры (по умолчанию R): One Key автоматически перехватит её и выполнит перезарядку сам, двойного срабатывания не будет. Любая другая клавиша тоже работает и не трогает обычную перезарядку.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_reload_key_unjams">
+        <text>Нажатие устраняет клин</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_reload_key_unjams_desc">
+        <text>Если включено, обычное нажатие на заклинившем оружии устраняет клин вместо перезарядки (без модификатора). Если оружие не заклинило, нажатие перезаряжает как обычно. Требует Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_focuses_pda">
+        <text>Клавиша действия поднимает/опускает КПК</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_focuses_pda_desc">
+        <text>Если включено, нажатие клавиши действия, когда в руках КПК, поднимает или опускает его, и та же клавиша переключает устройство.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_tap_behavior">
+        <text>Действие по нажатию</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_tap_behavior_desc">
+        <text>Что делает одиночное нажатие. Удержание модификатора с нажатием всегда устраняет клин (и имеет приоритет над этим). Ситуативно: колесо патронов при 3+ типах, переключение на следующий при 2, перезарядка при меньшем количестве. Следующий тип: переключить на следующий доступный тип. Колесо патронов: всегда открывать колесо. Перезарядка: просто перезарядка. Быстрая перезарядка: скоростная перезарядка со сбросом старого магазина. Проверка патронов: проиграть осмотр/проверку.</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_none">
+        <text>Отключено</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_reload">
+        <text>Перезарядка</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_fast_reload">
+        <text>Быстрая перезарядка (сброс старого магазина)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_next">
+        <text>Следующий тип патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_wheel">
+        <text>Колесо патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_check">
+        <text>Проверка патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_inspect">
+        <text>Осмотр оружия</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_situational">
+        <text>Ситуативно</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_behavior">
+        <text>Действие по двойному нажатию</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_behavior_desc">
+        <text>Что делает двойное нажатие. Ситуативно: колесо патронов при 3+ типах, переключение на следующий при 2, перезарядка при меньшем количестве. Следующий тип: переключить на следующий доступный тип. Колесо патронов: всегда открывать колесо. Перезарядка: просто перезарядка. Проверка патронов: проиграть осмотр/проверку.</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_none">
+        <text>Отключено</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_reload">
+        <text>Перезарядка</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_fast_reload">
+        <text>Быстрая перезарядка (сброс старого магазина)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_next">
+        <text>Следующий тип патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_wheel">
+        <text>Колесо патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_check">
+        <text>Проверка патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_inspect">
+        <text>Осмотр оружия</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_situational">
+        <text>Ситуативно</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_behavior">
+        <text>Действие при удержании</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_behavior_desc">
+        <text>Что делает удержание клавиши. Проверка патронов: проиграть осмотр/проверку. Перезарядка: просто перезарядка. Быстрая перезарядка: скоростная перезарядка со сбросом старого магазина. Следующий тип: переключить на следующий тип. Колесо патронов: открыть колесо. Ситуативно: колесо/следующий/перезарядка в зависимости от числа доступных типов. Отключено: удержание ничего не делает, нажатие всё равно выполняет действие по нажатию при отпускании.</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_none">
+        <text>Отключено</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_reload">
+        <text>Перезарядка</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_fast_reload">
+        <text>Быстрая перезарядка (сброс старого магазина)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_next">
+        <text>Следующий тип патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_wheel">
+        <text>Колесо патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_check">
+        <text>Проверка патронов</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_inspect">
+        <text>Осмотр оружия</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_situational">
+        <text>Ситуативно</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_ms">
+        <text>Время удержания (мс)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_ms_desc">
+        <text>Сколько удерживать клавишу, прежде чем вместо перезарядки сработает проверка боезапаса. Меньше - отзывчивее; слишком мало - проверка может сработать при чуть затянутом нажатии. По умолчанию 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_ms">
+        <text>Окно двойного нажатия (мс)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_ms_desc">
+        <text>Время, в течение которого второе нажатие считается двойным. Также задержка перед перезарядкой по одиночному нажатию, чтобы быстрое второе нажатие успело сменить тип патрона. Меньше - перезарядка отзывчивее, но окно двойного нажатия короче. По умолчанию 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_busy_instant_tap">
+        <text>Мгновенное действие во время анимаций (как в OKWC)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_busy_instant_tap_desc">
+        <text>Повторяет поведение оригинального OneKey Weapon Controls: пока оружие в анимации (прицеливание, выстрел, доставание), нажатие сразу выполняет действие одиночного нажатия, не дожидаясь различения тапа, двойного нажатия и удержания. Максимально быстрая перезарядка во время анимаций, но удержание и двойное нажатие недоступны, пока оружие занято. Выкл: тап, двойное нажатие и удержание работают одинаково в любом состоянии оружия.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_update_mcm">
+        <text>Обновите MCM до 1.6.0 или новее, чтобы переназначить клавишу здесь. По умолчанию R.</text>
+    </string>
+
+    <!-- ### Fire Mode Controls -->
+    <string id="ui_mcm_rax_ammo_check_title_firemode">
+        <text>Управление режимом огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_desc">
+        <text>Одна клавиша для переключения режима огня с выводом нового режима на экран. Модификатор + клавиша переключает назад. Удержание показывает текущий режим. Своя клавиша (по умолчанию X), отдельно от перезарядки.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_enable">
+        <text>Включить клавишу режима огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_enable_desc">
+        <text>Главный переключатель клавиши режима огня. По умолчанию ВЫКЛ.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_key">
+        <text>Клавиша режима огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_key_desc">
+        <text>Клавиша переключения режима огня. Нажатие - следующий режим, модификатор + нажатие - предыдущий, удержание - показать текущий.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hide_hud">
+        <text>Скрыть штатный индикатор режима огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hide_hud_desc">
+        <text>Скрыть стандартный индикатор режима огня, чтобы режим показывало только сообщение этого мода. Для сообщения нужна функция переключения режима огня по одной клавише.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_color_text">
+        <text>Цвет текста режима огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_color_text_desc">
+        <text>Окрашивать текст режима огня по режиму: зелёный для одиночного, янтарный для очереди, красный для автоматического. Использует кастомную отрисовку текста, если она включена. Выкл - обычный белый текст. Окрашивает стили Текст и Нет, а также добавленную букву в режимах Точки; сами точки остаются белыми. В стилях Ready or Not переключает графику между красной (Вкл) и белой (Выкл).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_display_style">
+        <text>Стиль отображения режима огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_display_style_desc">
+        <text>Как показывать режим огня. Текст: словами. Нет: ничего (включите "Показывать букву режима", чтобы показать только букву). Точки: четыре точки, белые - активные, тёмные - пустые (одиночный 1, очередь N, авто 4). Точки альт.: только белые активные точки, без заполнения. Своя текстура: графика переключателя огня, выбранная в опции "Текстура режима огня" ниже. Двухцветные тёмные точки требуют кастомной отрисовки текста; без неё пустые точки показываются как 'o'.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_text">
+        <text>Текст</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_none">
+        <text>Нет</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_dots">
+        <text>Точки</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_dots_alt">
+        <text>Точки альт.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_custom">
+        <text>Своя текстура</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_texture">
+        <text>Текстура режима огня</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_texture_desc">
+        <text>Какую графику переключателя рисует стиль "Своя текстура". Ready or Not: переключатель огня с впечатанным текстом режима. Ready or Not (без текста): та же графика без текста. Цвет Вкл - красная, Выкл - белая. Текстура BWais: использует атлас переключателя огня от BWais (входит в комплект, отдельный мод не нужен), тонируется опциями Оттенка/Прозрачности. Корпус переключателя (с позицией очереди или без) определяется по режимам огня самого оружия, поэтому работает для любого оружия. Используется только когда стиль отображения - "Своя текстура".</text>
+    </string>
+    <string id="rax_ammo_check_firemode_texture_lst_tx_ron_text">
+        <text>Ready or Not</text>
+    </string>
+    <string id="rax_ammo_check_firemode_texture_lst_tx_ron_notext">
+        <text>Ready or Not (без текста)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_texture_lst_tx_bwais">
+        <text>Текстура BWais</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_position">
+        <text>Положение на экране</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_position_desc">
+        <text>Где показывать режим огня. По умолчанию: следовать положению сообщений AmmoCheck (настройки Отображение). Низ экрана: закрепить у самого нижнего края, ниже центра внизу. Применяется ко всем стилям, включая Ready or Not. Стили текста и точек перемещаются только при включённой кастомной отрисовке текста; обычная строка сообщений всегда внизу.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_position_lst_pos_default">
+        <text>По умолчанию</text>
+    </string>
+    <string id="rax_ammo_check_firemode_position_lst_pos_bottom">
+        <text>Низ экрана</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_show_letter">
+        <text>Показывать букву режима</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_show_letter_desc">
+        <text>Добавлять к сообщению букву режима: [S] одиночный, [B] очередь, [A] авто. Работает в стилях Текст, Нет и Точки. В стиле Нет это единственное, что отображается.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_tap_action">
+        <text>Tap Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_tap_action_desc">
+        <text>What a single tap does. Switch: cycle to the next fire mode (hold the Previous Mode Modifier to go backwards). Check: show the current fire mode on screen. Inspect: play a weapon look-over animation. None: nothing.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_switch">
+        <text>Switch Fire Mode (next/prev)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_single">
+        <text>Set Single</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_auto">
+        <text>Set Auto (or Burst)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_check">
+        <text>Fire Mode Check</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_action">
+        <text>Double-Tap Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_action_desc">
+        <text>What a double-tap does. Switch: cycle to the next fire mode (modifier reverses). Check: show the current fire mode. Inspect: play a weapon look-over animation. None: double-tap does nothing, so the tap action fires immediately with no wait.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_switch">
+        <text>Switch Fire Mode (next/prev)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_single">
+        <text>Set Single</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_auto">
+        <text>Set Auto (or Burst)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_check">
+        <text>Fire Mode Check</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_action">
+        <text>Hold Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_action_desc">
+        <text>What holding the key does. Check: show the current fire mode. Switch: cycle to the next fire mode (modifier reverses). Inspect: play a weapon look-over animation. None: holding does nothing, the press runs the tap action on release.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_switch">
+        <text>Switch Fire Mode (next/prev)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_single">
+        <text>Set Single</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_auto">
+        <text>Set Auto (or Burst)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_check">
+        <text>Fire Mode Check</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_ms">
+        <text>Hold Time (ms)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_ms_desc">
+        <text>How long to hold the key before the Hold Action fires instead of the tap action. Lower feels snappier; too low may trigger on a slightly long tap. Default 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_ms">
+        <text>Double-Tap Window (ms)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_ms_desc">
+        <text>Time window for a second tap to count as a double-tap. Also how long a single tap waits before firing, so a quick second tap can convert it to the Double-Tap Action. Lower makes the tap snappier but shrinks the double-tap window. Default 200.</text>
+    </string>    <string id="ui_mcm_rax_ammo_check_firemode_ron_opacity">
+        <text>Прозрачность своей текстуры</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_opacity_desc">
+        <text>Прозрачность выбранной текстуры режима огня. 255 - полностью непрозрачно, 0 - невидимо. Действует только на стиль отображения "Своя текстура".</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_hue">
+        <text>Оттенок цвета текстуры</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_hue_desc">
+        <text>Цветовой оттенок выбранной текстуры режима огня. 0 оставляет собственный цвет текстуры. 1-360 применяет оттенок. Для чистого оттенка используйте вариант без текста (белый); красная текстура искажает цветной оттенок. Действует только на стиль отображения "Своя текстура".</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_y_offset">
+        <text>Смещение своей текстуры по Y</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_y_offset_desc">
+        <text>Сдвиг своей текстуры вверх или вниз. Отрицательное значение - вверх, положительное - вниз (пиксели в UI-пространстве 1024x768). Используйте для точной настройки положения, например чтобы опустить графику к самому низу экрана. Действует только на стиль отображения "Своя текстура".</text>
+    </string>
+    <string id="st_ac_fm_fullauto">
+        <text>Автоматический</text>
+    </string>
+    <string id="st_ac_fm_single">
+        <text>Одиночный</text>
+    </string>
+    <string id="st_ac_fm_burst">
+        <text>Очередь</text>
+    </string>
+
+    <string id="ui_mcm_rax_ammo_check_title_hud_behavior">
+        <text>HUD / Поведение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_modifier_unjam">
+        <text>Модификатор устранения клина</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_modifier_unjam_desc">
+        <text>Удерживайте этот модификатор и нажмите клавишу One Key, чтобы устранить клин оружия вместо перезарядки. Требует Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_force_wpo_inspect">
+        <text>Принудительный осмотр оружия WPO с модификатором устранения задержки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_force_wpo_inspect_desc">
+        <text>Когда включено, удержание модификатора устранения задержки и нажатие One Key на исправном (не заклинившем) оружии принудительно проигрывает полноценный осмотр Weapon Parts Overhaul (анимацию осмотра и бесплатный выстрел без риска клина), даже если поведение исправного оружия выставлено на "Без осмотра при устранении задержки". Применяется только к нажатию с модификатором; заклинившее оружие по-прежнему устраняет задержку как обычно. Требует Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_modifier_prev">
+        <text>Модификатор предыдущего режима</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_modifier_prev_desc">
+        <text>Удерживайте этот модификатор и нажмите клавишу режима огня, чтобы переключиться на ПРЕДЫДУЩИЙ режим вместо следующего.</text>
+    </string>
+
+    <string id="ui_mcm_rax_ammo_check_keybind_modifier">
+        <text>Модификатор проверки боезапаса</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_modifier_desc">
+        <text>Необязательный модификатор, удерживаемый вместе с клавишей проверки боезапаса. "Нет" означает, что клавиша работает сама по себе.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_mode">
+        <text>Режим активации</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_mode_desc">
+        <text>Как срабатывает клавиша проверки боезапаса: Нажатие (одиночное), Двойное нажатие или Удержание.</text>
+    </string>
+    <!-- Eject Chambered Round -->
+    <string id="ui_mm_title_rax_ammo_check_eject">
+        <text>Извлечение патрона из патронника</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_desc">
+        <text>Одна клавиша извлекает патрон из патронника обратно в инвентарь и досылает следующий патрон из магазина. Полезно после смены магазина с опцией "1 в патроннике": извлеките старый патрон, чтобы следующий выстрел был из нового магазина. Болтовое и помповое оружие проигрывает анимацию передёргивания затвора.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_mags_note">
+        <text>Для оружия с магазинами требуется ATHI's Mags Reloaded с включённой опцией "1 в патроннике". Оружие вне системы магазинов (болтовые винтовки с неотъёмным магазином вроде Мосина) извлекает патрон напрямую.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_enable">
+        <text>Включить</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_enable_desc">
+        <text>Главный переключатель функции извлечения патрона из патронника.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_key">
+        <text>Клавиша извлечения патрона</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_key_desc">
+        <text>Клавиша, извлекающая патрон из патронника. По умолчанию не назначена. Не назначайте её на клавишу перезарядки.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_modifier">
+        <text>Модификатор</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_modifier_desc">
+        <text>Необязательный модификатор, удерживаемый вместе с клавишей извлечения патрона. "Нет" означает, что клавиша работает сама по себе.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_mode">
+        <text>Режим активации</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_mode_desc">
+        <text>Как срабатывает клавиша проверки боезапаса: Нажатие (одиночное), Двойное нажатие или Удержание.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_camera_anim">
+        <text>Движение камеры на прочем оружии</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_camera_anim_desc">
+        <text>Оружие без анимации затвора проигрывает лёгкое движение камеры из Camera Reanimation Project (если установлен) плюс звук передёргивания. Выкл - только звук.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_auto_eject">
+        <text>Автоизвлечение несовпадающего патрона после перезарядки</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_auto_eject_desc">
+        <text>Если после перезарядки патрон в патроннике отличается от следующего патрона в новом магазине (например, старый FMJ перед свежим магазином с AP), оружие автоматически передёргивает затвор и патрон уходит в инвентарь, так что следующий выстрел будет из нового магазина. Совет: перезарядка с пустым патронником сама проигрывает полную анимацию перезарядки, поэтому извлечение патрона клавишей перед перезарядкой даёт тот же результат вручную.</text>
+    </string>
+
+    <!-- ### Floating Mag HUD -->
+    <string id="ui_mm_title_rax_ammo_check_maghud">
+        <text>Плавающий HUD магазина</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_desc">
+        <text>Крепит небольшой индикатор боезапаса к магазину оружия на экране во время анимации проверки магазина, чтобы считывать количество прямо с оружия, а не из угла экрана. Работает с оружием с осмотром и с ложной перезарядкой. Когда "Использовать текст и цвета AmmoCheck" ВЫКЛ, управляет собственным числовым счётчиком и полосой мода "Immersive Ammo Check" (тот мод должен быть установлен). Когда ВКЛ, рисует собственный стилизованный текст этого мода у магазина и не требует других модов.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_enable">
+        <text>Включить плавающий HUD магазина</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_enable_desc">
+        <text>Главный переключатель плавающего HUD магазина. По умолчанию ВЫКЛ. Режим по умолчанию требует мод "Immersive Ammo Check"; включите "Использовать текст и цвета AmmoCheck", чтобы работать без него.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_use_our_text">
+        <text>Использовать текст и цвета AmmoCheck</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_use_our_text_desc">
+        <text>Когда ВКЛ, плавающий HUD рисует полный текст состояния этого мода у магазина через кастомный рендер текста: ваш режим отображения, цвета, тип/тег патрона, все режимы подсветки (включая двухцветный и строку несоответствия) и выбранный шрифт/размер/тень. Работает с модом Immersive Ammo Check и без него. Полоса заполнения в этом режиме не показывается. Когда ВЫКЛ, показывается собственный числовой счётчик и полоса того мода (тот мод обязателен).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_show_bar">
+        <text>Показывать полосу заполнения (с текстом AmmoCheck)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_show_bar_desc">
+		<text>Когда ВКЛ, под плавающим итогом рисуется полоса заполнения магазина, отцентрованная по тексту. Применяется только когда "Использовать текст и цвета AmmoCheck" ВКЛ (в другом режиме полоса уже показывается). Работает с модом Immersive Ammo Check и без него.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_gray">
+        <text>Полоса прогресса всегда серая</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_gray_desc">
+        <text>Когда ВКЛ, полоса заполнения всегда серая. Когда ВЫКЛ, цвет меняется по остатку патронов: серая при полном магазине, оранжевая около половины, красная ближе к пустому.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_height">
+        <text>Высота полосы прогресса</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_height_desc">
+        <text>Толщина плавающей полосы заполнения, в пикселях.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_alpha">
+        <text>Непрозрачность полосы прогресса</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_alpha_desc">
+        <text>Непрозрачность плавающей полосы заполнения, в процентах. Меньше = прозрачнее.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_1line">
+        <text>Смещение полосы по Y (1 строка)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_1line_desc">
+        <text>Вертикальное смещение полосы, когда текст в одну строку. Меньше = полоса выше.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_2line">
+        <text>Смещение полосы по Y (2 строки)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_2line_desc">
+        <text>Вертикальное смещение полосы, когда текст в две строки. Меньше = полоса выше.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_req_note">
+        <text>Требует установленного мода "Immersive Ammo Check". (Исключение: "Использовать текст и цвета AmmoCheck" рисует самостоятельно и работает без него.)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_check">
+        <text>Глубина резкости при проверке</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_check_desc">
+        <text>Размывает фон и фокусируется на оружии во время анимации проверки, затем плавно возвращает обратно по её окончании. Использует глубину резкости оружия из Screen Space Shaders и заданную там силу размытия; ничего не делает, если Screen Space Shaders не установлен.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_inspect">
+        <text>Глубина резкости при осмотре</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_inspect_desc">
+        <text>То же, что и выше, но только для чистого косметического действия Осмотр оружия (анимация осмотра без показа боезапаса), назначенного через One-Key или Проверку режима огня. Не зависит от Глубины резкости при проверке. Использует глубину резкости оружия из Screen Space Shaders; ничего не делает, если Screen Space Shaders не установлен.</text>
+    </string>
+    <string id="st_ac_no_grenade">
+        <text>Нет гранаты</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_bone_debug">
+        <text>Лог отладки привязки к кости</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_bone_debug_desc">
+        <text>Записывает в лог игры (xray_*.log) кость магазина, к которой привязывается плавающий HUD, и её позицию на экране при каждой проверке. Помогает понять, почему индикатор не держится на конкретном оружии: строки с меткой [AC-BONE] показывают найденную кость (или NO_BONE, если у оружия нет распознанной кости магазина/патрона). Применяется только к режиму "Использовать текст и цвета AmmoCheck". Для обычной игры оставьте ВЫКЛ.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_bone_dump_note">
+        <text>Нажмите / (слэш), когда включён режим отладки, чтобы записать в лог все имена костей оружия в руках. Строки помечаются [AC-BONE]. Используйте, чтобы найти кость магазина или патрона для плавающего HUD на оружии, к которому он не привязывается (револьверы, нестандартные магазины), и затем задать её как переопределение для конкретного оружия.</text>
+    </string>
+
+    <!-- ### Заголовки разделов MCM -->
+    <string id="ui_mcm_rax_ammo_check_hdr_message">
+        <text>Сообщение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_color">
+        <text>Цвет</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_content">
+        <text>Содержимое</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_render">
+        <text>Свой рендер</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_hud">
+        <text>Элементы HUD</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_behavior">
+        <text>Поведение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_wpo">
+        <text>WPO (Weapon Parts Overhaul)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_mode">
+        <text>Режим</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_fallback">
+        <text>Запасные анимации</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_fakereload">
+        <text>Механики фейкового перезаряда</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_timing">
+        <text>Тайминги</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_controls">
+        <text>Управление</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_display">
+        <text>Отображение</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_texture">
+        <text>Своя текстура</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_speed">
+        <text>Управление и скорость</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_throw">
+        <text>Выброс магазина</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_trigger">
+        <text>Управление</text>
+    </string>
+
+    <!-- ### Примечания MCM -->
+    <string id="ui_mcm_rax_ammo_check_doubletap_delay_note">
+        <text>Включение этого добавляет небольшую задержку ввода, нужную чтобы отличить нажатие от двойного нажатия. Для мгновенных действий установите действие двойного нажатия в "Нет" (None): тогда действие на нажатие сработает сразу.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_note">
+        <text>Эта клавиша работает как вместе с One Key Weapon Controls, так и без них. Любая комбинация возможна.</text>
+    </string>
+</string_table>

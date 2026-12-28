@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="ui_mcm_menu_dogma">
+		<text>D.O.G.M.A.</text>
+	</string>
+
+	<!-- Shared keybind radio labels (stock strings end with '.') -->
+	<!-- xlibs by Damian Sirbu - vendored as dogma.xlibs -->
+	<string id="ui_mcm_lst_mcm_kb_mod_none">
+		<text>No modifier</text>
+	</string>
+	<string id="ui_mcm_lst_mcm_kb_mod_ctrl">
+		<text>Control key</text>
+	</string>
+	<string id="ui_mcm_lst_mcm_kb_mod_shift">
+		<text>Shift key</text>
+	</string>
+	<string id="ui_mcm_lst_mcm_kb_mod_alt">
+		<text>Alt key</text>
+	</string>
+	<string id="ui_mcm_lst_mcm_kb_mode_press">
+		<text>Press</text>
+	</string>
+	<string id="ui_mcm_lst_mcm_kb_mode_hold">
+		<text>Hold</text>
+	</string>
+	<string id="ui_mcm_menu_dogma_tweaks">
+		<text>Tweaks</text>
+	</string>
+</string_table>

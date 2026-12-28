@@ -1,0 +1,66 @@
+local STRING_HEADER = "st_black_market_details_header"
+local STRING_FAMILY = "st_black_market_details_family"
+local STRING_RANK = "st_black_market_details_rank"
+local STRING_FAMILY_PREFIX = "st_black_market_family_"
+local BULLET = string.char(149)
+
+local installed = false
+
+local function translate(string_id)
+	return game.translate_string(string_id)
+end
+
+local function append_market_details(description, data)
+	local family = translate(STRING_FAMILY_PREFIX .. data.family)
+	local header = translate(STRING_HEADER)
+	local family_label = translate(STRING_FAMILY)
+	local rank_label = translate(STRING_RANK)
+
+	return description
+		.. "\\n \\n" .. header
+		.. "\\n%c[d_purple] " .. BULLET .. " " .. family_label .. ": %c[ui_gray_2]" .. family
+		.. "\\n%c[d_purple] " .. BULLET .. " " .. rank_label .. ": %c[ui_gray_2]" .. tostring(data.rank)
+		.. "\\n \\n"
+end
+
+function install()
+	if installed then
+		return true
+	end
+
+	if not (ui_item and ui_item.build_desc_footer) then
+		printe("[BLACK MARKET] Details patch could not find ui_item.build_desc_footer.")
+		return false
+	end
+
+	local original_build_desc_footer = ui_item.build_desc_footer
+	ui_item.build_desc_footer = function(obj, section, description)
+		local data = black_market_core and black_market_core.get_weapon_data
+			and black_market_core.get_weapon_data(section)
+
+		if not data then
+			return original_build_desc_footer(obj, section, description)
+		end
+
+		local description_id = ini_sys:r_string_ex(section, "description")
+		local base_description = description
+			or (description_id and translate(description_id))
+		if not base_description then
+			return original_build_desc_footer(obj, section, description)
+		end
+
+		return original_build_desc_footer(
+			obj,
+			section,
+			append_market_details(base_description, data)
+		)
+	end
+
+	installed = true
+	printf("[BLACK MARKET] Weapon details patch installed.")
+	return true
+end
+
+function on_game_start()
+	install()
+end

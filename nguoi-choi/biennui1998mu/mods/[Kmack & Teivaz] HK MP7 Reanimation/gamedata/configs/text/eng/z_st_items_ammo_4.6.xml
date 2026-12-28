@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<!--
+	Ammunition
+-->
+
+<string_table>
+
+                 <string id="ammo-4.6x30-ap">
+		<text>4.6x30 mm AP SX rounds</text>
+	</string>
+	<string id="ammo-4.6x30-ap_descr">
+		<text>A 4.6x30mm HK AP SX cartridge with a 2 gram copper-plated steel core armor-piercing bullet in a brass case. The AP SX cartridge provides the highest penetration capability of the 4.6x30mm caliber, allowing the shooter to pierce basic and intermediate ballistic body protections in addition to providing outstanding results against some specialized protection models, however, due to its design, it has a high bounce probability off various surfaces.
+		\n \n%c[ui_gray_2] - %c[ui_gray_2] Armor penetration power (AP): %c[ui_gray_1]BR5 (47)
+		\n%c[ui_gray_2] - %c[ui_gray_2] Nominal stopping power (DMG): %c[ui_gray_1]27</text>
+	</string>
+	<string id="ammo-4.6x30-ap_s">
+		<text>4.6x30 AP SX</text>
+	</string>
+	<string id="ammo-4.6x30-ap_bad">
+		<text>4.6x30 mm AP SX rounds (old)</text>
+                  </string>
+
+	<string id="ammo_4.6x30-fmj">
+		<text>4.6x30 mm FMJ rounds</text>
+	</string>
+	<string id="ammo_4.6x30-fmj_descr">
+		<text>The HK 4.6x30mm cartridge is a type of ammunition primarily used in the Heckler &amp; Koch MP7 personal defense weapon (PDW). It is designed to minimize weight and recoil while increasing penetration of body armor. It features a bottlenecked case and a pointed, steel-core, brass-jacketed bullet.
+		\n \n%c[ui_gray_2] - %c[ui_gray_2] Armor penetration power (AP): %c[ui_gray_1]BR3 (30)
+		\n%c[ui_gray_2] - %c[ui_gray_2] Nominal stopping power (DMG): %c[ui_gray_1]21</text>
+	</string>
+	
+	<string id="st_mag_mp7_5.7x28_ss190">
+		<text>Extended 4.6x30 MP7 Magazine</text>
+	</string>
+	<string id="st_mag_mp7_5.7x28_ss190_descr">
+		<text>
+            40-round extended MP7 magazine.
+		</text>
+	</string>
+
+	<string id="st_mag_mp7_5.7x28_short">
+		<text>4.6x30 MP7 Magazine</text>
+	</string>
+	<string id="st_mag_mp7_5.7x28_short_descr">
+		<text>
+            30-round MP7 magazine.
+		</text>
+	</string>	
+	
+	<string id="ammo_4.6x30-fmj_s">
+		<text>4.6x30 FMJ</text>
+	</string>
+	<string id="ammo_4.6x30-fmj_bad">
+		<text>4.6x30 mm FMJ rounds (old)</text>
+	</string>
+	<string id="ammo_4.6x30-fmj_verybad">
+		<text>4.6x30 mm FMJ rounds (damaged)</text>
+	</string>
+</string_table>

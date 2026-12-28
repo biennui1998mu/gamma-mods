@@ -1,0 +1,3901 @@
+{
+  "format": 1,
+  "by": "biennui1998mu",
+  "time": 1798226552,
+  "gamma": "17/12/2026 (91ad391)",
+  "list": [
+    {
+      "name": "1- Audio_separator",
+      "on": true
+    },
+    {
+      "name": "2- Main Menu Theme - Deathcard Cabin - Grokitach",
+      "on": true
+    },
+    {
+      "name": "3- Soundscape Overhaul - Solarint",
+      "on": true
+    },
+    {
+      "name": "4- Injury Audio Extended - DesmanMetzger",
+      "on": true
+    },
+    {
+      "name": "5- Anomaly Radio Extended - DesmanMetzger",
+      "on": true
+    },
+    {
+      "name": "6- EFT Aim Rattle - Qudix",
+      "on": true
+    },
+    {
+      "name": "7- EFT Jump and Land SFX - HarukaSai",
+      "on": true
+    },
+    {
+      "name": "8- Better Merc voicelines - YankeeGolf",
+      "on": true
+    },
+    {
+      "name": "9- Exo Servomotor Sounds - HarukaSai",
+      "on": true
+    },
+    {
+      "name": "10- Better sound - Grokitach",
+      "on": true
+    },
+    {
+      "name": "11- Preblowout Murder - Ethylia",
+      "on": true
+    },
+    {
+      "name": "12- PDA Radio Extended - Starcry_",
+      "on": true
+    },
+    {
+      "name": "13- Quieter Wood Boxes Breaking - cringeybabey",
+      "on": true
+    },
+    {
+      "name": "15- Voiced Actor - DesmanMetzger",
+      "on": true
+    },
+    {
+      "name": "16- Hit Effects - Wepl",
+      "on": true
+    },
+    {
+      "name": "17- Inventory open close sound - HollidayW",
+      "on": true
+    },
+    {
+      "name": "18- Ambient Music Pack - Wojach",
+      "on": true
+    },
+    {
+      "name": "19- Horror Overhaul - DesmanMetzger",
+      "on": true
+    },
+    {
+      "name": "20- EFT footsteps and tinnitus 1.1 - Souvlakii",
+      "on": true
+    },
+    {
+      "name": "21- Visual_separator",
+      "on": true
+    },
+    {
+      "name": "23- THAP Rework - IENCE",
+      "on": true
+    },
+    {
+      "name": "24- Skies Redux - d_nan",
+      "on": true
+    },
+    {
+      "name": "25- High Res Loading Screens - Bazingarrey",
+      "on": true
+    },
+    {
+      "name": "26- High Res PDA Maps - Bazingarrey",
+      "on": true
+    },
+    {
+      "name": "28- Black Jack - Feel_Fried",
+      "on": true
+    },
+    {
+      "name": "29- Dux's Innemurable Characters Kit - DuxFortis",
+      "on": true
+    },
+    {
+      "name": "30- Dux's Innemurable Characters Kit Blackjack patch - DuxFortis",
+      "on": true
+    },
+    {
+      "name": "31- Fixed Vanilla Models and Textures - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "32- FVM Nosorogs models - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "33- HD mutant models and textures - Umbrellord",
+      "on": true
+    },
+    {
+      "name": "34- Nicer Flashlights - shortnamesalex",
+      "on": true
+    },
+    {
+      "name": "35- Wet Surfaces Fix - CryoManne",
+      "on": true
+    },
+    {
+      "name": "36- Better Rain texture - Detron",
+      "on": true
+    },
+    {
+      "name": "38- Animations_separator",
+      "on": true
+    },
+    {
+      "name": "39- RemadeAnimations - ChadSTALKEREnjoyer",
+      "on": true
+    },
+    {
+      "name": "40- Food Drugs and Drinks Animations FDDA - Feel_Fried",
+      "on": true
+    },
+    {
+      "name": "41- LowerSprintAnimaiton - Skieppy",
+      "on": true
+    },
+    {
+      "name": "42- Camera Reanimation INERTIA - IENCE",
+      "on": true
+    },
+    {
+      "name": "43- Gameplay_separator",
+      "on": true
+    },
+    {
+      "name": "45- Stealth Overhaul - xcvb",
+      "on": true
+    },
+    {
+      "name": "46- Outfits Affects Movespeed - arti",
+      "on": true
+    },
+    {
+      "name": "47- Powered Exos - arti",
+      "on": true
+    },
+    {
+      "name": "48- Powered Exos ExoServomotorSounds patch - arti",
+      "on": true
+    },
+    {
+      "name": "49- Skill System - Haruka",
+      "on": true
+    },
+    {
+      "name": "50- Disable Burnt Fuzz - _STYX_",
+      "on": true
+    },
+    {
+      "name": "51- Tougher important NPCs and companions - hexef",
+      "on": true
+    },
+    {
+      "name": "52- Perk-Based Artefacts - Demonized",
+      "on": true
+    },
+    {
+      "name": "56- Phantoms at low psy health - xcvb",
+      "on": true
+    },
+    {
+      "name": "57- Stashes_separator",
+      "on": true
+    },
+    {
+      "name": "58- New Stashes Location - Tweaki_Breeki",
+      "on": true
+    },
+    {
+      "name": "59- Fixes bugged stashes - Tweaki_Breeki",
+      "on": true
+    },
+    {
+      "name": "60- Stash Overhaul - Grokitach",
+      "on": true
+    },
+    {
+      "name": "61- Stash Overhaul TBFix - Grokitach",
+      "on": true
+    },
+    {
+      "name": "62- Stash Overhaul No Loot - Grokitach",
+      "on": true
+    },
+    {
+      "name": "63- Stash Overhaul BAS - Grokitach",
+      "on": true
+    },
+    {
+      "name": "64- Gunplay_separator",
+      "on": true
+    },
+    {
+      "name": "65- Fluid Aim - Skieppy",
+      "on": true
+    },
+    {
+      "name": "66- EFT Reposition Main - sneaky",
+      "on": true
+    },
+    {
+      "name": "67- JSRS - Solarint",
+      "on": true
+    },
+    {
+      "name": "68- FAL animations - Souvlaki",
+      "on": true
+    },
+    {
+      "name": "69- AWAR - JCesarN",
+      "on": true
+    },
+    {
+      "name": "70- EFT Reposition AWAR patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "71- Weapons Reanimation and Rebalance - Blindside",
+      "on": true
+    },
+    {
+      "name": "72- Adjustable Scope View - sneaky",
+      "on": true
+    },
+    {
+      "name": "73- EFT Reposition BWRR patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "74- EFT Reposition BWRR vanilla stats patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "75- JSRS BWRR patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "76- Boomsticks and Sharpsticks - Mich",
+      "on": true
+    },
+    {
+      "name": "76- BAS patch 28-12-21 (2nd 76) - Mich",
+      "on": true
+    },
+    {
+      "name": "77- EFT Reposition BAS patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "78- EFT Reposition BAS JSRS patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "79- Better silenced BAS shotguns - Karlack",
+      "on": true
+    },
+    {
+      "name": "80- MP7 Replacer - PYP",
+      "on": true
+    },
+    {
+      "name": "81- MP7 Reposition - PYP",
+      "on": true
+    },
+    {
+      "name": "82- Abakan Replacer - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "83- Abakan Replacer patch - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "84- Saiga 12K replacer - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "85- Saiga 12K replacer patches - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "86- G36Pack - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "87- G36Pack patch - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "88- Dragunov Replacer - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "89- Dragunov Replacer patch - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "90- EFT Reposition Gun's Replacers patch - sneaky",
+      "on": true
+    },
+    {
+      "name": "91- Pretty Pistols Pack - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "92- Vityaz Replacer Remake - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "93- Fire Mode Switcher - TheVoidPancake",
+      "on": true
+    },
+    {
+      "name": "94- Tacticool scopes - jaymorrow",
+      "on": false
+    },
+    {
+      "name": "95- Doom-like weapon inspection - Grokitach",
+      "on": true
+    },
+    {
+      "name": "96- BAS Stealth sound fix - Unknown",
+      "on": true
+    },
+    {
+      "name": "97- CLAD lasers for BAS - Nrsy",
+      "on": true
+    },
+    {
+      "name": "98- Better Bolt Animations - TheShinyHaxorus",
+      "on": true
+    },
+    {
+      "name": "99- BAS Scopes Extravaganza red dots - Kuez",
+      "on": true
+    },
+    {
+      "name": "100- BAS Scopes Extravaganza 2d scopes - Kuez",
+      "on": true
+    },
+    {
+      "name": "101- BAS scopes extravaganza 2D shader-based scopes patch - Kuez",
+      "on": true
+    },
+    {
+      "name": "102- UMP Reanimation - FIREBREATH",
+      "on": true
+    },
+    {
+      "name": "103- L96 Reanimation - FIREBREATH",
+      "on": true
+    },
+    {
+      "name": "104- L96 Reanimation JSRS patch - FIREBREATH",
+      "on": true
+    },
+    {
+      "name": "105- Re-sound for BAS snipers and pistols - Rex1534",
+      "on": true
+    },
+    {
+      "name": "106- Remove (BAS) label from guns names - Joheed",
+      "on": true
+    },
+    {
+      "name": "107- QoL_separator",
+      "on": true
+    },
+    {
+      "name": "108- Remove dropping weapons from damage - Great_Day",
+      "on": true
+    },
+    {
+      "name": "109- MCM Mod Configuration Menu - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "110- SortingPlus - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "111- Immersive Sleep - tkcrits",
+      "on": true
+    },
+    {
+      "name": "113- Knife Pistol in Binocular Slot - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "114- Aslan Lottery Fixes - Starcry_",
+      "on": true
+    },
+    {
+      "name": "115- Campfire slowly regens life - arti",
+      "on": true
+    },
+    {
+      "name": "116- Dialogues Expanded - indyora",
+      "on": true
+    },
+    {
+      "name": "117- Gotta Go Fast - Grokitach",
+      "on": true
+    },
+    {
+      "name": "118- Gotta go Also Slow - reter",
+      "on": true
+    },
+    {
+      "name": "119- HD Glowsticks - r3zy",
+      "on": true
+    },
+    {
+      "name": "120- Glowsticks position - Kidzukami",
+      "on": true
+    },
+    {
+      "name": "121- He is with me - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "122- Zone Tales in Loading Screens - Oni",
+      "on": true
+    },
+    {
+      "name": "123- Modular Tweaks - Vintar0",
+      "on": true
+    },
+    {
+      "name": "124- Nitpickers Modpack - Ishmaeel",
+      "on": true
+    },
+    {
+      "name": "125- New Safe Zones - Tweaki_Breeki",
+      "on": true
+    },
+    {
+      "name": "126- Companions no headlamps in Stealth - Tweaki_Breeki",
+      "on": true
+    },
+    {
+      "name": "127- Toggle Scope - Ishmaeel",
+      "on": true
+    },
+    {
+      "name": "128- Guide Tasks Fix - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "129- Mask Reflections - shader fix - Grokitach",
+      "on": true
+    },
+    {
+      "name": "130- Decreased Bush Earing distance for NPC - Blindside",
+      "on": true
+    },
+    {
+      "name": "131- Life granter Counter - ToothlessShark",
+      "on": true
+    },
+    {
+      "name": "132- Companion anti awol - Skieppy",
+      "on": true
+    },
+    {
+      "name": "134- Weapons Drop on bodies - Jabbers",
+      "on": true
+    },
+    {
+      "name": "135- Undercover Communications - Banjaji",
+      "on": true
+    },
+    {
+      "name": "136- Previous weapon is automatically pulled after closing PDA - Demonized",
+      "on": true
+    },
+    {
+      "name": "137- Auto-Zoomed Out Scope Draw - Demonized",
+      "on": false
+    },
+    {
+      "name": "138- Craft and Repair_separator",
+      "on": true
+    },
+    {
+      "name": "139- Craft and Repair Overhaul - Grokitach",
+      "on": true
+    },
+    {
+      "name": "140- Weapon Parts Overhaul - arti",
+      "on": true
+    },
+    {
+      "name": "141- Fixed Crafting with Multi-Use Items - thisisntmysteamid",
+      "on": true
+    },
+    {
+      "name": "143- Keep Crafting Window Opened - Demonized",
+      "on": true
+    },
+    {
+      "name": "144- Prefer Best Disassembly Tool - Demonized",
+      "on": true
+    },
+    {
+      "name": "145- Ammo Maker - arti",
+      "on": true
+    },
+    {
+      "name": "146- Ammo Maker BAS Patch - arti",
+      "on": true
+    },
+    {
+      "name": "147- Streamlined Upgrades - arti",
+      "on": true
+    },
+    {
+      "name": "148- Outfit Drop Chance - arti",
+      "on": true
+    },
+    {
+      "name": "149- Upgrades pricing overhaul - KronQ",
+      "on": true
+    },
+    {
+      "name": "150- Progression_separator",
+      "on": true
+    },
+    {
+      "name": "152- Configurable loot condition - dph",
+      "on": true
+    },
+    {
+      "name": "153- More Dynamic Tasks - xcvb",
+      "on": true
+    },
+    {
+      "name": "154- RF Receiver Tasks - Tweaki_Breeki",
+      "on": true
+    },
+    {
+      "name": "155- UNISG Trader Fix - Qball",
+      "on": true
+    },
+    {
+      "name": "156- No Exos in the South - Grokitach",
+      "on": true
+    },
+    {
+      "name": "157- Fixed Player Thermal Res - Indescript",
+      "on": true
+    },
+    {
+      "name": "158- ABF - Jurkonov",
+      "on": true
+    },
+    {
+      "name": "159- Extra level transitions - Demonized",
+      "on": true
+    },
+    {
+      "name": "160- Military not attacked by duty at Rostok - GhenTuong",
+      "on": true
+    },
+    {
+      "name": "161- Improved player and NPCs ranks (longer for player, faster for companions) - mandothreesixtee",
+      "on": true
+    },
+    {
+      "name": "162- UI_separator",
+      "on": true
+    },
+    {
+      "name": "163- Identification UI - CrookR",
+      "on": true
+    },
+    {
+      "name": "164- Hunger Thirst Sleep UI 0.71 - xcvb",
+      "on": true
+    },
+    {
+      "name": "166- New sorting tabs - Bartoche",
+      "on": true
+    },
+    {
+      "name": "167- New sorting tabs htsb patch - Bartoche",
+      "on": true
+    },
+    {
+      "name": "168- Alternative icons - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "169- Body Dots on Minimap - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "170- New mutants icons parts - TDLemon",
+      "on": true
+    },
+    {
+      "name": "171- Instant tooltip - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "172- Cost in tooltip - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "173- Parts in tooltip - Demonized",
+      "on": true
+    },
+    {
+      "name": "174- Save Name Change - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "175- Battery Warning - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "176- Encyclopedia Messages Restored - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "177- Minimap Toggle - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "178- Free Zoom - SlowVibe",
+      "on": true
+    },
+    {
+      "name": "180- High Priority_separator",
+      "on": true
+    },
+    {
+      "name": "181- Ballistics Overhaul (GBOOBS) - Grokitach",
+      "on": true
+    },
+    {
+      "name": "182- GBOOBS vanilla ammo - Grokitach",
+      "on": true
+    },
+    {
+      "name": "183- GBOOBS BWRR patch - Grokitach",
+      "on": true
+    },
+    {
+      "name": "184- Body Health System - Grokitach",
+      "on": true
+    },
+    {
+      "name": "185- Shader Driven Scopes - CrookR",
+      "on": true
+    },
+    {
+      "name": "186- Shader Driven Scopes BAS patch - CrookR",
+      "on": true
+    },
+    {
+      "name": "187- Shaders_separator",
+      "on": true
+    },
+    {
+      "name": "191- Icons_separator",
+      "on": true
+    },
+    {
+      "name": "192- Cr3pis Iconpack Helmet Less Armors - Cr3pis",
+      "on": true
+    },
+    {
+      "name": "193- Maids HD Icons (right click and reinstall if you want to use it) - Maids",
+      "on": false
+    },
+    {
+      "name": "194- DLTX_separator",
+      "on": true
+    },
+    {
+      "name": "195- Better blood decals - Ni7L5T",
+      "on": true
+    },
+    {
+      "name": "196- DLTX Minimodpack - Demonized",
+      "on": true
+    },
+    {
+      "name": "197- New Storylines (DLTX minimodpack) - Demonized",
+      "on": true
+    },
+    {
+      "name": "198- Mystery of the Zone new quest - Hisalute",
+      "on": false
+    },
+    {
+      "name": "199- Minimap (pick one)_separator",
+      "on": true
+    },
+    {
+      "name": "200- Compass instead of minimap (more immersive) - Raven800",
+      "on": false
+    },
+    {
+      "name": "201- SquareDOV (square minimap) - RavenAscendant",
+      "on": true
+    },
+    {
+      "name": "202- Optional_separator",
+      "on": true
+    },
+    {
+      "name": "203- YACS Better Campfire Saves (forces campfire saves but they are better) - Ishmaeel",
+      "on": true
+    },
+    {
+      "name": "205- Old to ammo to new ammo converter (less item bloat) - Great_Day",
+      "on": true
+    },
+    {
+      "name": "206- Areas transition without confirmation (smoother gameflow) - Tom_Sharikov",
+      "on": true
+    },
+    {
+      "name": "208- Ironman Roguelite (for easier ironman lovers) - Jabbers",
+      "on": false
+    },
+    {
+      "name": "210- Disables Music in game but not in main menu (if you do not like the new OST) - Ishmaeel",
+      "on": false
+    },
+    {
+      "name": "311- NPC Stop Looting Dead Bodies - DTTheGunslinger",
+      "on": true
+    },
+    {
+      "name": "212- Trader Destockifier (shrinks and randomize traders stocks) - Demonized",
+      "on": false
+    },
+    {
+      "name": "214- New Item Highlight (not really necessary but some people like it) - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "381- Mugging Squads - Demonized",
+      "on": false
+    },
+    {
+      "name": "420- Tactical Compass -  explorerbee",
+      "on": false
+    },
+    {
+      "name": "Dark Valley Lamp Remover (better FPS at Bandit Base)",
+      "on": false
+    },
+    {
+      "name": "No Tinnitus Sound Effects",
+      "on": false
+    },
+    {
+      "name": "Suppressors do not Increase Jam Probability",
+      "on": false
+    },
+    {
+      "name": "No Weapon Jam Chance at Full Condition",
+      "on": true
+    },
+    {
+      "name": "No Extra Gamemode Options in New Game Menu",
+      "on": true
+    },
+    {
+      "name": "215- Good addons with issues and bugs_separator",
+      "on": true
+    },
+    {
+      "name": "452- Interaction Dot Marks - Catspaw",
+      "on": true
+    },
+    {
+      "name": "380- Anomaly Subtitles - AntGlobes",
+      "on": false
+    },
+    {
+      "name": "216- Duty Expansion (dialogue camera issues, nimble and spore dialogues heavy bugs) - GhenTuong",
+      "on": false
+    },
+    {
+      "name": "217- DNPCAV NPCs wear armor you give them (Crash to desktop sometimes with shift transfer) - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "218- Quick Companion Teleport (teleports rescue mission targets) - RazorShultz",
+      "on": false
+    },
+    {
+      "name": "219- Combine all items (potential crash with some items) - Demonized",
+      "on": false
+    },
+    {
+      "name": "220- Companions Inventory Unlock (enable only to clear your companions inventory from time to time) - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "221- Warfare (Optional, Warfare mode is unstable)_separator",
+      "on": true
+    },
+    {
+      "name": "222- Warfare A Life overhaul - Vintar0",
+      "on": false
+    },
+    {
+      "name": "223- Fluid Relations - Favkis_Nexerade",
+      "on": false
+    },
+    {
+      "name": "459- Afterglow Ending Crash Fix - yaaargle",
+      "on": false
+    },
+    {
+      "name": "224- Newly added addons_separator",
+      "on": true
+    },
+    {
+      "name": "225- Placeable Campfires - xcvb",
+      "on": true
+    },
+    {
+      "name": "226- Display Campfires on Map - Maid",
+      "on": true
+    },
+    {
+      "name": "227- Increased Companions Distance - Dhatri",
+      "on": true
+    },
+    {
+      "name": "230- Repair Bonuses in Details Window - Demonized",
+      "on": true
+    },
+    {
+      "name": "233- AUGmented Weapon Pack - Firebreath",
+      "on": true
+    },
+    {
+      "name": "234- Dynamic Anomalies Overhaul - Demonized",
+      "on": true
+    },
+    {
+      "name": "235- Weapon Cover Tilt - Demonized",
+      "on": true
+    },
+    {
+      "name": "238- Binocular Reanimation - Firebreath",
+      "on": true
+    },
+    {
+      "name": "239- Torch Reanimation - Ishtar",
+      "on": true
+    },
+    {
+      "name": "240- Anomaly's Name Update for Stalkers ANUS - Grulag",
+      "on": false
+    },
+    {
+      "name": "241- Simple Autumn Retexture No leaves - Daedalus-Prime",
+      "on": false
+    },
+    {
+      "name": "242- Gardener of the Zone Textures - YuriVernadsky",
+      "on": false
+    },
+    {
+      "name": "243- AUGmented Weapon Pack Addons - Firebreath",
+      "on": true
+    },
+    {
+      "name": "245- Hideout Furniture - Aoldri",
+      "on": true
+    },
+    {
+      "name": "246- Gunslinger Controller Suicide - Demonized",
+      "on": true
+    },
+    {
+      "name": "247- Player Icon Fix - MissingnoBW",
+      "on": true
+    },
+    {
+      "name": "248- Night Mutants - xcvb",
+      "on": true
+    },
+    {
+      "name": "249- Backpack Icons - DeadEnvoy",
+      "on": true
+    },
+    {
+      "name": "250- Better Bullet Casing - toxicfox777",
+      "on": true
+    },
+    {
+      "name": "251- Better Portraits Icons - Lauta_ro",
+      "on": true
+    },
+    {
+      "name": "252- Tooltip in Corner - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "253- Attach Patches with hotkey - Demonized",
+      "on": true
+    },
+    {
+      "name": "254- Better RF Receiver sound - Coverdrave",
+      "on": true
+    },
+    {
+      "name": "255- Coffee in the Zone - sticknou",
+      "on": true
+    },
+    {
+      "name": "256- Water Flask Animation Rework - Apathy_Knight",
+      "on": true
+    },
+    {
+      "name": "258- 2D Scopes 21-9 Resolution Patch - Kuez",
+      "on": false
+    },
+    {
+      "name": "259- 2D Scopes 16-10 Resolution Patch - Kuez",
+      "on": false
+    },
+    {
+      "name": "260- 2D Scopes 32-9 Resolution Patch - Kuez",
+      "on": false
+    },
+    {
+      "name": "262- MP412 Rex Reanimation - Aoldri",
+      "on": true
+    },
+    {
+      "name": "265- NPCs Die in Emissions for Real - TheMrDemonized",
+      "on": true
+    },
+    {
+      "name": "266- UMP Reanimation Addons - FIREBREATH",
+      "on": true
+    },
+    {
+      "name": "267- Dynamic Dialog UI - Demonized",
+      "on": true
+    },
+    {
+      "name": "268- VSSK Reanimation and Remodel - BarryBogs",
+      "on": true
+    },
+    {
+      "name": "269- HQ Glass Overlay - Cr3pis",
+      "on": true
+    },
+    {
+      "name": "276- Dark Signal Mutants Audio - Shrike",
+      "on": true
+    },
+    {
+      "name": "277- Tommy Gun - Firebreath",
+      "on": true
+    },
+    {
+      "name": "278- Kar 98 Remodel and Reanimation - JadeyMoyaison",
+      "on": true
+    },
+    {
+      "name": "279- Crafting Info in Tooltips - Utjan",
+      "on": true
+    },
+    {
+      "name": "280- Gunslinger Controller Audio Improved - DesmanMetzger",
+      "on": true
+    },
+    {
+      "name": "281- Axes Remodel and Reanimation - BarryBogs",
+      "on": true
+    },
+    {
+      "name": "282- GAMMA Loading Screens - CS Eden",
+      "on": true
+    },
+    {
+      "name": "283- Autumn No Leaves LOD Fix - owencraig08",
+      "on": true
+    },
+    {
+      "name": "284- Headlamp Reanimated - Celestrilia",
+      "on": true
+    },
+    {
+      "name": "286- High-level Toolkits Include Low-level Toolkits - ilrathcxv",
+      "on": true
+    },
+    {
+      "name": "288- ACE52 Rifle Replacer - Firebreath",
+      "on": true
+    },
+    {
+      "name": "313- ACE52 Rifle Replacer Patches - Firebreath",
+      "on": true
+    },
+    {
+      "name": "291- Configurable Balanced Mutants - izperehoda",
+      "on": true
+    },
+    {
+      "name": "292- Ithaca M37 Shotgun - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "293- PDA Taskboard - iTheon",
+      "on": true
+    },
+    {
+      "name": "294- Autolooter - iTheon",
+      "on": true
+    },
+    {
+      "name": "295- Descriptive Stash Coordinates - Aoldri",
+      "on": true
+    },
+    {
+      "name": "296- Custom Companions Squad Size -  CatspawMods",
+      "on": true
+    },
+    {
+      "name": "297- Safer Hip Model Replacer -  gyiafdsgyil",
+      "on": true
+    },
+    {
+      "name": "298- Pseudodogs and Psydogs Remodel and Retexture - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "299- Blind Dogs Remodel and Retexture - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "300- Blood pool with trails and steps - xcvb",
+      "on": false
+    },
+    {
+      "name": "301- Immersive Skinning - Utjan",
+      "on": false
+    },
+    {
+      "name": "302- Minimalist companion UI - Kageeskl",
+      "on": true
+    },
+    {
+      "name": "303- Dark Signal UI Audio - Shrike",
+      "on": true
+    },
+    {
+      "name": "304- Dark Signal Weather and Ambiance Audio - Shrike",
+      "on": true
+    },
+    {
+      "name": "306- Modular Compass Minimap -  lifestorock",
+      "on": true
+    },
+    {
+      "name": "308- Tactical Fonts for Anomaly 1k - CryoManne",
+      "on": true
+    },
+    {
+      "name": "309- Tactical Fonts for Anomaly 2k - CryoManne",
+      "on": false
+    },
+    {
+      "name": "310- Tactical Fonts for Anomaly 4k - CryoManne",
+      "on": false
+    },
+    {
+      "name": "367- 9x39 Family Beautification - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "312- Gunslinger Guns for Anomaly - Teivazcz & Gunslinger Team",
+      "on": true
+    },
+    {
+      "name": "315- SVU Reanimation & Remodel - BarryBogs",
+      "on": true
+    },
+    {
+      "name": "316- SPAS12 Reanimation & Remodel - Firebreath",
+      "on": true
+    },
+    {
+      "name": "317- SPAS12 Reanimation & Remodel Addons - Firebreath",
+      "on": true
+    },
+    {
+      "name": "318- BAS Saiga Reanimation v2 - Synd1cate",
+      "on": true
+    },
+    {
+      "name": "319- Vihr Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "320- PP2000 Remodel & Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "321- 9a91 Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "322- Tactical Torch Reanimation - Skywhyz",
+      "on": true
+    },
+    {
+      "name": "323- Alternative Boars - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "324- Alternative Fleshes - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "325- Alternative Cats - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "326- Miserable Axe and Sledgehammer Retexture - Reconboi",
+      "on": true
+    },
+    {
+      "name": "327- Semi Radiant AI - xcvb",
+      "on": true
+    },
+    {
+      "name": "328- Higher Rank NPCs Headlight Disabled - KraizerX",
+      "on": true
+    },
+    {
+      "name": "329- Fair Fast Travel 2.7+ - Catspaw",
+      "on": true
+    },
+    {
+      "name": "331- Barrier Defense Task Emission Fix - Catspaw",
+      "on": true
+    },
+    {
+      "name": "332- QoL Patch to Tweak_Breeki's RF Receiver Hidden Packages - Cookbook",
+      "on": true
+    },
+    {
+      "name": "333- Fixed Artefacts Colision and Visuals - KronQ and Longreed",
+      "on": true
+    },
+    {
+      "name": "435- Fixed Artifact for Anomaly - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "334- Defended Lab X10 - _Shen_",
+      "on": true
+    },
+    {
+      "name": "336- Item UI Improvements - Utjan",
+      "on": true
+    },
+    {
+      "name": "337- QoL Bundle - Utjan",
+      "on": true
+    },
+    {
+      "name": "338- Soulslike Gamemode - Jabbers",
+      "on": true
+    },
+    {
+      "name": "339- XM4 Rifle - KeatonB_08",
+      "on": true
+    },
+    {
+      "name": "341- Extra Level Transitions Rostok Garbage Yantar Facing Fix - Qball",
+      "on": true
+    },
+    {
+      "name": "344- Lesser Camera Sway When Hit - PsychologicalBit",
+      "on": true
+    },
+    {
+      "name": "345- HUD Icons Time - bvcx",
+      "on": true
+    },
+    {
+      "name": "346- Controller Sound Replacer - TJGSASQUATCH",
+      "on": true
+    },
+    {
+      "name": "347- MP7 Remodel and Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "348- FN F2000 Remodel and Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "349- Hideout Furniture Expansion - Maid & HarukaSai",
+      "on": true
+    },
+    {
+      "name": "350- Ledge Grabbing - Demonized",
+      "on": true
+    },
+    {
+      "name": "351- M249 Reanimation - NickolasNikova",
+      "on": true
+    },
+    {
+      "name": "352- SV98 Reanimation - NickolasNikova",
+      "on": true
+    },
+    {
+      "name": "353- RPD Reanimation - NickolasNikova",
+      "on": true
+    },
+    {
+      "name": "354- AK12 Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "355- Steyr Scout - JMerc75",
+      "on": true
+    },
+    {
+      "name": "356- Lurker HD Remodel - KeatonB_08 & KynesPeace",
+      "on": true
+    },
+    {
+      "name": "357- Grey Tree Barks Begone - Joe325",
+      "on": true
+    },
+    {
+      "name": "358- Global Map Rework - DeadEnvoy",
+      "on": true
+    },
+    {
+      "name": "359- Pretty Pistols Reanimated - FIREBREATH",
+      "on": true
+    },
+    {
+      "name": "361- BAS SR-2M Reanimated - Synd1cate",
+      "on": true
+    },
+    {
+      "name": "362- No More Flashlights on BAS Weapons - MotaRin",
+      "on": true
+    },
+    {
+      "name": "363- Winchester 1892 - billwa",
+      "on": true
+    },
+    {
+      "name": "364- Alternative Bloodsuckers - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "366- AS VAL Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "369- Psysucker Redone - gergi2000",
+      "on": true
+    },
+    {
+      "name": "370- Smooth Campfire Illumination - MrWhite",
+      "on": true
+    },
+    {
+      "name": "371- FDDA Enhanced Animations - Mirrowel & MFS Team & Gunslinger Team",
+      "on": true
+    },
+    {
+      "name": "Boomsticks and Sharpsticks 2022 Guns",
+      "on": true
+    },
+    {
+      "name": "372- Guitar Position Fix - VodoXleb",
+      "on": true
+    },
+    {
+      "name": "373- Gunslinger Binoculars - vektacitys",
+      "on": true
+    },
+    {
+      "name": "374- Stealth Kill Detection Fix - Catspaw",
+      "on": true
+    },
+    {
+      "name": "375- THAP Re-work - Max_im16",
+      "on": false
+    },
+    {
+      "name": "378- FDDA Enhanced Animations - lizzardman",
+      "on": true
+    },
+    {
+      "name": "382- Guitar Animation - Daiviey",
+      "on": true
+    },
+    {
+      "name": "384- Armsel Protecta Reanimation - NickolasNikova",
+      "on": true
+    },
+    {
+      "name": "385- Even More Hideout Furnitures - facelessez",
+      "on": true
+    },
+    {
+      "name": "386- PS6 Voin and Aztec NPCs Overhaul - Strogglet15",
+      "on": true
+    },
+    {
+      "name": "389- Meadow Terrain Mask Fix - zorius",
+      "on": true
+    },
+    {
+      "name": "390- Workshop Parts Inventory - strangerism",
+      "on": true
+    },
+    {
+      "name": "392- NPCs Don't Attack Boxes - OnTuMuCT",
+      "on": true
+    },
+    {
+      "name": "393- Disassembly Item Tweaks - Asshall",
+      "on": true
+    },
+    {
+      "name": "394- Return Menu Music - Mirrowel",
+      "on": true
+    },
+    {
+      "name": "395- Pripyat Department Store Open Doors - ComradeCatilina",
+      "on": false
+    },
+    {
+      "name": "396- Glowsticks Reanimated - lizzardman",
+      "on": true
+    },
+    {
+      "name": "399- Tosox Mini Mods Repo - Tosox",
+      "on": true
+    },
+    {
+      "name": "400- Bar Map Edits - Karobeccary",
+      "on": true
+    },
+    {
+      "name": "403- New Tasks - iTheon",
+      "on": true
+    },
+    {
+      "name": "404- DesertTech MDR Pack - Andtheherois & Bert",
+      "on": true
+    },
+    {
+      "name": "405- IWP Benelli - frostychun",
+      "on": true
+    },
+    {
+      "name": "406- Random RPK Reanimation - Firebreath",
+      "on": true
+    },
+    {
+      "name": "407- IWP MP9 - frostychun",
+      "on": true
+    },
+    {
+      "name": "408- BAS Pistols Reanimation Pack - frostychun",
+      "on": true
+    },
+    {
+      "name": "412- Busyhands Detection and Blame - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "413- Milspec PDA - Catspaw",
+      "on": true
+    },
+    {
+      "name": "414- Alternative Pseudogiants - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "440- Alternative Snorks - KynesPeace",
+      "on": true
+    },
+    {
+      "name": "415- M98B Reanimation - frostychun",
+      "on": true
+    },
+    {
+      "name": "418- Dynamic Icons Indicators - HarukaSai",
+      "on": true
+    },
+    {
+      "name": "419- Artefacts Belt Scroller - Demonized",
+      "on": true
+    },
+    {
+      "name": "424- Weapon Inertia Expanded - lizzardman",
+      "on": true
+    },
+    {
+      "name": "425- Dynamic News Manager Fixes and Tweaks - dEmergence",
+      "on": true
+    },
+    {
+      "name": "426- Dynamic Emission Cover - Utjan",
+      "on": true
+    },
+    {
+      "name": "Teamson & Oleh's Bullet and Grenade Impact Sounds",
+      "on": true
+    },
+    {
+      "name": "Oleh's Bolt Impact Sounds",
+      "on": true
+    },
+    {
+      "name": "432- BRN-180 Assault Rifle - JMerc75",
+      "on": true
+    },
+    {
+      "name": "433- UDP-9 Carbine - Pilliii",
+      "on": true
+    },
+    {
+      "name": "439- The Covenant Weapon Pack for DX9 - TCWP Team",
+      "on": false
+    },
+    {
+      "name": "443- Photo of a Loved One Animated - Apathy_Knight",
+      "on": true
+    },
+    {
+      "name": "445- M60 Texture Improved - Kryiron",
+      "on": true
+    },
+    {
+      "name": "446- Quick Action Wheel - HarukaSai",
+      "on": true
+    },
+    {
+      "name": "448- New Player Experience - strangerism",
+      "on": true
+    },
+    {
+      "name": "Yet Another Knife Reanimation - lizzardman",
+      "on": true
+    },
+    {
+      "name": "450- Useful Idiots - bellyillish",
+      "on": true
+    },
+    {
+      "name": "451- Ashot and Yar Special Delivery Quest - FreeStalkerLhan",
+      "on": true
+    },
+    {
+      "name": "453- Items Model Drop After Usage - Kute",
+      "on": true
+    },
+    {
+      "name": "455- EFT RSH-12 - frostychun",
+      "on": true
+    },
+    {
+      "name": "458- Repair Notifications - SaloEater",
+      "on": true
+    },
+    {
+      "name": "460- Item Sources In Details - SaloEater",
+      "on": true
+    },
+    {
+      "name": "462- Procedural Movement Animations - party_50",
+      "on": true
+    },
+    {
+      "name": "464- Inventory Open Lag Reducer - sea-ex",
+      "on": true
+    },
+    {
+      "name": "467- Lower Weapon Sprint Optimized - Spaicrab",
+      "on": true
+    },
+    {
+      "name": "468- Inventory Antifreeze - Demonized",
+      "on": true
+    },
+    {
+      "name": "469- Spatial Audio Rework - Kute",
+      "on": false
+    },
+    {
+      "name": "473- Hideout Cat for Hideout Furniture - DoktorDauerfeuer",
+      "on": true
+    },
+    {
+      "name": "470- Gadgets for Hideout Furniture - DoktorDauerfeuer",
+      "on": true
+    },
+    {
+      "name": "474- Arena Crowd Sound Reactions Restored - MFB",
+      "on": true
+    },
+    {
+      "name": "475- TARP Tent Apparatus Remains Positioned - zorius",
+      "on": true
+    },
+    {
+      "name": "477- Tasks Guide Spot - SaloEater",
+      "on": true
+    },
+    {
+      "name": "480- Squad Filler - xcvb",
+      "on": true
+    },
+    {
+      "name": "481- Non-Linear ADS - Verdatim",
+      "on": true
+    },
+    {
+      "name": "484- Fast Pistol Swap - Verdatim",
+      "on": true
+    },
+    {
+      "name": "485- Escape From Tarkov MTS-255 Shotgun Revolver - frostychun",
+      "on": true
+    },
+    {
+      "name": "486- Billwa's Weapon Collection - SeDzhiMol & Billwa",
+      "on": true
+    },
+    {
+      "name": "487- MAC10 Quality Control - SoulCrystal",
+      "on": true
+    },
+    {
+      "name": "489- SVT-40 'n AVT-40 - Blackgrowl",
+      "on": true
+    },
+    {
+      "name": "490- MSBS Grot - Bert",
+      "on": true
+    },
+    {
+      "name": "491- Uzi Family - SoulCrystal",
+      "on": true
+    },
+    {
+      "name": "492- Fair Autocomplete Tasks Enhanced - Priler",
+      "on": false
+    },
+    {
+      "name": "494- Pathfinder Clash Routing and A-life Pathing Manager - Jack_Harris",
+      "on": true
+    },
+    {
+      "name": "495- Weapon Armor Trading Fix - ilrathcxv",
+      "on": true
+    },
+    {
+      "name": "496- UI Fixes - Jack_Harris",
+      "on": true
+    },
+    {
+      "name": "497- Better Upgrade Tooltips - verdatim",
+      "on": true
+    },
+    {
+      "name": "498- Smart Melee Targeting - Jack_Harris",
+      "on": true
+    },
+    {
+      "name": "499- Drop Disassemble On Press - Stimpestamp",
+      "on": true
+    },
+    {
+      "name": "501- Zone Recycle Bin - Catspaw",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Economy and Craft_separator",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Achievements Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Armors repair like WPO",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Armors no integrated helmet",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Arti Recipes Overhaul",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Cooking Overhaul",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Crafting Tools Weight Reduce",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Difficulty Presets Rebalance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Disable WPO Overheat",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Dynamic Despawner",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Dynamic Loot Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Dynamic Tasks Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Economy (don't disable, turn on Black Market to buy gear)",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Cannot Sell Guns and Armors",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Economy no BAS injection",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Exo Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Expert toolkits tier 5",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Helmets need armor repair kits",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Killing Friends Reduces Goodwill",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Lottery Rebalance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Medications Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. No trade with random stalkers",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. NPC Loadouts",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. NPC Loot Claim Remade",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Rare Stashes Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Starter items are not broken",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Starting Loadouts",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Starting Locations",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Artefacts Reinvention",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. HUD_separator",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. UI",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Minimalist HUD",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Icons",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Icons Cr3pis Ammo",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Icons replacer and fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Postprocess Effects",
+      "on": true
+    },
+    {
+      "name": "Roadside's Lens Flares",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Combat and Balance_separator",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Actor Damage Balancer",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Armors Balancing",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Bandage and Tourniquet Reanimation",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. BAS anm fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Better Quick Release System",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Close Quarter Combat",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Enhanced Recoil",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Guns easier cleaning",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. MP7 Replacer EFT position",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Miracle Machine Remake",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Agroprom Underground Remake",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Agroprom Underground Transition Randomizer",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Mutants Overhaul",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. NPC Spawns",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Outfits Balances",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. P90 One Handed",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Psy Fields in the North",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Psy rework",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Quick Action Wheel Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Radiation Effects Overhaul",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Radiation Dynamic Areas",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Sin and Mutants are Allies",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Skill System Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Sleep Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. UMP Position",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Large Files",
+      "on": true
+    },
+    {
+      "name": "421- AK Family Reanimation - NickolasNikova",
+      "on": true
+    },
+    {
+      "name": "423- Mossberg 590 Reanimation - SoulCrystal",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Weapon Pack",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Wepl Hit Effects Rework",
+      "on": true
+    },
+    {
+      "name": "Blackgrowl's Extra Guns Replacers",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Audio_separator",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Better Mercs Voices",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Desman Horror Overhaul fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. DNPCAV Crash Fix",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Footsteps",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. No harmonica",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. More guitar tracks",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Soundscape Overhaul",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Soundtrack",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Fixes_separator",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. 3D PDA and Headlamp Animations",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Additional Storylines fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Alife fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Alife optimization",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Anim Checker",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Arzsi's Mutants Bleeding Fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Binoculars Rework",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Books Pass Time",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Burer Fix",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Burnt Fuzz Balance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Camera reanimation fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Crook's Identification UI Fix",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Disguise does not remove patches",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Quests Rebalance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Items Parts Fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Keybinds fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Fast Transfer fix",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Hands Legs Models Swap",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Heavy Metal Magazines",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Light Sources Spawner",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. No Masks Textures",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. No NPC Friendly Fire",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. No PDA Stutters",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Not so instant tooltip",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Optimised World Models",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Part Type Fixer",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Reliable Animation Settings",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Rostok Mutant Arena Remover",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Scopes radius fixes",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Spawn Overlays",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Snipers Remover",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Stealth Crash Fix",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Tutorials",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Upgrades Overhaul",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Weathers",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Vehicles in Darkscape",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Vehicles Edits",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Voiced Actor",
+      "on": true
+    },
+    {
+      "name": "479- Voiced Actor Refined - SaloEater",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. X10 spawn rebalance",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. ZCP 1.4 Balanced Spawns",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. MCM values - Rename to keep your personal changes",
+      "on": true
+    },
+    {
+      "name": "A_triangle's NPC Weapon Position Tweak",
+      "on": true
+    },
+    {
+      "name": "AlphaLion's Reworked Stash Quest and Map Markers",
+      "on": true
+    },
+    {
+      "name": "Anomaly 1.5.2 fixes",
+      "on": true
+    },
+    {
+      "name": "Asnen's and Grok's Better Cigarettes Animations",
+      "on": true
+    },
+    {
+      "name": "Ayra's Better Glowsticks Position",
+      "on": true
+    },
+    {
+      "name": "Burn's Optimised World Models",
+      "on": true
+    },
+    {
+      "name": "Catspaw's Timed Tutorial Prompts",
+      "on": true
+    },
+    {
+      "name": "Cypret's SafeSpawn",
+      "on": true
+    },
+    {
+      "name": "Damien's Bolt Fix",
+      "on": true
+    },
+    {
+      "name": "Darkasleif's Cars Fixes",
+      "on": true
+    },
+    {
+      "name": "Darkasleif's More Vodka Trades",
+      "on": true
+    },
+    {
+      "name": "Darkasleif's Nimble Upgrades Guns",
+      "on": true
+    },
+    {
+      "name": "Darkasleif's Stop Selling Documents",
+      "on": true
+    },
+    {
+      "name": "Darkasleif's Text Edits",
+      "on": true
+    },
+    {
+      "name": "Data's Cigarette Replacer",
+      "on": true
+    },
+    {
+      "name": "Demonized FDDA New Time Events",
+      "on": true
+    },
+    {
+      "name": "Demonized More Dangerous Phantoms",
+      "on": true
+    },
+    {
+      "name": "Fermuto's Part Disassembly Fix",
+      "on": true
+    },
+    {
+      "name": "FishWings XR Reach Task Script Fix",
+      "on": true
+    },
+    {
+      "name": "Frosty's NPC Weapons Reposition",
+      "on": true
+    },
+    {
+      "name": "Fuji's ISG Teleport",
+      "on": false
+    },
+    {
+      "name": "G_FLAT's and Grok's Hunting Kit Rework",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Indirect Parts Favoriter",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Individualy Recruitable Companions",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Inventory Anti-Closing",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Msv Above Radiation Icon",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Gavrilenko Tasks Fix",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's More Measurement Task Maps",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Remember Belt Items",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Status Icons Always Shown",
+      "on": true
+    },
+    {
+      "name": "G_FLAT's Unusable Parts Handler",
+      "on": true
+    },
+    {
+      "name": "Garbage Transition Point in Rostok CLOSER",
+      "on": true
+    },
+    {
+      "name": "Grok's & Bert's Casings Falling Sounds",
+      "on": true
+    },
+    {
+      "name": "Grok's and Darkasleif's Armor Exchange",
+      "on": true
+    },
+    {
+      "name": "Grizzy's Guns Inertia",
+      "on": true
+    },
+    {
+      "name": "Grulag's In-game G.A.M.M.A. Manual",
+      "on": true
+    },
+    {
+      "name": "ilrathCXV's Meat Spoiling Timer in Tooltips",
+      "on": true
+    },
+    {
+      "name": "Kute's Free Zoom Rewrite",
+      "on": true
+    },
+    {
+      "name": "330- Personal Adjustable Waypoint - Catspaw",
+      "on": true
+    },
+    {
+      "name": "LSZ AI Tweaks",
+      "on": true
+    },
+    {
+      "name": "Optional Modern UI font",
+      "on": false
+    },
+    {
+      "name": "Lizzardman's Field Strip Colors",
+      "on": false
+    },
+    {
+      "name": "LVutner's Shader Corner Shadow Fix",
+      "on": true
+    },
+    {
+      "name": "Momopate's Loot Stabilizer",
+      "on": true
+    },
+    {
+      "name": "Momopate's Detailed Weapon Stats",
+      "on": true
+    },
+    {
+      "name": "Momopate's Improved Pulses",
+      "on": true
+    },
+    {
+      "name": "Maid's and Grok's BaS Dynamic Zoom Enabler",
+      "on": true
+    },
+    {
+      "name": "Norfair's Saiga12 Textures Improvements",
+      "on": true
+    },
+    {
+      "name": "Nullpath's KSG23",
+      "on": true
+    },
+    {
+      "name": "Oflin's and Noot Noot's Pointless Yellow Task Recoloring DLTX",
+      "on": true
+    },
+    {
+      "name": "Particles Cinematic VFX 3.5 1.1.2 BOTZ YAWM",
+      "on": true
+    },
+    {
+      "name": "Razfarg's Scroll Fix",
+      "on": true
+    },
+    {
+      "name": "Solarint's New Piano Songs",
+      "on": true
+    },
+    {
+      "name": "Teivaz's Gunslinger Exo Animations Port",
+      "on": true
+    },
+    {
+      "name": "368- Attachment Alignment Fixes - Tiskar & Burn",
+      "on": true
+    },
+    {
+      "name": "Teepo's Speed Fix",
+      "on": true
+    },
+    {
+      "name": "Tiskar's colored upgrade kit icons",
+      "on": true
+    },
+    {
+      "name": "Tiskar's repair threshold Icon replacers",
+      "on": true
+    },
+    {
+      "name": "Tiskar's weapon part color clarity fix",
+      "on": true
+    },
+    {
+      "name": "Trabopap's Field Strip Shows Parts Health",
+      "on": true
+    },
+    {
+      "name": "SaloEater's Voiced Actor Gamma Patch",
+      "on": true
+    },
+    {
+      "name": "SaloEater's Replace Shows Parts Health",
+      "on": true
+    },
+    {
+      "name": "SilverBlack's Gas Mask Sounds",
+      "on": true
+    },
+    {
+      "name": "Simpington's Cocaine Animation for GAMMA",
+      "on": true
+    },
+    {
+      "name": "Veerserif's Hideout Furniture Craft and Trade",
+      "on": true
+    },
+    {
+      "name": "SixSloth's & Veerserif's Hideout Furnitures 2.2.1 GAMMA patch",
+      "on": true
+    },
+    {
+      "name": "Slugler's & Andtheherois's No old ammo in wheel",
+      "on": true
+    },
+    {
+      "name": "Serious Workshop optimization",
+      "on": true
+    },
+    {
+      "name": "471- Craft From Stashes - tetrider",
+      "on": true
+    },
+    {
+      "name": "Wildkins's Ammo Parts on Hover",
+      "on": true
+    },
+    {
+      "name": "Wildkins's DAO Svarog Patch",
+      "on": true
+    },
+    {
+      "name": "xcvb's Guards Spawner",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. AI Rework",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. NPCs Faster Reactions",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Vices are free",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. NPCs cannot see through foliage - Tosox Version",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Mutant Unstucker Remade",
+      "on": false
+    },
+    {
+      "name": "Log spam remover",
+      "on": false
+    },
+    {
+      "name": "Blindside's Knife Animations",
+      "on": false
+    },
+    {
+      "name": "Unlimited Stashes Weight",
+      "on": false
+    },
+    {
+      "name": "Warfare Patch",
+      "on": false
+    },
+    {
+      "name": "Turn this on if you stutter",
+      "on": false
+    },
+    {
+      "name": "Fix for saves made before 10-10-22",
+      "on": false
+    },
+    {
+      "name": "274- Dark Signal Audio Pack - Shrike",
+      "on": true
+    },
+    {
+      "name": "275- Dark Signal Footsteps - Shrike",
+      "on": true
+    },
+    {
+      "name": "285- Dark Signal Blowout and Anomalies Audio - Shrike",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Silenced Shots Audio AI Comments",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Dark Signal Audio Lite",
+      "on": true
+    },
+    {
+      "name": "Retrogue's Additional Weapons",
+      "on": true
+    },
+    {
+      "name": "422- Desert Eagle Re-animated - TheShinyHaxorus",
+      "on": true
+    },
+    {
+      "name": "411- Renegades Fixed Ports Collection - Cr3pis",
+      "on": true
+    },
+    {
+      "name": "436- Alpha AKM Reanimation - SeDzhiMol",
+      "on": true
+    },
+    {
+      "name": "410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",
+      "on": true
+    },
+    {
+      "name": "461- GAMMA Immaculate Munitions Pack GIMP - andtheherois",
+      "on": true
+    },
+    {
+      "name": "465- Laser Settings - Borksy",
+      "on": true
+    },
+    {
+      "name": "289- Grass Tweaks (reinstall for different options) - Aydin",
+      "on": true
+    },
+    {
+      "name": "188- Enhanced Shaders - KennShade",
+      "on": true
+    },
+    {
+      "name": "189- Beef's NVG - theRealBeef",
+      "on": true
+    },
+    {
+      "name": "416- Devices of Anomaly Redone - BarryBogs",
+      "on": true
+    },
+    {
+      "name": "190- Screen Space Shaders 24 - Ascii1457",
+      "on": true
+    },
+    {
+      "name": "290- Atmospherics Shaders Weathers and Reshade Latest - Hippobot",
+      "on": true
+    },
+    {
+      "name": "476- Precomputed Gasmask Noise - SoulCrystal & LVutner",
+      "on": true
+    },
+    {
+      "name": "388- Aydins Grass Tweaks SSS Terrain LOD Compatibility - aytabag",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Short Psi Storms",
+      "on": true
+    },
+    {
+      "name": "287- G.A.M.M.A. Massive Text Overhaul Project - SageDaHerb and Dr.Pr1nkos",
+      "on": true
+    },
+    {
+      "name": "447- FDDA Redone - lizzardman",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. HUD Animation Overlap Crash Fix",
+      "on": true
+    },
+    {
+      "name": "No BNVG FDDA Redone Patch",
+      "on": false
+    },
+    {
+      "name": "417- New Extensible RF Sources - Catspaw",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Guns Have No Condition",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Repair Kit Renaming",
+      "on": true
+    },
+    {
+      "name": "Oleh's Streamlined Weapon VFX",
+      "on": true
+    },
+    {
+      "name": "Oleh's Weapons Sounds Tweaks and Fixes",
+      "on": true
+    },
+    {
+      "name": "Oleh's Extended MovementSFX",
+      "on": true
+    },
+    {
+      "name": "Oleh's Miscellaneous Sound Improvements",
+      "on": true
+    },
+    {
+      "name": "Oleh's NPC Footstep Sounds",
+      "on": true
+    },
+    {
+      "name": "Oleh's Sounds MCM Menu and Utilities",
+      "on": true
+    },
+    {
+      "name": "360- GAMMA Reload Timing Fix - aegis27",
+      "on": true
+    },
+    {
+      "name": "437- Weighted NPC Random Loadouts - SD",
+      "on": true
+    },
+    {
+      "name": "438- Sights and Optics Retexture - Meowie",
+      "on": true
+    },
+    {
+      "name": "442- Expanded & Fixed Maps - HailTheMonolith",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Deer Hunter as 338 Federal",
+      "on": true
+    },
+    {
+      "name": "Realistic Magazines_separator",
+      "on": true
+    },
+    {
+      "name": "261- Ammo Check - Ishmaeel",
+      "on": false
+    },
+    {
+      "name": "502- GAMMA Mags Reloaded - Andtheherois",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Unjam Reload on the same key",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Inspect on double tap F disabler",
+      "on": true
+    },
+    {
+      "name": "Alternative Addons & Patches_separator",
+      "on": true
+    },
+    {
+      "name": "449- Dynamic Aspect Ratio Tweaks (fixes for widescreen) - bellyillish",
+      "on": false
+    },
+    {
+      "name": "457- RETUNE Ambiant Sounds - Aphrodite_child",
+      "on": false
+    },
+    {
+      "name": "DX9 Compatibility Patch",
+      "on": false
+    },
+    {
+      "name": "Meatchunk's prefetcher for G.A.M.M.A (needs 12Gb of Free RAM)",
+      "on": false
+    },
+    {
+      "name": "Pre-0.9 Saves Fix",
+      "on": false
+    },
+    {
+      "name": "Pre-0.9.3.1 Saves Fix",
+      "on": false
+    },
+    {
+      "name": "Pre-0.9.4 Saves Fix",
+      "on": false
+    },
+    {
+      "name": "Demonized Death Animations",
+      "on": false
+    },
+    {
+      "name": "340- Black Market (Buyable Gear) - SalamanderAnder & nox",
+      "on": false
+    },
+    {
+      "name": "Momopate's Barrel Condition Effects Display",
+      "on": true
+    },
+    {
+      "name": "343- G.A.M.M.A. Traduccion Espanola - vdltman",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. No Copyrighted Music",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. New Main Menu",
+      "on": true
+    },
+    {
+      "name": "Anomaly 1.5.3 Shaders Fix",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Accurate Defense Values",
+      "on": true
+    },
+    {
+      "name": "SaloEater's Double Click to Use Tools",
+      "on": true
+    },
+    {
+      "name": "SaloEater's Remember HFE's Stove Slot",
+      "on": true
+    },
+    {
+      "name": "SaloEater's Use Package Only Once",
+      "on": true
+    },
+    {
+      "name": "463- Tasks QoL Pack - Serious",
+      "on": true
+    },
+    {
+      "name": "478- Custom iTheon's PDA Taskboard - lizzardman",
+      "on": true
+    },
+    {
+      "name": "Scrunkly's Collection of Mods",
+      "on": true
+    },
+    {
+      "name": "Despawn Hospital Barricade by Jack Harris",
+      "on": false
+    },
+    {
+      "name": "Disable Bounty Squads by Jack Harris",
+      "on": true
+    },
+    {
+      "name": "Jack Harris's Anti Lag",
+      "on": true
+    },
+    {
+      "name": "Jack Harris's Better Knife Skinning",
+      "on": true
+    },
+    {
+      "name": "Jack Harris's HUBs Tweaks",
+      "on": true
+    },
+    {
+      "name": "Oleh's Package Loot Rework",
+      "on": true
+    },
+    {
+      "name": "Oleh's Tasks Crash Fixes",
+      "on": true
+    },
+    {
+      "name": "Oleh's Fluid Weapon Draw and Reload",
+      "on": true
+    },
+    {
+      "name": "Maybelline's Restore XCV phantoms",
+      "on": true
+    },
+    {
+      "name": "Blobs Zaton SIN Defence",
+      "on": true
+    },
+    {
+      "name": "377- GAMMA Portugues Brasileiro Traducao - PedroAmaral89",
+      "on": false
+    },
+    {
+      "name": "307- French Rework Improved Translation & Enhanced Style - Thundard",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Disabled (DO NOT ACTIVATE)_separator",
+      "on": true
+    },
+    {
+      "name": "14- Angry Chimera growl - Tweaki_Breeki",
+      "on": false
+    },
+    {
+      "name": "22- Agressor Reshade - Awene",
+      "on": false
+    },
+    {
+      "name": "27- Fairer Thermal Anomalies - Tweaki_Breeki",
+      "on": false
+    },
+    {
+      "name": "37- Dynamic Tonemap Extended - TheMrDemonized",
+      "on": false
+    },
+    {
+      "name": "44- Bounty Squads Extended - Vintar0",
+      "on": false
+    },
+    {
+      "name": "53- Companions carry weight tweak - sneaky",
+      "on": false
+    },
+    {
+      "name": "54- Lsz AI tweak - IgorNitch",
+      "on": false
+    },
+    {
+      "name": "55- Mutants Bleeding - Arszi",
+      "on": false
+    },
+    {
+      "name": "112- FDDA Immersive Sleep Patch - Feel_fried",
+      "on": false
+    },
+    {
+      "name": "133- No more companions friendly fire - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "142- Fixed Crafting with Multi-Use Items WPO patch - thisisntmysteamid",
+      "on": false
+    },
+    {
+      "name": "151- Cordon Early Game Tweak - siXMan",
+      "on": false
+    },
+    {
+      "name": "164- Hunger Thirst Sleep UI - xcvb",
+      "on": false
+    },
+    {
+      "name": "165- Hunger Thirst Sleep UI htsb knifebinoc patches - xcvb",
+      "on": false
+    },
+    {
+      "name": "179- Better Stats Bar - Demonized",
+      "on": false
+    },
+    {
+      "name": "204- Limited Fast Travel (walking is good for your health) - Demonized",
+      "on": false
+    },
+    {
+      "name": "207- Mags Redux (Disable G.A.M.M.A. Unjam Reload) - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "209- Death Animations (if you like shooting extra ammo on dead people) - xcvb",
+      "on": false
+    },
+    {
+      "name": "211- NPC Loot Claim (NPCs will kill you if you loot what they killed) - Vintar0 & Nullblank",
+      "on": false
+    },
+    {
+      "name": "213- Trader Overhaul (if you do not want the true GAMMA experience) - AGoodSetOfPistol",
+      "on": false
+    },
+    {
+      "name": "228- Russian Localization - oneonline911",
+      "on": false
+    },
+    {
+      "name": "229- Monsters Unstucker - Demonized",
+      "on": false
+    },
+    {
+      "name": "231- More Aggressive NPC Looting (harder game, do not use with NPC Loot Claim) - Demonized",
+      "on": false
+    },
+    {
+      "name": "232- Xenotech Protects Cordon Base - Malac88",
+      "on": false
+    },
+    {
+      "name": "236- 1st Person Visible Body Ported from SWM - Wang_Laoshi & SWM Team",
+      "on": false
+    },
+    {
+      "name": "237- Bizon Replacer - Blackgrowl",
+      "on": false
+    },
+    {
+      "name": "244- Weird Tasks Framework - Igigog",
+      "on": false
+    },
+    {
+      "name": "257- Zone Customization Project (ZCP) - Diphenhydramine-HCl",
+      "on": false
+    },
+    {
+      "name": "263- Safe Areas Transitions - Darkasleif",
+      "on": false
+    },
+    {
+      "name": "270- Headlamp Animation Fix - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "272- Grulag's Dead Bushes - Grulag",
+      "on": false
+    },
+    {
+      "name": "273- Longreed's fixed artefacts spawns under maps - Longreed",
+      "on": false
+    },
+    {
+      "name": "305- Dux Characters Kit Voices Pack - Demonized",
+      "on": false
+    },
+    {
+      "name": "335- Auto-Stacking Items - Zatura",
+      "on": false
+    },
+    {
+      "name": "342- Desert Eagle Gunslinger Port - Dizmok & Pieuvre",
+      "on": false
+    },
+    {
+      "name": "376- Barbed Wire Shadow Fix - VodkaPivin",
+      "on": false
+    },
+    {
+      "name": "379- Get out of my way you stupid NPC - NewbieRus",
+      "on": false
+    },
+    {
+      "name": "397- Outfits Animation - lizzardman",
+      "on": false
+    },
+    {
+      "name": "383- Headgear Animations - lizzardman",
+      "on": false
+    },
+    {
+      "name": "409- Mark Switch - party50 & meowie",
+      "on": false
+    },
+    {
+      "name": "427- IWP SV98 3DSS - Andtheherois & IWP Team",
+      "on": false
+    },
+    {
+      "name": "428- Authentic Reticle for 3DSS - Napolemon",
+      "on": false
+    },
+    {
+      "name": "429- The Covenant Weapon Pack 3DSS - Andtheherois & TCWP Team",
+      "on": false
+    },
+    {
+      "name": "430- M98B 3DSS Update - Andtheherois & frostychun",
+      "on": false
+    },
+    {
+      "name": "431- 3DSS ISG AK Makeover - Andtheherois & BAS Team",
+      "on": false
+    },
+    {
+      "name": "434- 3DSS M4A1 Siber Reanimation - Andtheherois",
+      "on": false
+    },
+    {
+      "name": "441- HOWA20 Makeover - Andtheherois & Phant0m",
+      "on": false
+    },
+    {
+      "name": "444- Thick Russian Reticles - Napolemon",
+      "on": false
+    },
+    {
+      "name": "454- Spawning Shenanigans Prevention - Kute",
+      "on": false
+    },
+    {
+      "name": "456- FDDA Redone Fixes - Kute",
+      "on": false
+    },
+    {
+      "name": "466- PDA Map Location Labels and Faction Icons - mmmint",
+      "on": false
+    },
+    {
+      "name": "482- Xlib - damian_sirbu",
+      "on": false
+    },
+    {
+      "name": "483- Alife Plus - damian_sirbu",
+      "on": false
+    },
+    {
+      "name": "493- Alife Guard - damian_sirbu",
+      "on": false
+    },
+    {
+      "name": "500- Prone Fix - Dorns",
+      "on": false
+    },
+    {
+      "name": "Anomaly Magazines Redux (need to disable GAMMA unjam reload same key)",
+      "on": false
+    },
+    {
+      "name": "ATHI's Mags Redux Mod Madness 19.1.2025+",
+      "on": false
+    },
+    {
+      "name": "Apathy's Better Detector Position",
+      "on": false
+    },
+    {
+      "name": "Banger's Silencers Icons Fix",
+      "on": false
+    },
+    {
+      "name": "Blindside's MP412 Rex Reanimation Module by Kute",
+      "on": false
+    },
+    {
+      "name": "Flueno's Safer Artifact Melting",
+      "on": false
+    },
+    {
+      "name": "Jaku's Improved Shaders v1.2",
+      "on": false
+    },
+    {
+      "name": "Ishmaeel's Kill Tracker",
+      "on": false
+    },
+    {
+      "name": "Raven's Tooltips on the Side",
+      "on": false
+    },
+    {
+      "name": "Redotix99's Walking Reanimation",
+      "on": false
+    },
+    {
+      "name": "R3zy's Detectors Enhanced Shaders Patch",
+      "on": false
+    },
+    {
+      "name": "Tiskar's & Burn's Attachment Alignment Fixes",
+      "on": false
+    },
+    {
+      "name": "Shaders cumulative pack for GAMMA",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Bounty Squad Kill",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Bounty Squads Rework",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Fast Travel Limiter Rebalance",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. FDDA Rework",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Free Zoom v3",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Press Key to Drop Item",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. YACS no quit",
+      "on": false
+    },
+    {
+      "name": "Grulag's Halved Stalkers Population at Hubs",
+      "on": false
+    },
+    {
+      "name": "Mags Buyable at Traders",
+      "on": false
+    },
+    {
+      "name": "Petrenka's Improved Russian Translation",
+      "on": false
+    },
+    {
+      "name": "ZCP 1.5d",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. End of List_separator",
+      "on": true
+    },
+    {
+      "name": "G.A.M.M.A. Disabled_separator",
+      "on": false
+    },
+    {
+      "name": "190- Screen Space Shaders - Ascii1457",
+      "on": false
+    },
+    {
+      "name": "190- Screen Space Shaders 15.0 - Ascii1457",
+      "on": false
+    },
+    {
+      "name": "190- Screen Space Shaders 23 - Ascii1457",
+      "on": false
+    },
+    {
+      "name": "190- Screen Space Shaders 7 - Ascii1457",
+      "on": false
+    },
+    {
+      "name": "190- Screen Space Shaders latest - Ascii1457",
+      "on": false
+    },
+    {
+      "name": "207- Anomaly Magazines (Disable G.A.M.M.A. Unjam Reload) - RavenAscendant",
+      "on": false
+    },
+    {
+      "name": "236- Body Awareness - Wang_Laoshi",
+      "on": false
+    },
+    {
+      "name": "245- Hideout Furniture 1.2.0 - Aoldri",
+      "on": false
+    },
+    {
+      "name": "264- Barry's Better Knives Animations - BarryBogs",
+      "on": false
+    },
+    {
+      "name": "271- G.A.M.M.A. Large Files - GAMMA Team",
+      "on": false
+    },
+    {
+      "name": "290- Atmospherics Shaders Weathers and Reshade - Hippobot",
+      "on": false
+    },
+    {
+      "name": "291- Gunslinger Groza Replacer - Teivazcz",
+      "on": false
+    },
+    {
+      "name": "296- Atmospherics Shaders Weathers and Reshade - Hippobot",
+      "on": false
+    },
+    {
+      "name": "302- Minimalist companion UI moddb - Kageeskl",
+      "on": false
+    },
+    {
+      "name": "307- GAMMA French Patch - XDomWeedX",
+      "on": false
+    },
+    {
+      "name": "310- Dark Signal Weather and Ambiance Audio - Shrike",
+      "on": false
+    },
+    {
+      "name": "314- Retrogue's Additional Weapons - Retrogue",
+      "on": false
+    },
+    {
+      "name": "329- Fair Fast Travel - Catspaw",
+      "on": false
+    },
+    {
+      "name": "365- Boomsticks and Sharpsticks 2022 Guns - Mitch & Team",
+      "on": false
+    },
+    {
+      "name": "387- MK18 Mjlonir Reanimation - NickolasNikova",
+      "on": false
+    },
+    {
+      "name": "391- Hideout Furniture Expansion Ammo Box Patch - pesta",
+      "on": false
+    },
+    {
+      "name": "398- Parallax Reflex Sights - party_50",
+      "on": false
+    },
+    {
+      "name": "401- Overheat Gunsmoke - party_50",
+      "on": false
+    },
+    {
+      "name": "402- Radial Quickslots - NLTP_ASHES",
+      "on": false
+    },
+    {
+      "name": "472- Dark Signal Amplified Footsteps Extended - Shrike & oleh5230",
+      "on": false
+    },
+    {
+      "name": "488- Worldwide Mercs - LouisAzeemTaj",
+      "on": false
+    },
+    {
+      "name": "76- Boomsticks and Sharpsticks New (keep disabled) - Mich",
+      "on": false
+    },
+    {
+      "name": "92- Vityaz Replacer - Blackgrowl",
+      "on": false
+    },
+    {
+      "name": "Barnacle's Double Click to Place Furniture",
+      "on": false
+    },
+    {
+      "name": "Barnacle's Double Click to Use Tools",
+      "on": false
+    },
+    {
+      "name": "Barnacle's Hostage Dialogue Fix",
+      "on": false
+    },
+    {
+      "name": "Daimenex's Quick Melee Fixes",
+      "on": false
+    },
+    {
+      "name": "Darkasleif's and iTheon's Parts Condition Color Thresholds Changes",
+      "on": false
+    },
+    {
+      "name": "Darkasleif's Parts Condition Color Thresholds Changes",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A Fast Transfer fix",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Companions Rework",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Economy",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. Hip quest rewrite",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. January PDA crash fix",
+      "on": false
+    },
+    {
+      "name": "G.A.M.M.A. NPCs cannot see through foliage",
+      "on": false
+    },
+    {
+      "name": "Grulag's Dead Bushes",
+      "on": false
+    },
+    {
+      "name": "Jaku's Improved Shaders",
+      "on": false
+    },
+    {
+      "name": "Lifestorock's Bleak Fall Redux Performance",
+      "on": false
+    },
+    {
+      "name": "Longreed's fixed artefacts spawns under maps",
+      "on": false
+    },
+    {
+      "name": "Meatchunk's prefetcher for G.A.M.M.A",
+      "on": false
+    },
+    {
+      "name": "Momopate's Anti Savecum",
+      "on": false
+    },
+    {
+      "name": "No logs",
+      "on": false
+    },
+    {
+      "name": "Reshade Disabler",
+      "on": false
+    },
+    {
+      "name": "Solarint's JSRS v5 GAMMA Patch",
+      "on": false
+    },
+    {
+      "name": "Teivaz Gunslinger Knives Quick Melee",
+      "on": false
+    },
+    {
+      "name": "Tiskar's Attachment Alignment Fixes",
+      "on": false
+    },
+    {
+      "name": "Mods of Mod_separator",
+      "on": false
+    },
+    {
+      "name": "Black Market Extended",
+      "on": true
+    },
+    {
+      "name": "NotSoperatorsDrinksCompendium",
+      "on": true
+    },
+    {
+      "name": "N.D.A. (NPCs Die in Anomalies) - Priler",
+      "on": true
+    },
+    {
+      "name": "UI Rework G.A.M.M.A. Style - Sota",
+      "on": true
+    },
+    {
+      "name": "[Kmack] Kar98k Remodel",
+      "on": true
+    },
+    {
+      "name": "[Kmack] Handgun Expansion",
+      "on": true
+    },
+    {
+      "name": "jp_korth_nxs_v1.51",
+      "on": true
+    },
+    {
+      "name": "[Kmack] Mosin Trio",
+      "on": true
+    },
+    {
+      "name": "[Kmack] UMP45 Remodel",
+      "on": true
+    },
+    {
+      "name": "[Kmack] Barrett M82 Remodel",
+      "on": true
+    },
+    {
+      "name": "[Kmack] SR2 Veresk Remodel",
+      "on": true
+    },
+    {
+      "name": "[Kmack & Teivaz] HK MP7 Reanimation",
+      "on": true
+    },
+    {
+      "name": "[Kmack] Beretta 1301",
+      "on": true
+    },
+    {
+      "name": "Winchester_Model_1887_Shotgun.2",
+      "on": true
+    },
+    {
+      "name": "Winchester_1886_and_Marlin_Dark_Tracker_Lever_Action_Rifles.3",
+      "on": true
+    },
+    {
+      "name": "M1 Garand",
+      "on": true
+    },
+    {
+      "name": "Smith and Wesson Model 1917 Revolver",
+      "on": true
+    },
+    {
+      "name": "[GRYF] Saiga Remodel",
+      "on": true
+    },
+    {
+      "name": "[SoulCrystal] Shell Particles Redone",
+      "on": true
+    },
+    {
+      "name": "Shells fix",
+      "on": true
+    },
+    {
+      "name": "REPACK NITPICKER 1.2",
+      "on": true
+    },
+    {
+      "name": "M.H.P. [Hands pack]",
+      "on": true
+    },
+    {
+      "name": "[Maka & Kmack] Anomaly Hands Modernization Project",
+      "on": true
+    },
+    {
+      "name": "Painter of the Zone OVERHAUL",
+      "on": true
+    },
+    {
+      "name": "Long_Range_Blood_Decals",
+      "on": true
+    },
+    {
+      "name": "Animated_Campfire_Ignition",
+      "on": true
+    },
+    {
+      "name": "Ammo Check - Priler",
+      "on": true
+    },
+    {
+      "name": "Inspect Weapons Expanded",
+      "on": true
+    },
+    {
+      "name": "Sprint_Cancel_Aim_and_Lean_Toggle_",
+      "on": true
+    },
+    {
+      "name": "[UPD 13.5] Custom iTheons PDA Taskboard Gamma",
+      "on": true
+    },
+    {
+      "name": "D.O.G.M.A",
+      "on": true
+    },
+    {
+      "name": "Universal_Animations_2",
+      "on": true
+    },
+    {
+      "name": "xrRazom Co-op",
+      "on": true
+    },
+    {
+      "name": "Anh Em Zone Fixpack",
+      "on": true
+    }
+  ],
+  "own": [
+    "Black Market Extended",
+    "NotSoperatorsDrinksCompendium",
+    "N.D.A. (NPCs Die in Anomalies) - Priler",
+    "UI Rework G.A.M.M.A. Style - Sota",
+    "[Kmack] Kar98k Remodel",
+    "[Kmack] Handgun Expansion",
+    "jp_korth_nxs_v1.51",
+    "[Kmack] Mosin Trio",
+    "[Kmack] UMP45 Remodel",
+    "[Kmack] Barrett M82 Remodel",
+    "[Kmack] SR2 Veresk Remodel",
+    "[Kmack & Teivaz] HK MP7 Reanimation",
+    "[Kmack] Beretta 1301",
+    "Winchester_Model_1887_Shotgun.2",
+    "Winchester_1886_and_Marlin_Dark_Tracker_Lever_Action_Rifles.3",
+    "M1 Garand",
+    "Smith and Wesson Model 1917 Revolver",
+    "[GRYF] Saiga Remodel",
+    "[SoulCrystal] Shell Particles Redone",
+    "Shells fix",
+    "REPACK NITPICKER 1.2",
+    "M.H.P. [Hands pack]",
+    "[Maka & Kmack] Anomaly Hands Modernization Project",
+    "Painter of the Zone OVERHAUL",
+    "Long_Range_Blood_Decals",
+    "Animated_Campfire_Ignition",
+    "Ammo Check - Priler",
+    "Inspect Weapons Expanded",
+    "Sprint_Cancel_Aim_and_Lean_Toggle_",
+    "[UPD 13.5] Custom iTheons PDA Taskboard Gamma",
+    "D.O.G.M.A",
+    "Universal_Animations_2",
+    "xrRazom Co-op",
+    "Anh Em Zone Fixpack"
+  ],
+  "too_big": [],
+  "files": 10246,
+  "bytes": 13642161726,
+  "configs": {
+    "100- BAS Scopes Extravaganza 2d scopes - Kuez": "38267abd05b1",
+    "102- UMP Reanimation - FIREBREATH": "e22270dea44e",
+    "103- L96 Reanimation - FIREBREATH": "3da423310966",
+    "104- L96 Reanimation JSRS patch - FIREBREATH": "4d6c3fc058fe",
+    "105- Re-sound for BAS snipers and pistols - Rex1534": "3bf47f0740b2",
+    "106- Remove (BAS) label from guns names - Joheed": "08852acfceb0",
+    "109- MCM Mod Configuration Menu - RavenAscendant": "89d3c5d3a631",
+    "110- SortingPlus - RavenAscendant": "dbeab1c39468",
+    "111- Immersive Sleep - tkcrits": "ad67302c7243",
+    "113- Knife Pistol in Binocular Slot - RavenAscendant": "0b99e2f9fa76",
+    "114- Aslan Lottery Fixes - Starcry_": "65d3c442e90f",
+    "116- Dialogues Expanded - indyora": "95513db967e1",
+    "117- Gotta Go Fast - Grokitach": "b2f90c6820f0",
+    "119- HD Glowsticks - r3zy": "adb7c9577592",
+    "12- PDA Radio Extended - Starcry_": "46f062e3cf24",
+    "120- Glowsticks position - Kidzukami": "86a4d5fb3732",
+    "122- Zone Tales in Loading Screens - Oni": "3fa3baa6aa93",
+    "123- Modular Tweaks - Vintar0": "6324a97726cb",
+    "124- Nitpickers Modpack - Ishmaeel": "d9cd0326963e",
+    "125- New Safe Zones - Tweaki_Breeki": "a160ea3172b3",
+    "127- Toggle Scope - Ishmaeel": "816bfb422faf",
+    "129- Mask Reflections - shader fix - Grokitach": "3f6173dba44d",
+    "132- Companion anti awol - Skieppy": "d8fb28e076aa",
+    "139- Craft and Repair Overhaul - Grokitach": "ad369d4ec89e",
+    "140- Weapon Parts Overhaul - arti": "7243892b21f6",
+    "145- Ammo Maker - arti": "11a558094363",
+    "146- Ammo Maker BAS Patch - arti": "c0201a0d8bc2",
+    "147- Streamlined Upgrades - arti": "0b0351751863",
+    "148- Outfit Drop Chance - arti": "d93f45f08d90",
+    "149- Upgrades pricing overhaul - KronQ": "0a8364be55fc",
+    "152- Configurable loot condition - dph": "eeb7c2cf4300",
+    "153- More Dynamic Tasks - xcvb": "08ec120d4a33",
+    "154- RF Receiver Tasks - Tweaki_Breeki": "5868ac5b1361",
+    "155- UNISG Trader Fix - Qball": "a62e66ca5195",
+    "156- No Exos in the South - Grokitach": "e87cdb0c54b2",
+    "157- Fixed Player Thermal Res - Indescript": "02df500dd416",
+    "158- ABF - Jurkonov": "16ad9360324f",
+    "159- Extra level transitions - Demonized": "d937f26309de",
+    "16- Hit Effects - Wepl": "cd9f7e92cfac",
+    "161- Improved player and NPCs ranks (longer for player, faster for companions) - mandothreesixtee": "6965889ef10a",
+    "163- Identification UI - CrookR": "f2c4a829c6cf",
+    "164- Hunger Thirst Sleep UI 0.71 - xcvb": "612b4196153d",
+    "166- New sorting tabs - Bartoche": "93a31afba098",
+    "167- New sorting tabs htsb patch - Bartoche": "09e9b9d2ce4e",
+    "170- New mutants icons parts - TDLemon": "a25c3fb73bc2",
+    "172- Cost in tooltip - RavenAscendant": "6ce19cd5a5fc",
+    "177- Minimap Toggle - RavenAscendant": "2dcf8e41ae85",
+    "181- Ballistics Overhaul (GBOOBS) - Grokitach": "13e05cbde3f2",
+    "182- GBOOBS vanilla ammo - Grokitach": "abb5d0319e14",
+    "184- Body Health System - Grokitach": "27c902509310",
+    "189- Beef's NVG - theRealBeef": "dc0ed97904b0",
+    "19- Horror Overhaul - DesmanMetzger": "c8f2cc0a9295",
+    "190- Screen Space Shaders 24 - Ascii1457": "cc4829d8f26d",
+    "192- Cr3pis Iconpack Helmet Less Armors - Cr3pis": "b26fda59dcbf",
+    "195- Better blood decals - Ni7L5T": "ad1ffad89156",
+    "196- DLTX Minimodpack - Demonized": "a75d533838d1",
+    "197- New Storylines (DLTX minimodpack) - Demonized": "30be4ca5afb6",
+    "201- SquareDOV (square minimap) - RavenAscendant": "06eca6f8444d",
+    "203- YACS Better Campfire Saves (forces campfire saves but they are better) - Ishmaeel": "b482b124a412",
+    "225- Placeable Campfires - xcvb": "fbce1b54c364",
+    "226- Display Campfires on Map - Maid": "f1a68fa6a572",
+    "227- Increased Companions Distance - Dhatri": "a38b773f8889",
+    "23- THAP Rework - IENCE": "dfa2dba40fcb",
+    "230- Repair Bonuses in Details Window - Demonized": "df52d572ae39",
+    "233- AUGmented Weapon Pack - Firebreath": "ca698e5f492b",
+    "234- Dynamic Anomalies Overhaul - Demonized": "9f526e2371cd",
+    "235- Weapon Cover Tilt - Demonized": "3ca926199c9e",
+    "238- Binocular Reanimation - Firebreath": "80d579592b33",
+    "243- AUGmented Weapon Pack Addons - Firebreath": "90f6502e73be",
+    "245- Hideout Furniture - Aoldri": "accf4179f982",
+    "246- Gunslinger Controller Suicide - Demonized": "66073f8fa35a",
+    "248- Night Mutants - xcvb": "bb455d998b37",
+    "249- Backpack Icons - DeadEnvoy": "57c12a9a06e6",
+    "251- Better Portraits Icons - Lauta_ro": "de67b6d678a5",
+    "253- Attach Patches with hotkey - Demonized": "cf62acfcd00c",
+    "254- Better RF Receiver sound - Coverdrave": "d07abc11c300",
+    "255- Coffee in the Zone - sticknou": "baa7d5beb54d",
+    "256- Water Flask Animation Rework - Apathy_Knight": "113a12f5bf49",
+    "262- MP412 Rex Reanimation - Aoldri": "aec4f7af28b8",
+    "265- NPCs Die in Emissions for Real - TheMrDemonized": "b7a1bd000a04",
+    "266- UMP Reanimation Addons - FIREBREATH": "f388d2758608",
+    "267- Dynamic Dialog UI - Demonized": "5ab3f7aeb201",
+    "268- VSSK Reanimation and Remodel - BarryBogs": "3b3c559bd014",
+    "274- Dark Signal Audio Pack - Shrike": "070c23b93f7f",
+    "277- Tommy Gun - Firebreath": "bd7808019b21",
+    "278- Kar 98 Remodel and Reanimation - JadeyMoyaison": "a8baf996a4d7",
+    "279- Crafting Info in Tooltips - Utjan": "7b2b9a0978da",
+    "28- Black Jack - Feel_Fried": "7f9b6e19e1d2",
+    "281- Axes Remodel and Reanimation - BarryBogs": "5de0cdca715e",
+    "284- Headlamp Reanimated - Celestrilia": "705c158a3cb4",
+    "287- G.A.M.M.A. Massive Text Overhaul Project - SageDaHerb and Dr.Pr1nkos": "e1575983031f",
+    "288- ACE52 Rifle Replacer - Firebreath": "abcff9610158",
+    "29- Dux's Innemurable Characters Kit - DuxFortis": "129a3e52f850",
+    "290- Atmospherics Shaders Weathers and Reshade Latest - Hippobot": "d6da783b5fe7",
+    "291- Configurable Balanced Mutants - izperehoda": "d5a625ea1f53",
+    "292- Ithaca M37 Shotgun - Blackgrowl": "cc5654afae72",
+    "293- PDA Taskboard - iTheon": "97fc46ca1b59",
+    "294- Autolooter - iTheon": "dfb2f4fc9a5c",
+    "296- Custom Companions Squad Size -  CatspawMods": "7e24a3187761",
+    "3- Soundscape Overhaul - Solarint": "ddd57c36733d",
+    "30- Dux's Innemurable Characters Kit Blackjack patch - DuxFortis": "61c0d096b16b",
+    "302- Minimalist companion UI - Kageeskl": "74698e4dcc78",
+    "304- Dark Signal Weather and Ambiance Audio - Shrike": "2037fe32d665",
+    "306- Modular Compass Minimap -  lifestorock": "82528463c88a",
+    "308- Tactical Fonts for Anomaly 1k - CryoManne": "3739510fb00c",
+    "311- NPC Stop Looting Dead Bodies - DTTheGunslinger": "3415fa63d75b",
+    "312- Gunslinger Guns for Anomaly - Teivazcz & Gunslinger Team": "70f746bccf1c",
+    "313- ACE52 Rifle Replacer Patches - Firebreath": "316902271faf",
+    "315- SVU Reanimation & Remodel - BarryBogs": "bd37ef39bdf1",
+    "316- SPAS12 Reanimation & Remodel - Firebreath": "f8d44cabf340",
+    "317- SPAS12 Reanimation & Remodel Addons - Firebreath": "92848bc5082b",
+    "318- BAS Saiga Reanimation v2 - Synd1cate": "63635351b709",
+    "319- Vihr Reanimation - SeDzhiMol": "e135d1719f20",
+    "320- PP2000 Remodel & Reanimation - SeDzhiMol": "d3d5e924f6ae",
+    "321- 9a91 Reanimation - SeDzhiMol": "6d5dae3cbe98",
+    "322- Tactical Torch Reanimation - Skywhyz": "212d876c445a",
+    "327- Semi Radiant AI - xcvb": "b14a3f85057e",
+    "329- Fair Fast Travel 2.7+ - Catspaw": "57eda32b47ba",
+    "330- Personal Adjustable Waypoint - Catspaw": "e156941a796f",
+    "331- Barrier Defense Task Emission Fix - Catspaw": "df8890b1e3ac",
+    "332- QoL Patch to Tweak_Breeki's RF Receiver Hidden Packages - Cookbook": "d117f73b1361",
+    "333- Fixed Artefacts Colision and Visuals - KronQ and Longreed": "e86b185813fa",
+    "336- Item UI Improvements - Utjan": "d045466f0a9f",
+    "337- QoL Bundle - Utjan": "6a80830c9b61",
+    "338- Soulslike Gamemode - Jabbers": "a40c109a59e7",
+    "339- XM4 Rifle - KeatonB_08": "7a62aa809ec9",
+    "34- Nicer Flashlights - shortnamesalex": "f8ae3be9d8e5",
+    "341- Extra Level Transitions Rostok Garbage Yantar Facing Fix - Qball": "81c1312fa8e2",
+    "347- MP7 Remodel and Reanimation - SeDzhiMol": "e0a95cb0ee4b",
+    "348- FN F2000 Remodel and Reanimation - SeDzhiMol": "7a8a2d0c5354",
+    "349- Hideout Furniture Expansion - Maid & HarukaSai": "8fb7c971d52c",
+    "350- Ledge Grabbing - Demonized": "89f6a0de1e20",
+    "351- M249 Reanimation - NickolasNikova": "004f9258e75d",
+    "352- SV98 Reanimation - NickolasNikova": "ab2af1ed5191",
+    "353- RPD Reanimation - NickolasNikova": "ff2764973330",
+    "354- AK12 Reanimation - SeDzhiMol": "dbdc41b2f85a",
+    "355- Steyr Scout - JMerc75": "f59765b539ee",
+    "359- Pretty Pistols Reanimated - FIREBREATH": "3294622f54a2",
+    "361- BAS SR-2M Reanimated - Synd1cate": "baff5f2721ae",
+    "363- Winchester 1892 - billwa": "b5346598d5c5",
+    "366- AS VAL Reanimation - SeDzhiMol": "d50948b4acc9",
+    "368- Attachment Alignment Fixes - Tiskar & Burn": "43ca735a5536",
+    "370- Smooth Campfire Illumination - MrWhite": "01ef28fafa87",
+    "371- FDDA Enhanced Animations - Mirrowel & MFS Team & Gunslinger Team": "7ca0654f0527",
+    "372- Guitar Position Fix - VodoXleb": "b481e8c3c366",
+    "373- Gunslinger Binoculars - vektacitys": "f884d16d1582",
+    "378- FDDA Enhanced Animations - lizzardman": "82396fa0acd0",
+    "382- Guitar Animation - Daiviey": "dac2f6c66b30",
+    "384- Armsel Protecta Reanimation - NickolasNikova": "808dcf20e162",
+    "385- Even More Hideout Furnitures - facelessez": "0308d0038891",
+    "390- Workshop Parts Inventory - strangerism": "992155506b8d",
+    "393- Disassembly Item Tweaks - Asshall": "72666077abaf",
+    "396- Glowsticks Reanimated - lizzardman": "e1b4f49f7dbe",
+    "399- Tosox Mini Mods Repo - Tosox": "94fa04715d7b",
+    "40- Food Drugs and Drinks Animations FDDA - Feel_Fried": "4575b8805ba2",
+    "403- New Tasks - iTheon": "2d307c427341",
+    "404- DesertTech MDR Pack - Andtheherois & Bert": "a65cfb9b9721",
+    "405- IWP Benelli - frostychun": "56622a6323df",
+    "406- Random RPK Reanimation - Firebreath": "44ea25b94ad9",
+    "407- IWP MP9 - frostychun": "0384aafb618c",
+    "408- BAS Pistols Reanimation Pack - frostychun": "101a9efdc3b3",
+    "410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50": "924d104ff9e3",
+    "411- Renegades Fixed Ports Collection - Cr3pis": "394d8f58ca2a",
+    "413- Milspec PDA - Catspaw": "a50efb1841fa",
+    "415- M98B Reanimation - frostychun": "6b88cc74376b",
+    "416- Devices of Anomaly Redone - BarryBogs": "981c0621e4c7",
+    "417- New Extensible RF Sources - Catspaw": "de8556122ba7",
+    "418- Dynamic Icons Indicators - HarukaSai": "468285d85fa4",
+    "419- Artefacts Belt Scroller - Demonized": "a4a5e16a4c8c",
+    "42- Camera Reanimation INERTIA - IENCE": "496ec2c0cbbd",
+    "421- AK Family Reanimation - NickolasNikova": "12283eb859fd",
+    "422- Desert Eagle Re-animated - TheShinyHaxorus": "b9f0cc95a6f0",
+    "423- Mossberg 590 Reanimation - SoulCrystal": "36e419a54126",
+    "424- Weapon Inertia Expanded - lizzardman": "ededc3c3a926",
+    "426- Dynamic Emission Cover - Utjan": "fd7bdf8db29d",
+    "432- BRN-180 Assault Rifle - JMerc75": "097ea01e7214",
+    "433- UDP-9 Carbine - Pilliii": "071beef7d851",
+    "435- Fixed Artifact for Anomaly - Strogglet15": "eb819d1a67aa",
+    "436- Alpha AKM Reanimation - SeDzhiMol": "af1937f4e94d",
+    "437- Weighted NPC Random Loadouts - SD": "c2edae9f8ccd",
+    "440- Alternative Snorks - KynesPeace": "6e6d13d57718",
+    "443- Photo of a Loved One Animated - Apathy_Knight": "25fe9c1690c7",
+    "446- Quick Action Wheel - HarukaSai": "efcb7fb0f946",
+    "447- FDDA Redone - lizzardman": "b76d53491ff5",
+    "448- New Player Experience - strangerism": "ed3fd84b53e3",
+    "45- Stealth Overhaul - xcvb": "1645a0b27bb3",
+    "450- Useful Idiots - bellyillish": "2a03e5130af0",
+    "451- Ashot and Yar Special Delivery Quest - FreeStalkerLhan": "a396d631e527",
+    "452- Interaction Dot Marks - Catspaw": "c6fa4e6155e7",
+    "453- Items Model Drop After Usage - Kute": "8939f560a082",
+    "455- EFT RSH-12 - frostychun": "279ec51b5de0",
+    "458- Repair Notifications - SaloEater": "0c06ad35dc75",
+    "46- Outfits Affects Movespeed - arti": "b734de8cd671",
+    "460- Item Sources In Details - SaloEater": "a8f426317c8a",
+    "461- GAMMA Immaculate Munitions Pack GIMP - andtheherois": "8049990bc8ce",
+    "462- Procedural Movement Animations - party_50": "6ceee8130067",
+    "463- Tasks QoL Pack - Serious": "17560098f2db",
+    "464- Inventory Open Lag Reducer - sea-ex": "3864512c6370",
+    "465- Laser Settings - Borksy": "499485590227",
+    "467- Lower Weapon Sprint Optimized - Spaicrab": "130b5c2d90aa",
+    "468- Inventory Antifreeze - Demonized": "1f9adae8656d",
+    "47- Powered Exos - arti": "814d5fb2404a",
+    "470- Gadgets for Hideout Furniture - DoktorDauerfeuer": "e2544ad34cb5",
+    "471- Craft From Stashes - tetrider": "aeb2e0611565",
+    "473- Hideout Cat for Hideout Furniture - DoktorDauerfeuer": "8361c654f2f1",
+    "474- Arena Crowd Sound Reactions Restored - MFB": "a61d855f355a",
+    "475- TARP Tent Apparatus Remains Positioned - zorius": "caf87e116b1c",
+    "477- Tasks Guide Spot - SaloEater": "8474567a6d45",
+    "478- Custom iTheon's PDA Taskboard - lizzardman": "d7172a2b25c2",
+    "479- Voiced Actor Refined - SaloEater": "f0768783c3ef",
+    "481- Non-Linear ADS - Verdatim": "baf024c887ff",
+    "484- Fast Pistol Swap - Verdatim": "205b79dfc8cf",
+    "485- Escape From Tarkov MTS-255 Shotgun Revolver - frostychun": "70f53ec9179a",
+    "486- Billwa's Weapon Collection - SeDzhiMol & Billwa": "2f4436d37104",
+    "487- MAC10 Quality Control - SoulCrystal": "fb95f20f2c11",
+    "489- SVT-40 'n AVT-40 - Blackgrowl": "754e0423cfd3",
+    "49- Skill System - Haruka": "e65c184c1a1f",
+    "490- MSBS Grot - Bert": "627cb9b22cb1",
+    "491- Uzi Family - SoulCrystal": "7528db687def",
+    "494- Pathfinder Clash Routing and A-life Pathing Manager - Jack_Harris": "41807f7a9da7",
+    "495- Weapon Armor Trading Fix - ilrathcxv": "44a7d485af3d",
+    "496- UI Fixes - Jack_Harris": "702ea08b483b",
+    "497- Better Upgrade Tooltips - verdatim": "ab78ce60c8de",
+    "499- Drop Disassemble On Press - Stimpestamp": "f612eedb9298",
+    "5- Anomaly Radio Extended - DesmanMetzger": "a42e14a198e6",
+    "50- Disable Burnt Fuzz - _STYX_": "259637f0867b",
+    "501- Zone Recycle Bin - Catspaw": "3c67b7732c2c",
+    "52- Perk-Based Artefacts - Demonized": "dc46c3a97fa0",
+    "56- Phantoms at low psy health - xcvb": "a2a14eb39ef1",
+    "58- New Stashes Location - Tweaki_Breeki": "bb8853cf4495",
+    "59- Fixes bugged stashes - Tweaki_Breeki": "a1e01c8dda7f",
+    "6- EFT Aim Rattle - Qudix": "51d84a1ebefe",
+    "60- Stash Overhaul - Grokitach": "f8acc7040f6f",
+    "62- Stash Overhaul No Loot - Grokitach": "62ee1a308c79",
+    "63- Stash Overhaul BAS - Grokitach": "8cb4d8333123",
+    "66- EFT Reposition Main - sneaky": "b49dfb2cef9c",
+    "67- JSRS - Solarint": "4826363e2fe4",
+    "68- FAL animations - Souvlaki": "82c125ab6e38",
+    "69- AWAR - JCesarN": "90b96d37cfcd",
+    "7- EFT Jump and Land SFX - HarukaSai": "7872d21c2eb0",
+    "70- EFT Reposition AWAR patch - sneaky": "7998b94e6622",
+    "71- Weapons Reanimation and Rebalance - Blindside": "4e060c2fdd64",
+    "72- Adjustable Scope View - sneaky": "cfe4c0d0f648",
+    "73- EFT Reposition BWRR patch - sneaky": "3a8037b456e2",
+    "74- EFT Reposition BWRR vanilla stats patch - sneaky": "f926ee971f5d",
+    "75- JSRS BWRR patch - sneaky": "9939a5bc9053",
+    "76- BAS patch 28-12-21 (2nd 76) - Mich": "f9a56c08a5f3",
+    "76- Boomsticks and Sharpsticks - Mich": "7ba26e493a7a",
+    "77- EFT Reposition BAS patch - sneaky": "8495bf0f80a9",
+    "78- EFT Reposition BAS JSRS patch - sneaky": "5d3cbb769f15",
+    "79- Better silenced BAS shotguns - Karlack": "765a2ed2195c",
+    "8- Better Merc voicelines - YankeeGolf": "6926fce5e9e2",
+    "80- MP7 Replacer - PYP": "91642473f893",
+    "81- MP7 Reposition - PYP": "6a2e8a9849f7",
+    "82- Abakan Replacer - Strogglet15": "3e7e75c6945c",
+    "83- Abakan Replacer patch - Strogglet15": "a4e434c23b24",
+    "84- Saiga 12K replacer - Strogglet15": "c93388986fa4",
+    "85- Saiga 12K replacer patches - Strogglet15": "741a9613f523",
+    "86- G36Pack - Strogglet15": "33e89888de78",
+    "87- G36Pack patch - Strogglet15": "45cc19854b3d",
+    "88- Dragunov Replacer - Strogglet15": "80887ddc2b2b",
+    "89- Dragunov Replacer patch - Strogglet15": "b285838fc99f",
+    "9- Exo Servomotor Sounds - HarukaSai": "06f024a3adea",
+    "90- EFT Reposition Gun's Replacers patch - sneaky": "8e669042baa0",
+    "91- Pretty Pistols Pack - Blackgrowl": "c86df66e6131",
+    "92- Vityaz Replacer Remake - Blackgrowl": "eca36d1a8e04",
+    "93- Fire Mode Switcher - TheVoidPancake": "ba086e340955",
+    "98- Better Bolt Animations - TheShinyHaxorus": "9fdb48c00325",
+    "A_triangle's NPC Weapon Position Tweak": "effeebb8c363",
+    "AlphaLion's Reworked Stash Quest and Map Markers": "f78fda6946e5",
+    "Anomaly 1.5.2 fixes": "467ab30a3c1e",
+    "Asnen's and Grok's Better Cigarettes Animations": "92eca62c7004",
+    "Ayra's Better Glowsticks Position": "daf51d5c9fc9",
+    "Blackgrowl's Extra Guns Replacers": "497db9d4be5b",
+    "Blobs Zaton SIN Defence": "eac8992863a1",
+    "Boomsticks and Sharpsticks 2022 Guns": "b322e7743b05",
+    "Burn's Optimised World Models": "3e4d85d026cf",
+    "Catspaw's Timed Tutorial Prompts": "084fff86b82e",
+    "Cypret's SafeSpawn": "737d2506191e",
+    "Damien's Bolt Fix": "71d7a6e13e4a",
+    "Darkasleif's Cars Fixes": "1a7cca6297a1",
+    "Darkasleif's More Vodka Trades": "04e4ee0761d3",
+    "Darkasleif's Nimble Upgrades Guns": "ea53f9b884e9",
+    "Darkasleif's Text Edits": "0366afa0f0df",
+    "Data's Cigarette Replacer": "49272033811d",
+    "Demonized More Dangerous Phantoms": "789ba3d3b4f5",
+    "Frosty's NPC Weapons Reposition": "28d47e1744df",
+    "G.A.M.M.A. 3D PDA and Headlamp Animations": "705c158a3cb4",
+    "G.A.M.M.A. AI Rework": "10c1bd301a4a",
+    "G.A.M.M.A. Accurate Defense Values": "d765d75ef3f5",
+    "G.A.M.M.A. Actor Damage Balancer": "4673d56f1e54",
+    "G.A.M.M.A. Additional Storylines fixes": "113aa788b610",
+    "G.A.M.M.A. Agroprom Underground Remake": "bb6949d73678",
+    "G.A.M.M.A. Agroprom Underground Transition Randomizer": "82bda8f97a3c",
+    "G.A.M.M.A. Alife fixes": "17c635672633",
+    "G.A.M.M.A. Alife optimization": "b4a3fa164689",
+    "G.A.M.M.A. Armors Balancing": "44ce75569ad2",
+    "G.A.M.M.A. Armors no integrated helmet": "130a722375d9",
+    "G.A.M.M.A. Armors repair like WPO": "058b51bbc670",
+    "G.A.M.M.A. Artefacts Reinvention": "8211f4f3333e",
+    "G.A.M.M.A. Arti Recipes Overhaul": "a25a35a41281",
+    "G.A.M.M.A. BAS anm fixes": "ea30390dcaa5",
+    "G.A.M.M.A. Bandage and Tourniquet Reanimation": "7d717fedf009",
+    "G.A.M.M.A. Better Mercs Voices": "a12edbeb4712",
+    "G.A.M.M.A. Binoculars Rework": "38c0fe43240b",
+    "G.A.M.M.A. Books Pass Time": "5d8e1342adb8",
+    "G.A.M.M.A. Burer Fix": "5c309373215f",
+    "G.A.M.M.A. Burnt Fuzz Balance": "9f55182c24bb",
+    "G.A.M.M.A. Close Quarter Combat": "841f5d8fbf8e",
+    "G.A.M.M.A. Cooking Overhaul": "b84416c39388",
+    "G.A.M.M.A. Crafting Tools Weight Reduce": "39b0a8677738",
+    "G.A.M.M.A. Dark Signal Audio Lite": "8a22a74310e0",
+    "G.A.M.M.A. Deer Hunter as 338 Federal": "6e1b1700f8c0",
+    "G.A.M.M.A. Difficulty Presets Rebalance": "d9788c1c09d8",
+    "G.A.M.M.A. Disable WPO Overheat": "e17b00fede09",
+    "G.A.M.M.A. Dynamic Despawner": "b850631af372",
+    "G.A.M.M.A. Dynamic Loot Balance": "9f40cdc5914a",
+    "G.A.M.M.A. Dynamic Tasks Balance": "b1a8dd82b883",
+    "G.A.M.M.A. Economy (don't disable, turn on Black Market to buy gear)": "255a7e1e9109",
+    "G.A.M.M.A. Economy no BAS injection": "c30c449e94f2",
+    "G.A.M.M.A. Enhanced Recoil": "68eea9c1d5ed",
+    "G.A.M.M.A. Exo Balance": "851d50230424",
+    "G.A.M.M.A. Expert toolkits tier 5": "b76f4aed2577",
+    "G.A.M.M.A. Footsteps": "28d431193ae2",
+    "G.A.M.M.A. Guns Have No Condition": "696ea4573b48",
+    "G.A.M.M.A. Guns easier cleaning": "93fe68694a39",
+    "G.A.M.M.A. Heavy Metal Magazines": "f1dca1617e23",
+    "G.A.M.M.A. Helmets need armor repair kits": "9fa8e36768d1",
+    "G.A.M.M.A. Icons": "f3d3ebc8d418",
+    "G.A.M.M.A. Icons Cr3pis Ammo": "bbdb1397c82f",
+    "G.A.M.M.A. Icons replacer and fixes": "577676818d6f",
+    "G.A.M.M.A. Items Parts Fixes": "8e4e474d0e7a",
+    "G.A.M.M.A. Keybinds fixes": "ecb0047d204f",
+    "G.A.M.M.A. Killing Friends Reduces Goodwill": "b0fdeac7fa42",
+    "G.A.M.M.A. Large Files": "475073a7b98a",
+    "G.A.M.M.A. Light Sources Spawner": "d661736792dc",
+    "G.A.M.M.A. Lottery Rebalance": "1dd231fa57fe",
+    "G.A.M.M.A. MP7 Replacer EFT position": "0641981918a7",
+    "G.A.M.M.A. Medications Balance": "1f99904654d6",
+    "G.A.M.M.A. Minimalist HUD": "e1843894f0df",
+    "G.A.M.M.A. Miracle Machine Remake": "eb237b31ada9",
+    "G.A.M.M.A. Mutants Overhaul": "844d042895f7",
+    "G.A.M.M.A. NPC Loadouts": "1d0165bfcedd",
+    "G.A.M.M.A. NPC Loot Claim Remade": "be4161920918",
+    "G.A.M.M.A. NPC Spawns": "ca36848339ae",
+    "G.A.M.M.A. NPCs Faster Reactions": "c0fe48054362",
+    "G.A.M.M.A. No trade with random stalkers": "fc6dc40f8cc7",
+    "G.A.M.M.A. Optimised World Models": "d889f5a16f73",
+    "G.A.M.M.A. Outfits Balances": "2943a9f45ed2",
+    "G.A.M.M.A. P90 One Handed": "4571b18817cf",
+    "G.A.M.M.A. Psy Fields in the North": "56a1a3a3042a",
+    "G.A.M.M.A. Quests Rebalance": "402e482c356d",
+    "G.A.M.M.A. Quick Action Wheel Balance": "0b4da9cf15e5",
+    "G.A.M.M.A. Radiation Dynamic Areas": "139b2a6af610",
+    "G.A.M.M.A. Radiation Effects Overhaul": "4405a8ea1474",
+    "G.A.M.M.A. Rare Stashes Balance": "ea42dcecd1ca",
+    "G.A.M.M.A. Repair Kit Renaming": "2620814e5ce4",
+    "G.A.M.M.A. Rostok Mutant Arena Remover": "a50ac5c41f01",
+    "G.A.M.M.A. Short Psi Storms": "e894b0e92f3b",
+    "G.A.M.M.A. Skill System Balance": "b04df080a9d1",
+    "G.A.M.M.A. Sleep Balance": "54e31055e0cb",
+    "G.A.M.M.A. Soundtrack": "f966b73e33ba",
+    "G.A.M.M.A. Spawn Overlays": "5b734808af2a",
+    "G.A.M.M.A. Starting Loadouts": "f39ad2dad654",
+    "G.A.M.M.A. Starting Locations": "573b8702475f",
+    "G.A.M.M.A. Tutorials": "bb6d5dd360a5",
+    "G.A.M.M.A. UI": "bfb0eba27d5e",
+    "G.A.M.M.A. Unjam Reload on the same key": "6316dbba28eb",
+    "G.A.M.M.A. Upgrades Overhaul": "12a65e9e6d7a",
+    "G.A.M.M.A. Vehicles Edits": "dbfb5e6206bd",
+    "G.A.M.M.A. Weapon Pack": "7b00f43027cc",
+    "G.A.M.M.A. Weathers": "265a20583a3e",
+    "G.A.M.M.A. Wepl Hit Effects Rework": "8169a3cb269e",
+    "G.A.M.M.A. X10 spawn rebalance": "462ac8917001",
+    "G.A.M.M.A. ZCP 1.4 Balanced Spawns": "de1c7d875877",
+    "G_FLAT's Indirect Parts Favoriter": "a38147625856",
+    "G_FLAT's Individualy Recruitable Companions": "5c282d0298d8",
+    "G_FLAT's Inventory Anti-Closing": "0fe42dae9a34",
+    "G_FLAT's More Measurement Task Maps": "ad967e84d61d",
+    "G_FLAT's Msv Above Radiation Icon": "ff0b36b5da28",
+    "G_FLAT's Remember Belt Items": "f321e711da5c",
+    "G_FLAT's Unusable Parts Handler": "0af393cbd066",
+    "G_FLAT's and Grok's Hunting Kit Rework": "8b45afa2b58a",
+    "Garbage Transition Point in Rostok CLOSER": "b1a470679fe9",
+    "Grizzy's Guns Inertia": "25d04fd23d99",
+    "Grok's and Darkasleif's Armor Exchange": "14764c41232a",
+    "Grulag's In-game G.A.M.M.A. Manual": "a041c180f02b",
+    "Jack Harris's Anti Lag": "19c54b7f4efe",
+    "Jack Harris's HUBs Tweaks": "a055cf4564e7",
+    "Kute's Free Zoom Rewrite": "9935949d6518",
+    "LSZ AI Tweaks": "69dc04402c84",
+    "Maid's and Grok's BaS Dynamic Zoom Enabler": "a5eb5e32f393",
+    "Maybelline's Restore XCV phantoms": "c73873fca9b1",
+    "Momopate's Detailed Weapon Stats": "9f48f38b1838",
+    "Momopate's Improved Pulses": "583ab002e422",
+    "Momopate's Loot Stabilizer": "c45c76c5b18b",
+    "No Weapon Jam Chance at Full Condition": "d8211abbc5f3",
+    "Nullpath's KSG23": "2fb1edbe416c",
+    "Oflin's and Noot Noot's Pointless Yellow Task Recoloring DLTX": "366bd41b0d2c",
+    "Oleh's Extended MovementSFX": "7a7c8a2dc9a7",
+    "Oleh's Fluid Weapon Draw and Reload": "238476e12515",
+    "Oleh's Miscellaneous Sound Improvements": "18216de18c22",
+    "Oleh's NPC Footstep Sounds": "1eab560f20f9",
+    "Oleh's Package Loot Rework": "2928e945fcc6",
+    "Oleh's Sounds MCM Menu and Utilities": "a8eaa36a0cb7",
+    "Oleh's Streamlined Weapon VFX": "3c008db409cf",
+    "Oleh's Tasks Crash Fixes": "5ce907486891",
+    "Oleh's Weapons Sounds Tweaks and Fixes": "e20ac775ae5a",
+    "Retrogue's Additional Weapons": "605274899523",
+    "Roadside's Lens Flares": "b9fea26a6f3c",
+    "SaloEater's Double Click to Use Tools": "58aaa83a3a3e",
+    "SaloEater's Use Package Only Once": "a558bda33b1d",
+    "SaloEater's Voiced Actor Gamma Patch": "0d7276a8040a",
+    "Simpington's Cocaine Animation for GAMMA": "a5305238b1ce",
+    "SixSloth's & Veerserif's Hideout Furnitures 2.2.1 GAMMA patch": "981cdc71dabf",
+    "Slugler's & Andtheherois's No old ammo in wheel": "7c58cf69907b",
+    "Solarint's New Piano Songs": "aef051a55308",
+    "Teivaz's Gunslinger Exo Animations Port": "565d8bc26b75",
+    "Tiskar's repair threshold Icon replacers": "3e8d4ac838fe",
+    "Tiskar's weapon part color clarity fix": "7460185463cd",
+    "Veerserif's Hideout Furniture Craft and Trade": "73c3ea36ea92",
+    "Wildkins's DAO Svarog Patch": "a02337415b61",
+    "Yet Another Knife Reanimation - lizzardman": "daf27abe6360",
+    "ilrathCXV's Meat Spoiling Timer in Tooltips": "212e0ad17c26"
+  }
+}

@@ -1,0 +1,181 @@
+![wpn_k98]
+lewd_lens_hide_enabled       = true		
+lewd_lens_hide_bone          = lens
+lewd_lens_hide_delays        = 0.1,0
+lewd_lens_hide_aim_mode      = true, false, false
+
+>upgrades								 = up_gr_thirdab_k98
+position                         = -0.032397, -0.058663, 0.128435
+orientation                      = -13.664844, 14.92428, 6.8135
+
+icons_texture 							 = ui\kar98_icons_new.dds
+inv_grid_height                          = 1
+inv_grid_width                           = 4
+inv_grid_x                               = 0
+inv_grid_y                               = 0
+
+upgr_icon_path                           = ui\kar98_icons_new.dds
+
+upgr_icon_x                              = 300
+upgr_icon_y                              = 0
+upgr_icon_width                          = 300
+upgr_icon_height                         = 100
+
+
+silencer_name                            = wpn_sil_kzrzp
+silencer_status                          = 2
+silencer_x                               = 192
+silencer_y                               = -11
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_time                      = 0.2
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_smoke_particles                 = weapons\generic_shoot_00
+scopes                                   = wpn_addon_scope_zf4, verdeckt_kit
+
+;------------------------------------------------------------------------------------------------
+snd_bore								 = weapons\k98\kar98k_inspect
+snd_draw		                         = weapons\k98\kar98k_draw
+snd_holster		                         = weapons\k98\kar98k_holster
+snd_empty		                         = weapons\k98\kar98k_empty
+snd_add_cartridge1		                 = weapons\k98\kar98k_cartridge_1
+snd_add_cartridge2                       = weapons\k98\kar98k_cartridge_2
+snd_add_cartridge3                       = weapons\k98\kar98k_cartridge_3
+snd_add_cartridge4                       = weapons\k98\kar98k_cartridge_4
+snd_add_cartridge5                       = weapons\k98\kar98k_cartridge_5
+snd_reload_misfire                       = weapons\k98\bolt
+;------------------------------------------------------------------------------------------------
+
+use_alt_aim_hud                   = true
+
+lewd_lens_hide_enabled       = true
+lewd_lens_hide_bone          = lens
+lewd_lens_hide_delays        = 0.1,0
+lewd_lens_hide_aim_mode      = true, false, false
+
+----------------------------------------------------------------------------------------------------
+![wpn_k98_hud] 
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+		
+        base_hud_offset_pos              = -0.000106, 0.000355, 0.011598
+        base_hud_offset_pos_16x9         = -0.000106, 0.000355, 0.011598
+        base_hud_offset_rot              = -0.006259, 0.000427, -0.001707
+        base_hud_offset_rot_16x9         = -0.006259, 0.000427, -0.001707
+		
+hands_position                           = 0, 0, 0
+hands_position_16x9                      = 0, 0, 0
+hands_orientation                        = 0, 0, 0
+hands_orientation_16x9                   = 0, 0, 0
+
+        aim_hud_offset_alt_pos           = -0.081738, -0.045683, -0.03499
+        aim_hud_offset_alt_pos_16x9      = -0.081738, -0.045683, -0.03499
+        aim_hud_offset_alt_rot           = -0.009477, 0.018144, 0.618973
+        aim_hud_offset_alt_rot_16x9      = -0.009477, 0.018144, 0.618973
+        aim_hud_offset_pos               = -0.044971, 0.040263, -0.037783
+        aim_hud_offset_pos_16x9          = -0.044971, 0.040263, -0.037783
+        aim_hud_offset_rot               = -0.001445, 0.00039, 0
+        aim_hud_offset_rot_16x9          = -0.001445, 0.00039, 0
+		
+gl_hud_offset_pos                        = 0.0, 0.0, 0.0
+gl_hud_offset_pos_16x9                   = 0.0, 0.0, 0.0
+gl_hud_offset_rot                        = 0.0, 0.0, 0.0
+gl_hud_offset_rot_16x9                   = 0.0, 0.0, 0.0
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+lowered_hud_offset_pos                   = -0.000875, -0.00835, 0
+lowered_hud_offset_pos_16x9              = -0.000875, -0.00835, 0
+lowered_hud_offset_rot                   = 0.08, -0.285, 0.315
+lowered_hud_offset_rot_16x9              = 0.08, -0.285, 0.315
+	
+anm_hide                                 = jadey_kar_holster_kmack
+anm_idle                                 = jadey_kar_idle_kmack
+anm_idle_aim                             = jadey_kar_idle_aim_kmack
+anm_idle_moving                          = jadey_kar_walk_kmack
+anm_idle_sprint                          = jadey_kar_sprint_kmack
+
+anm_close                                = jadey_kar_reload_close_kmack
+anm_open                                 = jadey_kar_reload_open_kmack
+anm_add_cartridge                        = jadey_kar_reload_addcartridge_kmack, jadey_kar_reload_addcartridge_kmack, 1.12
+
+anm_shots                                = jadey_kar_shoot_kmack, jadey_kar_shoot_kmack, 1.12
+anm_shot_l                               = jadey_kar_shoot_last_kmack, jadey_kar_shoot_last_kmack, 1.12
+anm_show                                 = jadey_kar_draw_kmack
+anm_bore                                 = jadey_kar_inspect_kmack
+anm_reload_misfire                       = jadey_kar_shoot_kmack, jadey_kar_shoot_kmack, 1.12
+
+-----------------------------------------------------------------------------------------------------
+
+![wpn_k98_wpn_addon_scope_zf4]:wpn_k98
+parent_section                = wpn_k98
+scope_name                  = wpn_addon_scope_zf4
+scope_x                     = 68
+scope_y                     = -18
+
+1icon_layer                              = wpn_addon_scope_zf4
+1icon_layer_x                            = 45
+1icon_layer_y                            = -19
+
+hud                                      = wpn_k98_wpn_addon_scope_zf4_hud
+
+scope_status                             = 1
+scope_dynamic_zoom                       = off
+scope_texture                            = 
+scope_zoom_factor                        = 30
+
+use_alt_aim_hud                   = true
+
+![wpn_k98_wpn_addon_scope_zf4_hud]:wpn_k98_hud
+item_visual                              = anomaly_weapons\wpn_kar98k\wpn_kar98k_zf4_hud.ogf
+        aim_hud_offset_alt_pos           = -0.081738, -0.045683, -0.03499
+        aim_hud_offset_alt_pos_16x9      = -0.081738, -0.045683, -0.03499
+        aim_hud_offset_alt_rot           = -0.009477, 0.018144, 0.618973
+        aim_hud_offset_alt_rot_16x9      = -0.009477, 0.018144, 0.618973
+        aim_hud_offset_pos               = -0.045758, 0.017726, -0.02816
+        aim_hud_offset_pos_16x9          = -0.045758, 0.017726, -0.02816
+        aim_hud_offset_rot               = -0.002842, 0.000624, -0.00426
+        aim_hud_offset_rot_16x9          = -0.002842, 0.000624, -0.00426
+;----------------------------------------------------------------------------------
+[wpn_k98_verdeckt_kit]:wpn_k98
+visual                                   = dynamics\weapons\wpn_kar98k_new\wpn_kar98k_verdeckt_world.ogf
+
+icons_texture 							 = ui\kar98_icons_new.dds
+inv_grid_height                          = 2
+inv_grid_width                           = 6
+inv_grid_x                               = 0
+inv_grid_y                               = 1
+
+upgr_icon_path                           = ui\kar98_icons_new.dds
+
+upgr_icon_x                              = 300
+upgr_icon_y                              = 100
+upgr_icon_width                          = 300
+upgr_icon_height                         = 100
+
+
+hud                                      = wpn_k98_verdeckt_kit_hud
+
+        inv_weight                       = 5.5
+		
+
+        fire_distance                    = 1190
+        bullet_speed                     = 800
+        fire_dispersion_base             = 0.1
+		
+scope_status			= 1
+scope_zoom_factor       = 30
+use_alt_aim_hud                   = true
+	
+[wpn_k98_verdeckt_kit_hud]:wpn_k98_hud
+item_visual                              = anomaly_weapons\wpn_kar98k\wpn_kar98k_verdeckt_hud.ogf
+        aim_hud_offset_alt_pos           = -0.081738, -0.045683, -0.03499
+        aim_hud_offset_alt_pos_16x9      = -0.081738, -0.045683, -0.03499
+        aim_hud_offset_alt_rot           = -0.009477, 0.018144, 0.618973
+        aim_hud_offset_alt_rot_16x9      = -0.009477, 0.018144, 0.618973
+        aim_hud_offset_pos               = -0.045758, 0.017726, -0.02816
+        aim_hud_offset_pos_16x9          = -0.045758, 0.017726, -0.02816
+        aim_hud_offset_rot               = -0.002842, 0.000624, -0.00426
+        aim_hud_offset_rot_16x9          = -0.002842, 0.000624, -0.00426

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_aez_peer_nav"><text>AEZ Party Direction</text></string>
+	<string id="ui_mcm_aez_peer_nav_enabled"><text>Show direction and distance on party nameplates</text></string>
+	<string id="ui_mcm_aez_peer_nav_arrow"><text>Direction arrow</text></string>
+	<string id="ui_mcm_aez_peer_nav_arrow_desc"><text>Up = ahead of you, right = turn right, down = behind you.</text></string>
+	<string id="ui_mcm_aez_peer_nav_dist"><text>Distance in metres</text></string>
+	<string id="ui_mcm_aez_peer_nav_flip"><text>Mirror arrow direction</text></string>
+	<string id="ui_mcm_aez_peer_nav_flip_desc"><text>Tick this if the arrow points left when the player is on your right.</text></string>
+</string_table>

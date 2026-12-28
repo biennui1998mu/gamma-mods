@@ -1,0 +1,113 @@
+local wm_ttl = 600
+
+-- stalkers and fire_wound only for now
+local hit_types = {
+--	[hit.strike]        = "strike",
+--	[hit.wound]         = "wound",
+	[hit.fire_wound] 	= "fire_wound",
+--	[hit.explosion] 		= "explosion",
+}
+
+-- debug stuff
+local parts = {}
+local close_parts = {}
+local wm_dbg = false
+local set_wm_size
+----------------
+
+function npc_on_before_hit(npc, s_hit, bone_id, flags)
+	local h_type = hit_types[s_hit.type]
+	if not h_type then return end
+
+	-- draftsman is alive stalker
+	local shooter = s_hit.draftsman
+	pr("draft sec: %s", shooter and shooter:section())
+	if not (shooter and shooter.alive and shooter:alive() and IsStalker(shooter)) then return end
+
+	-- draftsman weapon
+	local wpn = shooter:active_item()
+	if not (wpn and IsWeapon(wpn)) then return end
+	if IsMelee(wpn) then return end
+
+	-- to keep vanilla wms
+	local dist = npc:position():distance_to(db.actor:position())
+	if not (dist and dist >= 50) then pr("~draw vanilla wm") return end
+
+	-- get ammo wm_size
+	local ammo_list = utils_item.get_ammo(nil, wpn:id())
+	local ammo_idx = wpn:get_ammo_type() + 1
+	local ammo_sec = ammo_list and ammo_idx and ammo_list[ammo_idx]
+	local wm_size = ammo_sec and ini_sys:r_float_ex(ammo_sec, "wm_size")
+	wm_size = wm_size and tonumber(wm_size) or 0.05
+	wm_size = set_wm_size or wm_size
+
+	-- wm dir
+	local wpn_pos = vector():set(wpn:bone_position("wpn_body"))
+	local bone_name = bone_id and npc:bone_name(bone_id)
+	local pos_to = bone_name and vector():set(npc:bone_position(bone_name))
+	local wm_dir = wpn_pos and pos_to and vec_sub(vector():set(pos_to), vector():set(wpn_pos)):normalize()
+	if not (wm_dir) then return end
+
+	if wm_dbg then
+		for i = 1, 10 do
+			local nx = (wpn_pos.x - pos_to.x) / 10
+			local ny = (wpn_pos.y - pos_to.y) / 10
+			local nz = (wpn_pos.z - pos_to.z) / 10
+
+			if parts[i] ~= nil then
+				parts[i]:stop()
+			end
+
+			parts[i] = particles_object("_samples_particles_\\flash_light")
+	--		parts[i] = particles_object("amik\\hit_fx\\metal\\hit_sparks_glow")
+			parts[i]:play_at_pos(vector():set(wpn_pos.x - nx * i, wpn_pos.y - ny * i, wpn_pos.z - nz * i))
+		end
+	end
+
+	-- wm pos
+	local from_x = (wpn_pos.x - pos_to.x) * 0.02
+	local from_y = (wpn_pos.y - pos_to.y) * 0.02
+	local from_z = (wpn_pos.z - pos_to.z) * 0.02
+	local pos_from = vector():set(pos_to.x + from_x, pos_to.y + from_y, pos_to.z + from_z)
+
+	if wm_dbg then
+		for i = 1, 4 do
+			if close_parts[i] ~= nil then
+				close_parts[i]:stop()
+			end
+			close_parts[i] = particles_object("_samples_particles_\\flash_light")
+			close_parts[i]:play_at_pos(vector():set(pos_to.x + (wpn_pos.x - pos_to.x) * 0.005 * i, pos_to.y + (wpn_pos.y - pos_to.y) * 0.005 * i, pos_to.z + (wpn_pos.z - pos_to.z) * 0.005 * i))
+		end
+	end
+
+	-- wm to draw
+	local picked_wm = "new_wm_blood_" .. math.random(1, 5)
+
+	-- place wm
+	pr("bone_hit: %s", bone_name)
+	pr("- draw our wm || size: %s || sec: %s", wm_size, picked_wm)
+	wallmarks_manager():place_skeleton(npc, picked_wm, vector():set(pos_from), vector():set(wm_dir), wm_size, wm_ttl)
+
+end
+
+function pr(...) if not wm_dbg then return end printf(...) end
+
+function on_key_press(k)
+	if not wm_dbg then return end
+	if k ~= DIK_keys.DIK_M then return end
+
+	if set_wm_size then
+		news_manager.send_tip(db.actor, "wm_size = ammo's")
+		set_wm_size = nil
+	else
+		news_manager.send_tip(db.actor, "wm_size = 0.5")
+		set_wm_size = 0.5
+	end
+
+end
+
+function on_game_start()
+	RegisterScriptCallback("npc_on_before_hit", npc_on_before_hit)
+	RegisterScriptCallback("monster_on_before_hit", npc_on_before_hit)
+	RegisterScriptCallback("on_key_press", on_key_press)
+end

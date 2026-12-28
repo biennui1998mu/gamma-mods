@@ -1,0 +1,92 @@
+; Anh Em Zone Fixpack - shell particle crash fix for "Shells fix"
+; Fixes: Particle effect or group doesn't exist : weapons\9x18p (and 13 other missing groups).
+; "Shells fix" (mod_system_spr*.ltx) points these weapons at directional shell particles
+; (9x18p, 9x19p, 45acpp, 57x28p, 762x25p, 9x33p, 792x57, 86x70, 127x55, 127x99, 46x30...)
+; that no installed mod provides, so firing them crashes. Each is pointed at the closest
+; existing shell group instead. The file name sorts right after mod_system_spr_*.ltx, so any
+; later mod that sets a valid shell_particles still wins.
+
+![wpn_pm]
+shell_particles	= weapons\9x18
+
+![wpn_pb]
+shell_particles	= weapons\9x18
+
+![wpn_aps]
+shell_particles	= weapons\9x18
+
+![wpn_fort]
+shell_particles	= weapons\9x18
+
+![wpn_kiparis]
+shell_particles	= weapons\9x18
+
+![wpn_beretta]
+shell_particles	= weapons\9x19
+
+![wpn_cz75]
+shell_particles	= weapons\9x19
+
+![wpn_glock]
+shell_particles	= weapons\9x19
+
+![wpn_mp443]
+shell_particles	= weapons\9x19
+
+![wpn_walther]
+shell_particles	= weapons\9x19
+
+![wpn_fnp45]
+shell_particles	= weapons\45acp
+
+![wpn_usp45]
+shell_particles	= weapons\45acp
+
+![wpn_fn57]
+shell_particles	= weapons\9x19
+
+![wpn_p90]
+shell_particles	= weapons\9x19
+
+![wpn_mp7]
+shell_particles	= weapons\9x19
+
+![wpn_tt33]
+shell_particles	= weapons\9x19
+
+![wpn_cz52]
+shell_particles	= weapons\9x19
+
+![wpn_ppsh41]
+shell_particles	= weapons\9x19
+
+![wpn_desert_eagle]
+shell_particles	= weapons\45acp
+
+![wpn_desert_eagle_custom]
+shell_particles	= weapons\45acp
+
+![wpn_desert_eagle_modern]
+shell_particles	= weapons\45acp
+
+![wpn_desert_eagle_nimble]
+shell_particles	= weapons\45acp
+
+![wpn_g43]
+shell_particles	= weapons\762x54
+
+![wpn_k98]
+shell_particles	= weapons\762x54
+
+![wpn_m98b]
+shell_particles	= weapons\762x54
+
+![wpn_trg]
+shell_particles	= weapons\762x54
+
+![wpn_m82]
+shell_particles	= weapons\762x54
+
+![wpn_ash12]
+shell_particles	= weapons\9x39
+

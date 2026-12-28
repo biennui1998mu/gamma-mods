@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+    <string id="ui_mcm_menu_pda_taskboard">
+        <text>%c[255,200,255,200]PDA Taskboard</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_banner">
+        <text>PDA Taskboard</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_scanning_range">
+        <text>NPC search radius (m)</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_scanning_range_desc">
+        <text>Radius in meters used to find living friendly NPCs that can offer tasks. Enemies and excluded NPCs are ignored. Larger radius means more candidates and higher CPU load.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bounty_variant_count">
+        <text>Targets to choose from (Bounty)</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bounty_variant_count_desc">
+        <text>How many different targets a single Bounty task offers. Extra targets appear as separate rows in the task card - pick the one you want.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_stash_variant_count">
+        <text>Stashes to choose from</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_stash_variant_count_desc">
+        <text>How many different stash locations a single task offers. Extra locations appear as separate rows in the task card - pick where to go.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_manual_refresh_only">
+        <text>Manual refresh only</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_manual_refresh_only_desc">
+        <text>When enabled, the board does not refresh itself when you open the PDA - press the Refresh button. Tasks appear and update only after a manual refresh.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_taskboard_key">
+        <text>Taskboard hotkey</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_taskboard_key_desc">
+        <text>Key that opens the Taskboard tab directly in your PDA. Works only while a PDA is in your active slot.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_companions_give_tasks">
+        <text>Companions give tasks</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_companions_give_tasks_desc">
+        <text>Allow hired companions near you to offer tasks as well. When off, only regular NPCs are considered.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_colorize">
+        <text>Colorize task text</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_colorize_desc">
+        <text>Highlights faction and location names in task descriptions.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_perf_title">
+        <text>Performance</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_perf_desc">
+        <text>These three options control how quickly the board fills up and how long the hitch lasts when it opens.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_immediate_npc_threshold">
+        <text>Nearest NPCs at once</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_immediate_npc_threshold_desc">
+        <text>When you refresh the board, the nearest NPCs are checked right away. The rest are added gradually. Higher value - more tasks visible at once, but a longer hitch when the board opens.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_npcs_per_frame">
+        <text>NPCs at once</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_npcs_per_frame_desc">
+        <text>How many of the remaining NPCs are checked at once. Higher fills the board faster, but increases CPU load and the risk of FPS drops. Lower means fewer drops, but a slower fill.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_frame_interval">
+        <text>Pause between NPC batches (s)</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_frame_interval_desc">
+        <text>Pause before the next batch of NPCs is checked. Lower fills the board faster, but increases the chance of FPS drops. Higher means fewer drops, but a slower fill.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_logging">
+        <text>Taskboard logging [TB]</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_logging_desc">
+        <text>Writes Taskboard diagnostics (refreshes, NPC queue) to the log. Enable only when troubleshooting.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_banner">
+        <text>Rare Task Bonus</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_desc">
+        <text>Stars build up on tasks you keep skipping, and on tasks from locations where you have not taken a task for a long time. They are shown in the task list and pay extra money when you complete the task.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_enabled">
+        <text>Enable rare task bonus</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_enabled_desc">
+        <text>Turns on star growth for tasks you keep skipping and for tasks from locations where you have not taken a task for a long time.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_min_per_star">
+        <text>Minimum reward per star</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_min_per_star_desc">
+        <text>Guaranteed money per star. Even for a low-reward task, the bonus will never be lower than this amount.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_reward_pct">
+        <text>Reward percent per star</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_reward_pct_desc">
+        <text>Percent of the task reward granted per star. Other task bonuses also increase the payout.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_hours_per_star">
+        <text>Game hours per star</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_hours_per_star_desc">
+        <text>In-game hours between star growth attempts. A 10-minute real-time cooldown also applies to prevent sleeping through the wait.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_max_stars">
+        <text>Maximum stars</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_max_stars_desc">
+        <text>How many stars a single task can earn. Each star pays extra money when you complete the task.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_star_chance">
+        <text>Star growth chance</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_star_chance_desc">
+        <text>Chance of earning a star as game time passes. How often that happens is set by "Game hours per star".</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_rank_affects_chance">
+        <text>Rank affects star chance</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_rank_affects_chance_desc">
+        <text>When enabled, stars appear less often at low rank. The penalty goes away as your rank rises, but the chance never goes above the value you set.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_fail_chance_bonus">
+        <text>Chance bonus per failed attempt</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_fail_chance_bonus_desc">
+        <text>Each failed attempt raises the chance of the next one for that task until a star appears. This prevents long dry streaks.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_init_stars">
+        <text>Initial stars chance multiplier</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_init_stars_desc">
+        <text>Chance multiplier for stars granted when a task first appears. 0 disables initial stars. Repeated tasks always start at zero.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_logging">
+        <text>Rare bonus logging [RB]</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_logging_desc">
+        <text>Writes star growth attempts and bonus payouts to the log. Enable only when troubleshooting the rare bonus.</text>
+    </string>
+</string_table>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!-- Anh Em Zone Fixpack: direction arrow + distance on the xrRazom party nameplate (aez_peer_nav.script).
+     A left column (x=8, 24 wide) spanning the name row and the health row: arrow on top,
+     distance under it. Final y/height are set at runtime from the name and health bar;
+     the name and the health bar are moved right of the column. -->
+<w>
+	<aez_peer_nav x="0" y="0" width="90" height="60">
+		<arrow x="8" y="43" width="10" height="10" stretch="1">
+			<texture>ui\aez_peer_arrow</texture>
+		</arrow>
+		<dist x="8" y="55" width="24" height="10" stretch="1">
+			<text complex_mode="0" r="230" g="230" b="230" align="c" vert_align="c" font="letterica16"/>
+		</dist>
+	</aez_peer_nav>
+</w>

@@ -1,0 +1,230 @@
+-- short_range_blood_particle_debug.script
+-- Particle previewer: swing knife to cycle through particles one by one.
+-- Toggle via MCM: Blood > General > Particle Debug
+
+local cur_index = 1
+local active_pe = nil
+local cooldown = 0
+
+local particle_list = {
+    "srbd\\effects\\burst\\srbd_hit_blood_drops_hd_dust_18",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_02",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_03",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_10",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_11",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_30",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_31",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_33",
+    "srbd\\effects\\burst\\srbd_hit_impact_blood_34",
+    "srbd\\effects\\cloud\\smoke_point_blood_wisp",
+    "srbd\\effects\\cloud\\smoke_point_brick_cloud",
+    "srbd\\effects\\cloud\\smoke_point_concrete_cloud",
+    "srbd\\effects\\cloud\\srbd_hit_blood_drops_hd_dust_02_a",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_04",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_05",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_20",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_23",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_25",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_26",
+    "srbd\\effects\\cloud\\srbd_hit_impact_blood_29",
+    "srbd\\effects\\debris\\srbd_armor_thin_expl_fallout4_debris_05",
+    "srbd\\effects\\debris\\srbd_armor_wide_expl_fallout4_debris_02",
+    "srbd\\effects\\debris\\srbd_brain",
+    "srbd\\effects\\debris\\srbd_brain_light",
+    "srbd\\effects\\debris\\srbd_expl_fallout4_debris_16_srbd_gore_heavy",
+    "srbd\\effects\\debris\\srbd_expl_fallout4_debris_16_srbd_gore_heavy_00",
+    "srbd\\effects\\debris\\srbd_expl_fallout4_debris_17_00",
+    "srbd\\effects\\debris\\srbd_flesh",
+    "srbd\\effects\\debris\\srbd_flesh_expl_fallout4_debris_02",
+    "srbd\\effects\\debris\\srbd_flesh_light",
+    "srbd\\effects\\debris\\srbd_flesh_light_skin",
+    "srbd\\effects\\debris\\srbd_flesh_thin_expl_fallout4_debris_05",
+    "srbd\\effects\\debris\\srbd_flesh_wide_expl_fallout4_debris_02",
+    "srbd\\effects\\debris\\srbd_gore_thin_expl_fallout4_debris_05",
+    "srbd\\effects\\debris\\srbd_gore_wide_expl_fallout4_debris_02",
+    "srbd\\effects\\debris\\srbd_hair_32",
+    "srbd\\effects\\debris\\srbd_hair_4",
+    "srbd\\effects\\debris\\srbd_hair_64",
+    "srbd\\effects\\debris\\srbd_hit_debris_glass_unused",
+    "srbd\\effects\\debris\\srbd_hit_impact_blood_32",
+    "srbd\\effects\\debris\\srbd_skin",
+    "srbd\\effects\\debris\\srbd_skin_32",
+    "srbd\\effects\\debris\\srbd_skin_64",
+    "srbd\\effects\\debris\\srbd_skin_64_fast",
+    "srbd\\effects\\dust\\srbd_hit_hd_metal_puff_02",
+    "srbd\\effects\\dust\\srbd_hit_impact_blood_00",
+    "srbd\\effects\\dust\\srbd_hit_impact_blood_06",
+    "srbd\\effects\\dust\\srbd_hit_impact_blood_07",
+    "srbd\\effects\\dust\\srbd_hit_impact_blood_08",
+    "srbd\\effects\\dust\\srbd_hit_impact_blood_12",
+    "srbd\\effects\\dust\\srbd_hit_impact_smoke_00",
+    "srbd\\effects\\dust\\srbd_hit_impact_smoke_01",
+    "srbd\\effects\\dust\\srbd_hit_impact_smoke_02",
+    "srbd\\effects\\dust\\srbd_hit_impact_smoke_03",
+    "srbd\\effects\\dust\\srbd_hit_impact_smoke_high",
+    "srbd\\effects\\dust\\srbd_hit_impact_smoke_points",
+    "srbd\\effects\\hfx\\body_impact_sparks_00",
+    "srbd\\effects\\hfx\\body_impact_sparks_01",
+    "srbd\\effects\\hfx\\body_impact_sparks_02",
+    "srbd\\effects\\hfx\\body_impact_sparks_03",
+    "srbd\\effects\\hfx\\body_impact_sparks_04",
+    "srbd\\effects\\hfx\\body_impact_sparks_05",
+    "srbd\\effects\\hfx\\body_impact_sparks_06",
+    "srbd\\effects\\hfx\\body_impact_sparks_07",
+    "srbd\\effects\\hfx\\body_impact_sparks_08",
+    "srbd\\effects\\hfx\\body_impact_sparks_09",
+    "srbd\\effects\\hfx\\body_impact_sparks_10",
+    "srbd\\effects\\hfx\\body_impact_sparks_11",
+    "srbd\\effects\\hfx\\body_impact_sparks_12",
+    "srbd\\effects\\hfx\\body_impact_sparks_13",
+    "srbd\\effects\\hfx\\body_impact_sparks_14",
+    "srbd\\effects\\hfx\\body_impact_sparks_15",
+    "srbd\\effects\\hfx\\body_impact_sparks_16",
+    "srbd\\effects\\hfx\\body_impact_sparks_17",
+    "srbd\\effects\\hfx\\body_impact_sparks_18",
+    "srbd\\effects\\hfx\\body_impact_sparks_19",
+    "srbd\\effects\\hfx\\hit_hd_concrete_puff_00",
+    "srbd\\effects\\hfx\\hit_hd_concrete_puff_01",
+    "srbd\\effects\\hfx\\hit_hd_concrete_puff_02",
+    "srbd\\effects\\hfx\\hit_hd_concrete_puff_03",
+    "srbd\\effects\\hfx\\hit_hd_dirt_center",
+    "srbd\\effects\\hfx\\hit_hd_dirt_fly_00",
+    "srbd\\effects\\hfx\\hit_hd_dirt_fly_01",
+    "srbd\\effects\\hfx\\hit_hd_farcry4_puff_grey_base",
+    "srbd\\effects\\hfx\\hit_hd_farcry4_puff_grey_fingers",
+    "srbd\\effects\\hfx\\hit_hd_metal_puff_00",
+    "srbd\\effects\\hfx\\hit_hd_pieces_sparks_03",
+    "srbd\\effects\\hfx\\hit_hd_pieces_sparks_06",
+    "srbd\\effects\\hfx\\hit_impact_dust_concrete",
+    "srbd\\effects\\hfx\\hit_impact_sparks_dist",
+    "srbd\\effects\\hfx\\hit_stucco_inner",
+    "srbd\\effects\\hfx\\linger_clear",
+    "srbd\\effects\\hfx\\smoke_point_concrete_fingers",
+    "srbd\\effects\\hfx\\smoke_point_pilot",
+    "srbd\\effects\\misc\\srbd_linger_blur",
+    "srbd\\effects\\misc\\srbd_smoke_point_pilot_omni",
+    "srbd\\effects\\splash\\srbd_hit_impact_blood_19",
+    "srbd\\effects\\splash\\srbd_hit_impact_blood_21",
+    "srbd\\effects\\splash\\srbd_hit_impact_blood_22",
+    "srbd\\effects\\splash\\srbd_hit_impact_blood_24",
+    "srbd\\effects\\splash\\srbd_hit_impact_blood_27",
+    "srbd\\effects\\splash\\srbd_hit_impact_blood_28",
+    "srbd\\effects\\tear\\srbd_body_tear_blood_18",
+    "srbd\\effects\\tear\\srbd_hit_impact_blood_01",
+    "srbd\\effects\\tear\\srbd_hit_impact_blood_14",
+    "srbd\\effects\\test\\srbd_blood_neck_splash",
+    "srbd\\effects\\test\\srbd_blood_neck_splurt",
+    "srbd\\effects\\test\\srbd_blood_pointer",
+    "srbd\\effects\\test\\srbd_exit_random_big",
+    "srbd\\headshot\\debris_armor",
+    "srbd\\headshot\\debris_brain",
+    "srbd\\headshot\\debris_brain_00",
+    "srbd\\headshot\\debris_brain_01",
+    "srbd\\headshot\\debris_brain_ground",
+    "srbd\\headshot\\debris_glass",
+    "srbd\\headshot\\debris_skin",
+    "srbd\\headshot\\debris_skull",
+    "srbd\\headshot\\debris_skull_00",
+    "srbd\\headshot\\debris_skull_01",
+    "srbd\\headshot\\debris_skull_02",
+    "srbd\\headshot\\smoke_point_blood_fingers_short_00",
+    "srbd\\headshot\\srbd_backsplash",
+    "srbd\\headshot\\srbd_brain_spawn_cloud",
+    "srbd\\headshot\\srbd_gush_finger",
+    "srbd\\headshot\\srbd_head_burst",
+    "srbd\\headshot\\srbd_head_burst_back",
+    "srbd\\headshot\\srbd_headshot_debris_armor",
+    "srbd\\headshot\\srbd_headshot_debris_glass",
+    "srbd\\headshot\\srbd_headshot_tear",
+    "srbd\\headshot\\srbd_hit_impact_smoke_points_00",
+    "srbd\\headshot\\srbd_skin_spawn_white",
+    "srbd\\headshot\\srbd_upsplash",
+    "srbd\\wound\\srbd_blood_neck_splash_exit",
+    "srbd\\wound\\srbd_blood_neck_splurt_exit",
+    "srbd\\wound\\srbd_exit_cloud_thick_slow",
+    "srbd\\wound\\srbd_exit_cloud_thin_quick",
+    "srbd\\wound\\srbd_exit_random",
+    "srbd\\wound\\srbd_exit_right_thick",
+    "srbd\\wound\\srbd_exit_thick",
+    "srbd\\wound\\srbd_wound_exit_right"
+}
+
+local function is_enabled()
+    if ui_mcm then
+        local val = ui_mcm.get("blood/general/particle_debug")
+        if val ~= nil then return val end
+    end
+    return false
+end
+
+local function is_holding_knife()
+    if not db.actor then return false end
+    local item = db.actor:active_item()
+    if not item then return false end
+    local sec = item:section()
+    return sec and string.find(sec, "knife") ~= nil
+end
+
+local function on_key_press(dik)
+    if not is_enabled() then return end
+    if not is_holding_knife() then return end
+
+    local direction = nil
+    local replay = false
+    if dik == DIK_keys.MOUSE_1 then direction = 1
+    elseif dik == DIK_keys.MOUSE_2 then direction = -1
+    elseif dik == DIK_keys.MOUSE_3 then replay = true
+    else return end
+
+    local tg = time_global()
+    if tg < cooldown then return end
+    cooldown = tg + 500
+
+    -- Kill previous particle if still playing
+    if active_pe then
+        pcall(function() active_pe:stop() end)
+        active_pe = nil
+    end
+
+    -- Advance or retreat index (skip if replay)
+    if not replay then
+        cur_index = cur_index + direction
+        if cur_index > #particle_list then cur_index = 1 end
+        if cur_index < 1 then cur_index = #particle_list end
+    end
+
+    local path = particle_list[cur_index]
+    if not path then return end
+
+    -- Spawn 1m in front of camera
+    local cam_pos = device().cam_pos
+    local cam_dir = device().cam_dir
+    local spawn_pos = vector():set(
+        cam_pos.x + cam_dir.x * 2.5,
+        cam_pos.y + cam_dir.y * 2.5,
+        cam_pos.z + cam_dir.z * 2.5
+    )
+
+    local ok, pe = pcall(particles_object, path)
+    if ok and pe then
+        pe:play_at_pos(spawn_pos)
+        active_pe = pe
+
+        -- Auto-stop after 10 seconds
+        CreateTimeEvent("pdebug_stop", "s_" .. tg, 10.0, function()
+            if active_pe then
+                pcall(function() active_pe:stop() end)
+                active_pe = nil
+            end
+            return true
+        end)
+    end
+
+    -- Show name center screen
+    local label = "[" .. cur_index .. "/" .. #particle_list .. "] " .. path
+    news_manager.send_tip(db.actor, label, nil, "default", 5000, nil, nil)
+end
+
+function on_game_start()
+    RegisterScriptCallback("on_key_press", on_key_press)
+end

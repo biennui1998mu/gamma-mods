@@ -1,0 +1,12 @@
+<w>
+    <file name="ui\ui_kmack_camos">
+		<texture id="fall" 			x="0" y="0" width="150" height="150" />	
+		<texture id="urban" 		x="151" y="0" width="150" height="150" />
+        <texture id="woodland" 		x="301"	y="0" width="150" height="150" />
+		<texture id="desert" 		x="451" y="0" width="150" height="150" />		
+		<texture id="red_tiger" 	x="0" 	y="151" width="150" height="150" />	
+		<texture id="digital" 		x="151" y="151" width="150" height="150" />
+		<texture id="blue_tiger" 	x="301" y="151" width="150" height="150" />
+		<texture id="arctic" 		x="451" y="151" width="150" height="150" />		
+    </file>	
+</w>

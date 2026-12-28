@@ -1,0 +1,193 @@
+local FAMILY_FIELD = "black_market_family"
+local RANK_FIELD = "black_market_rank"
+local SUPPLY_FIELD = "black_market_supply_level"
+local CHANCE_FIELD = "black_market_stock_chance"
+
+local VALID_FAMILIES = {
+	warsaw = true,
+	nato = true,
+	any = true,
+}
+
+local MIN_RANK = 1
+local MAX_RANK = 3
+local MIN_SUPPLY = 1
+local MAX_SUPPLY = 5
+
+local catalog = {}
+local weapons_by_family = {}
+local initialized = false
+
+local function trim(value)
+	if not value then
+		return nil
+	end
+
+	return string.match(value, "^%s*(.-)%s*$")
+end
+
+local function normalize_family(value)
+	value = trim(value)
+	return value and string.lower(value) or nil
+end
+
+local function classify_item_type(section)
+	local kind = trim(ini_sys:r_string_ex(section, "kind"))
+	kind = kind and string.lower(kind) or ""
+	if string.sub(kind, 1, 2) == "o_" then
+		return "outfit"
+	end
+	return "weapon"
+end
+
+local function count_entries(values)
+	local count = 0
+	for _ in pairs(values) do
+		count = count + 1
+	end
+	return count
+end
+
+local function add_to_family_index(section, family, rank)
+	weapons_by_family[family] = weapons_by_family[family] or {}
+	weapons_by_family[family][rank] = weapons_by_family[family][rank] or {}
+	table.insert(weapons_by_family[family][rank], section)
+end
+
+function rebuild_catalog()
+	catalog = {}
+	weapons_by_family = {}
+
+	local invalid = 0
+	local stock_enabled = 0
+	ini_sys:section_for_each(function(section)
+		local family_value = ini_sys:r_string_ex(section, FAMILY_FIELD)
+		local rank_value = ini_sys:r_string_ex(section, RANK_FIELD)
+
+		if family_value or rank_value then
+			local family = normalize_family(family_value)
+			local rank = tonumber(rank_value)
+
+			if family and VALID_FAMILIES[family] and rank and rank == math.floor(rank)
+			and rank >= MIN_RANK and rank <= MAX_RANK then
+				local parent_section = trim(ini_sys:r_string_ex(section, "parent_section"))
+				local is_stock_section = not parent_section or parent_section == section
+				local supply_value = is_stock_section and ini_sys:r_string_ex(section, SUPPLY_FIELD) or nil
+				local chance_value = is_stock_section and ini_sys:r_string_ex(section, CHANCE_FIELD) or nil
+				local supply_level = tonumber(supply_value)
+				local stock_chance = tonumber(chance_value)
+
+				if supply_value and not (supply_level and supply_level == math.floor(supply_level)
+				and supply_level >= MIN_SUPPLY and supply_level <= MAX_SUPPLY) then
+					printe("[BLACK MARKET] Invalid stock supply section=%s value=%s",
+						tostring(section), tostring(supply_value))
+					supply_level = nil
+				end
+
+				if chance_value and not (stock_chance and stock_chance >= 0 and stock_chance <= 1) then
+					printe("[BLACK MARKET] Invalid stock chance section=%s value=%s",
+						tostring(section), tostring(chance_value))
+					stock_chance = nil
+				end
+
+				if chance_value and not supply_level then
+					printe("[BLACK MARKET] Stock chance ignored without a valid supply level section=%s",
+						tostring(section))
+					stock_chance = nil
+				end
+
+				catalog[section] = {
+					section = section,
+					family = family,
+					rank = rank,
+					item_type = classify_item_type(section),
+					supply_level = supply_level,
+					stock_chance = stock_chance,
+				}
+				if supply_level then
+					stock_enabled = stock_enabled + 1
+				end
+				add_to_family_index(section, family, rank)
+			else
+				invalid = invalid + 1
+				printe("[BLACK MARKET] Invalid classification section=%s family=%s rank=%s",
+					tostring(section), tostring(family_value), tostring(rank_value))
+			end
+		end
+	end)
+
+	for _, ranks in pairs(weapons_by_family) do
+		for _, sections in pairs(ranks) do
+			table.sort(sections)
+		end
+	end
+
+	initialized = true
+	printf("[BLACK MARKET] Weapon catalog initialized: %s entries, %s stock-enabled, %s invalid.",
+		count_entries(catalog), stock_enabled, invalid)
+	return catalog
+end
+
+local function ensure_initialized()
+	if not initialized then
+		rebuild_catalog()
+	end
+end
+
+function get_weapon_data(section)
+	ensure_initialized()
+	return section and catalog[section] or nil
+end
+
+function get_weapons(family, rank)
+	ensure_initialized()
+	family = normalize_family(family)
+	rank = tonumber(rank)
+	return family and rank and weapons_by_family[family]
+		and weapons_by_family[family][rank] or nil
+end
+
+function get_catalog()
+	ensure_initialized()
+	return catalog
+end
+
+function get_stock_weapons(family, rank, supply_level)
+	ensure_initialized()
+	family = normalize_family(family)
+	rank = tonumber(rank)
+	supply_level = tonumber(supply_level)
+
+	if not (family and VALID_FAMILIES[family] and rank and supply_level) then
+		return {}
+	end
+
+	local result = {}
+	for section, data in pairs(catalog) do
+		local family_match = family == "any" or data.family == "any" or data.family == family
+		if family_match and data.rank == rank and data.supply_level
+		and data.supply_level <= supply_level then
+			result[#result + 1] = section
+		end
+	end
+	table.sort(result)
+	return result
+end
+
+function print_catalog_summary()
+	ensure_initialized()
+	printf("[BLACK MARKET] Catalog total=%s", count_entries(catalog))
+
+	for _, family in ipairs({"warsaw", "nato", "any"}) do
+		for rank = MIN_RANK, MAX_RANK do
+			local sections = weapons_by_family[family]
+				and weapons_by_family[family][rank]
+			printf("[BLACK MARKET] family=%s rank=%s count=%s",
+				family, rank, sections and #sections or 0)
+		end
+	end
+end
+
+function on_game_start()
+	rebuild_catalog()
+end

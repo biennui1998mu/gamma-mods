@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+    <!-- Ammo_Check Messages -->
+    <string id="st_ac_overfull">
+        <text>Overfilled</text>
+    </string>
+    <string id="st_ac_plus1">
+        <text>Full + 1</text>
+    </string>
+    <string id="st_ac_oitc">
+        <text>1 in the chamber</text>
+    </string>
+    <string id="st_ac_empty_mag_oitc">
+        <text>Empty magazine + 1 in the chamber</text>
+    </string>
+    <string id="st_ac_no_mag_oitc">
+        <text>No magazine + 1 in the chamber</text>
+    </string>
+    <string id="st_ac_empty_mag_prefix">
+        <text>Empty magazine</text>
+    </string>
+    <string id="st_ac_no_mag_prefix">
+        <text>No magazine</text>
+    </string>
+    <string id="st_ac_just_one">
+        <text>Just one</text>
+    </string>
+    <string id="st_ac_full">
+        <text>Full</text>
+    </string>
+    <string id="st_ac_approx">
+        <text>Approx.</text>
+    </string>
+    <string id="st_ac_chamber">
+        <text>Chamber</text>
+    </string>
+    <string id="st_ac_nearly_full">
+        <text>Nearly Full</text>
+    </string>
+    <string id="st_ac_more_half">
+        <text>More than Half</text>
+    </string>
+    <string id="st_ac_about_half">
+        <text>About Half</text>
+    </string>
+    <string id="st_ac_nearly_empty">
+        <text>Nearly empty</text>
+    </string>
+    <string id="st_ac_less_half">
+        <text>Less Than Half</text>
+    </string>
+    <string id="st_ac_near_empty">
+        <text>Nearly Empty</text>
+    </string>
+    <string id="st_ac_empty">
+        <text>Empty</text>
+    </string>
+    <string id="st_ac_jammed">
+        <text>Jammed Weapon</text>
+    </string>
+    <string id="st_ac_noMag">
+        <text>No magazine</text>
+    </string>
+    <string id="st_ac_grenade">
+        <text>Grenade loaded</text>
+    </string>
+    <string id="st_ac_no_grenade">
+        <text>No grenade</text>
+    </string>
+    <string id="st_ac_loaded">
+        <text>Loaded</text>
+    </string>
+    <string id="st_ac_noAmmo">
+        <text>This doesn't take ammo!</text>
+    </string>
+    <string id="st_ac_ammoLeft">
+        <text>left</text>
+    </string>
+    <string id="st_ac_magsredux_update">
+        <text>You are using an older version of MagsRedux. Update to Github version for best experience.</text>
+    </string>
+
+    <!-- MCM Menu Header -->
+    <string id="ui_mcm_menu_rax_ammo_check">
+        <text>Ammo Check</text>
+    </string>
+    <string id="ui_mm_title_rax_ammo_check">
+        <text>Ammo Check</text>
+    </string>
+
+    <!-- Section Titles -->
+    <string id="ui_mcm_rax_ammo_check_title_display">
+        <text>Display Settings</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_hud">
+        <text>HUD Settings</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_hud_behavior">
+        <text>HUD / Behavior</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_behavior">
+        <text>Behavior Settings</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_anim">
+        <text>Animation Settings</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_keys">
+        <text>Keybind Settings</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_title_debug">
+        <text>Debug Settings</text>
+    </string>
+
+    <!-- Display Settings -->
+    <string id="ui_mcm_rax_ammo_check_display_show_message">
+        <text>Show Ammo Message</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_message_desc">
+        <text>Display the ammo status text after checking. Turn OFF to play only the animation with no on-screen message.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_hide_msg_on_inspect">
+        <text>Hide Message Only on Inspect Animation</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_hide_msg_on_inspect_desc">
+        <text>When ON, the ammo message is hidden ONLY for weapons that play a proper inspect animation (anm_ammo_check). Weapons that fall back to fake reload, bolt cycle, lower weapon, or hide/show still display the message. Requires "Show Ammo Message" to be ON.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_usecolor">
+        <text>Colored Messages</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_usecolor_desc">
+        <text>Enable color-coded messages based on ammo level (red = low, white = full).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_ammo_type">
+        <text>Colored Ammo Type/Tag</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_ammo_type_desc">
+        <text>Also color the ammo type name and tag by the ammo's own color (AP, HP, FMJ, etc). With this off, the ammo type/tag stays white everywhere while the level message keeps its color. Needs Colored Messages enabled.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_intensity">
+        <text>Color Intensity</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_color_intensity_desc">
+        <text>Adjust the brightness of colored messages. Lower values produce dimmer colors.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_display_mode">
+        <text>Display Mode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_display_mode_desc">
+        <text>Choose how ammo count is displayed: text description, numeric count, both, or Tarkov-like (a rough "Approx. N" rounded to the nearest 5, or "Full"/"Empty").</text>
+    </string>
+    <!-- Display Mode List Options (no ui_mcm_ prefix for list values) -->
+    <string id="rax_ammo_check_display_display_mode_lst_dm_text">
+        <text>Text Only</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_numeric">
+        <text>Numeric Only</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_both">
+        <text>Text + Numeric</text>
+    </string>
+    <string id="rax_ammo_check_display_display_mode_lst_dm_tarkov">
+        <text>Tarkov-like (approx.)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_minimalist_bar">
+        <text>Minimalist Bar Display</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_minimalist_bar_desc">
+        <text>Replace the ammo message with a minimalist 6-segment block bar (filled blocks for remaining ammo) instead of text or numbers. Handles "1 in the chamber" (+), empty/no magazine (X______), jammed (X) and grenade (o) too. Overrides Display Mode. Colored Messages still tints the bar by ammo level.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_custom_render">
+        <text>Custom Text Render</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_custom_render_desc">
+        <text>Draw the ammo message as a styled HUD overlay (selectable font, size and screen position, with a drop shadow) instead of the default top-left pickup line. Works with Colored Messages, Display Mode, Minimalist Bar, ammo type/tag and the second highlight line.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_family">
+        <text>Render Font</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_family_desc">
+        <text>Font family used by Custom Text Render.</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_graffiti">
+        <text>Graffiti</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_letterica">
+        <text>Letterica</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_system">
+        <text>System</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_family_lst_ff_letterica_pure">
+        <text>Letterica (Pure)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_size">
+        <text>Render Font Size</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_font_size_desc">
+        <text>Font size used by Custom Text Render.</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_small">
+        <text>Small</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_medium">
+        <text>Medium</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_large">
+        <text>Large</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_large_plus">
+        <text>Large+</text>
+    </string>
+    <string id="rax_ammo_check_display_render_font_size_lst_fs_xlarge">
+        <text>Extra Large</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_position">
+        <text>Render Position</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_position_desc">
+        <text>Where the Custom Text Render message appears on screen.</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_tl">
+        <text>Top Left</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_tr">
+        <text>Top Right</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_center">
+        <text>Center</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_bottom">
+        <text>Bottom Center</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_br">
+        <text>Bottom Right</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_bl">
+        <text>Bottom Left</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_left">
+        <text>Near Cursor - Left</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_top">
+        <text>Near Cursor - Top</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_right">
+        <text>Near Cursor - Right</text>
+    </string>
+    <string id="rax_ammo_check_display_render_position_lst_rp_cursor_bottom">
+        <text>Near Cursor - Bottom</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_cursor_gap">
+        <text>Cursor Distance</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_render_cursor_gap_desc">
+        <text>Distance (pixels) from the crosshair to the message, for the "Near Cursor" render positions. No effect on the other positions.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_type">
+        <text>Show Ammo Type</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_type_desc">
+        <text>Display the ammo type name in the message (e.g. "9x19 BP", "5.45x39 PS").</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_tag">
+        <text>Show Ammo Tag</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_ammo_tag_desc">
+        <text>Append ammo classification tag to the message (e.g. (AP), (HP), (FMJ), (SL), (BK)).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_ammo">
+        <text>Show Chamber Ammo Type</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_ammo_desc">
+        <text>On the "1 in the chamber" messages (only a chambered round left, no or empty magazine), also show what that chambered round is. Needs Magazines Redux with "keep round in chamber" (retain round) enabled.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_mismatch">
+        <text>Show Mismatched Chamber Round</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_show_chamber_mismatch_desc">
+        <text>When the chambered round is a different ammo type than the magazine top, show both inline at any fill level as "&lt;level&gt; (mag) + 1 (chamber)", e.g. "Full (9x18 FMJ) + 1 (9x18 AP)" or "About Half (9x18 FMJ) + 1 (9x18 AP)". In Tarkov-like display mode the chamber part shows only its tag, e.g. "About Half (9x18 FMJ) + 1 (AP)". When both match, the normal message is shown. Needs Magazines Redux with "keep round in chamber" (retain round) enabled.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_highlight_ammo_mode">
+        <text>Ammo Type Highlight</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_highlight_ammo_mode_desc">
+        <text>Color the message based on ammo type. None: use ammo level color. Whole message: color entire line by ammo type. Separate lines: show ammo tag on second line with its color. Combined: keep the ammo-level color on the main text/bar AND color the ammo type/tag (inline with Custom Text Render; on a second line otherwise).</text>
+    </string>
+    <!-- Highlight Ammo Mode List Options (no ui_mcm_ prefix for list values) -->
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_none">
+        <text>None</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_whole">
+        <text>Whole Message</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_separate">
+        <text>Separate Lines</text>
+    </string>
+    <string id="rax_ammo_check_display_highlight_ammo_mode_lst_ham_combined">
+        <text>Combined</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_msg_duration">
+        <text>Message Duration</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_display_msg_duration_desc">
+        <text>How long the ammo status message stays on screen (in seconds).</text>
+    </string>
+
+    <!-- HUD Settings -->
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hidecounter">
+        <text>Hide Ammo Counter</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hidecounter_desc">
+        <text>Hide the default HUD ammo counter for a more immersive experience.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hideicon">
+        <text>Hide Ammo Icon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hideicon_desc">
+        <text>Hide the ammo type icon from the HUD.</text>
+    </string>
+
+    <!-- Behavior Settings -->
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_check_grenade_mode">
+        <text>Check in Grenade Mode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_check_grenade_mode_desc">
+        <text>Allow ammo checking while the weapon is in grenade launcher mode.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_auto_check_reload">
+        <text>Auto-Check After Reload</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_auto_check_reload_desc">
+        <text>Automatically display ammo status after completing a reload.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_wpo_mode">
+        <text>Non-Jammed Weapon Behavior</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_wpo_mode_desc">
+        <text>How this mod handles a non-jammed weapon together with Weapon Parts Overhaul. "No Inspect on Unjam": pressing the unjam control on a non-jammed weapon only reports its status (functional / missing parts), with no bored inspect animation and no free no-jam shot (the free shot is re-granted instead by inspect and ammo-check animations). "Inspect Non-Jammed Weapon on Reload": pressing Reload when it would do nothing (magazine full, or nothing to load) plays a look-over inspect and grants the free no-jam shot, instead of nothing. A genuinely jammed weapon always unjams normally. Requires Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="rax_ammo_check_hud_behavior_wpo_mode_lst_wpo_no_inspect">
+        <text>No Inspect on Unjam (Non-Jammed)</text>
+    </string>
+    <string id="rax_ammo_check_hud_behavior_wpo_mode_lst_wpo_inspect_reload">
+        <text>Inspect Non-Jammed Weapon on Reload</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_no_jam_after_check">
+        <text>Free No-Jam Shot After Ammo Check</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_no_jam_after_check_desc">
+        <text>When ON, performing one of this mod's ammo-check animations grants the same free no-jam shot Weapon Parts Overhaul normally gives for inspecting a weapon (a physical ammo check counts as handling the gun). Inspect animations from One-Key and Fire Mode also grant it whenever the behavior above is set to "No Inspect on Unjam". Only applies when an animation actually plays (animations enabled, weapon not busy). Requires Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+
+    <!-- Animation Settings -->
+    <string id="ui_mcm_rax_ammo_check_animation_enable_animations">
+        <text>Enable Animations</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_enable_animations_desc">
+        <text>Master switch for all animations. When OFF, only the text message will be displayed (no weapon animations).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_anim_mode">
+        <text>Alternative Mag Inspect Animation</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_anim_mode_desc">
+        <text>Animation for weapons WITHOUT proper mag inspect animation. Default: hide/show weapon. Lower Weapon: lower weapon briefly. Fake Reload: play reload animation for magazine weapons, special animations for internal magazine weapons.</text>
+    </string>
+    <!-- Animation Mode List Options -->
+    <string id="rax_ammo_check_animation_anim_mode_lst_anim_mode_default">
+        <text>Default (Hide/Show)</text>
+    </string>
+    <string id="rax_ammo_check_animation_anim_mode_lst_anim_mode_lower">
+        <text>Lower Weapon</text>
+    </string>
+    <string id="rax_ammo_check_animation_anim_mode_lst_anim_mode_fake_reload">
+        <text>Fake Reload</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_grenade_anim_mode">
+        <text>Grenade Mode Check Animation</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_grenade_anim_mode_desc">
+        <text>Animation used when checking ammo while in grenade-launcher mode. Default is Lower Weapon, because the normal path plays the grenade-load animation, which is confusing. Needs "Check In Grenade Mode" enabled.</text>
+    </string>
+    <string id="rax_ammo_check_animation_grenade_anim_mode_lst_gren_lower">
+        <text>Lower Weapon</text>
+    </string>
+    <string id="rax_ammo_check_animation_grenade_anim_mode_lst_gren_hide_show">
+        <text>Hide/Show</text>
+    </string>
+    <string id="rax_ammo_check_animation_grenade_anim_mode_lst_gren_message">
+        <text>Message Only</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_no_magazine_fallback">
+        <text>No Magazine Fallback</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_no_magazine_fallback_desc">
+        <text>Animation when NO magazine is loaded (MagsRedux detachable mag weapons only). Hide/Show: switch weapon. Shake/Lower: a short weapon shake (or a lower on weapons without an inspect animation). None: just show message.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_fallback">
+        <text>Internal Mag Fallback</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_fallback_desc">
+        <text>Fallback animation for internal magazine weapons (shotguns, revolvers, etc.) not in special lists when using Fake Reload mode.</text>
+    </string>
+    <string id="rax_ammo_check_animation_no_magazine_fallback_lst_fallback_hide_show">
+        <text>Hide/Show Weapon</text>
+    </string>
+    <string id="rax_ammo_check_animation_no_magazine_fallback_lst_fallback_lower">
+        <text>Shake/Lower Weapon</text>
+    </string>
+    <string id="rax_ammo_check_animation_no_magazine_fallback_lst_fallback_none">
+        <text>None (Message Only)</text>
+    </string>
+    <string id="rax_ammo_check_animation_fake_reload_fallback_lst_fallback_hide_show">
+        <text>Hide/Show Weapon</text>
+    </string>
+    <string id="rax_ammo_check_animation_fake_reload_fallback_lst_fallback_lower">
+        <text>Lower Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_empty_mag_fallback">
+        <text>Empty Magazine Fallback</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_empty_mag_fallback_desc">
+        <text>Animation to play when checking ammo with an empty magazine inserted. "Reload Animation" plays the full reload animation without actually loading ammo. "Animate" tries anm_bore/anm_idle. "Shake/Lower Weapon" gives a short weapon shake (or a lower on weapons without an inspect animation), same as the No-Magazine option.</text>
+    </string>
+    <string id="rax_ammo_check_animation_empty_mag_fallback_lst_empty_mag_reload_anim">
+        <text>Reload Animation</text>
+    </string>
+    <string id="rax_ammo_check_animation_empty_mag_fallback_lst_empty_mag_animate">
+        <text>Animate (anm_bore/idle)</text>
+    </string>
+    <string id="rax_ammo_check_animation_empty_mag_fallback_lst_empty_mag_lower">
+        <text>Shake/Lower Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_treat_one_chamber_as_non_empty">
+        <text>Treat 1 in a Chamber as Non-Empty Mag</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_treat_one_chamber_as_non_empty_desc">
+        <text>By default (OFF), a weapon with only 1 round left (just the chambered round, magazine itself empty) plays anm_ammo_check_empty - the magazine is empty after all. Enable this to revert to the engine default: anm_ammo_check (full inspect) still plays because total ammo > 0. Only affects weapons that define anm_ammo_check_empty in their HUD config.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_cycle">
+        <text>Bolt-Action: Cycle Bolt</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_cycle_desc">
+        <text>For INTERNAL-mag bolt-action rifles (Kar98, Mosin, etc.) play bolt open/close animation instead of fallback. Does not affect external-mag variants (see option below).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_force_bolt_cycle_external_mag">
+        <text>Force Bolt Cycle for External-Mag Rifles</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_force_bolt_cycle_external_mag_desc">
+        <text>By default, bolt-action rifles with detachable magazines (L96A1, Remington 700, K98 Mauser Kit, etc.) play fake reload (anm_reload). Enable this to force them to play the explicit bolt cycle animation (anm_open/anm_close) instead. Useful if you prefer consistent bolt-cycling for all bolt-action rifles regardless of magazine type.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_eject">
+        <text>Bolt-Action: Eject Round</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_bolt_eject_desc">
+        <text>Just like in real life. When cycling the bolt, eject one round from the magazine (adds to inventory). Requires "Cycle Bolt" to be enabled. Not all bolt-action rifles supported.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_rack">
+        <text>Pump-Action: Rack Slide</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_rack_desc">
+        <text>For pump-action shotguns (Remington 870, etc.) play pump open/close animation instead of fallback.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_eject">
+        <text>Pump-Action: Eject Shell</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_pump_eject_desc">
+        <text>Just like in real life. When racking the slide, eject one shell from the magazine (adds to inventory). Requires "Rack Slide" to be enabled. Not all pump-action shotguns supported.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_ignore_list">
+        <text>Fake Reload Ignore Some Weapons</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_fake_reload_ignore_list_desc">
+        <text>Use blacklist to skip fake reload animations for weapons with non-immersive or broken animations. Affected weapons will use the fallback animation instead. Edit ammo_check_weapons.script to customize the list.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_busy_hands_delay">
+        <text>Message Delay</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_busy_hands_delay_desc">
+        <text>Delay before showing the message (in seconds).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_block_reload_during_check">
+        <text>Block Reload During Check</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_animation_block_reload_during_check_desc">
+        <text>Prevent the reload key from interrupting the ammo check animation while it plays. Turn OFF to allow cancelling the check by reloading.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_check">
+        <text>Depth of Field During Check</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_check_desc">
+        <text>Blur the background and focus the weapon while a check animation plays, then ease back when it ends. Uses the Screen Space Shaders weapon depth-of-field and its configured blur amount; does nothing if Screen Space Shaders is not installed.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_inspect">
+        <text>Depth of Field During Inspect</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_dof_on_inspect_desc">
+        <text>Same as above but only for the pure cosmetic Inspect Weapon action (the look-over animation, no ammo readout) bound through One-Key or Fire Mode Check. Independent of Depth of Field During Check. Uses the Screen Space Shaders weapon depth-of-field; does nothing if Screen Space Shaders is not installed.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_reload_warn">
+        <text>Ammo Check key cannot be the Reload key - cleared. Use One-Key Weapon Controls for reload-triggered checks.</text>
+    </string>
+
+    <!-- Keybind Settings -->
+    <string id="ui_mcm_rax_ammo_check_keybind_keybind">
+        <text>Ammo Check Key</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_keybind_desc">
+        <text>Key to press for checking ammo. Can be combined with modifier keys. It cannot be the Reload key: that would fire a check on every reload and the animations would fight. To check ammo from the reload key, enable One-Key Weapon Controls instead.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_update_mcm">
+        <text>Update MCM to change keybind here. Key defaults to T.</text>
+    </string>
+
+    <!-- Debug Settings -->
+    <string id="ui_mcm_rax_ammo_check_debug_debug_mode">
+        <text>Debug Mode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_debug_mode_desc">
+        <text>Enable debug mode for animation testing. When ON: Numpad 0-9 tests weapon states, Numpad * lists weapon animations. Use to discover which state triggers bolt cycling.</text>
+    </string>
+
+    <!-- ### One Key Weapon Controls (optional feature) -->
+    <string id="ui_mcm_menu_rax_ammo_check_onekey">
+        <text>Ammo Check - One Key</text>
+    </string>
+    <string id="ui_mm_title_rax_ammo_check_fastreload">
+        <text>Fast Reload</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_desc">
+        <text>Hold a modifier and press Reload for a faster reload that DROPS the old magazine on the ground instead of keeping it (a tactical speed reload).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_mags_note">
+        <text>Requires the Magazines mod (ATHI's Mags Reloaded) AND Dynamic Reload Speeds. Dynamic Reload Speeds drives the sped-up animation and keeps the reload sound in sync; without it Fast Reload does nothing.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_enable">
+        <text>Enable Fast Reload</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_enable_desc">
+        <text>Master switch for the fast reload shortcut. OFF by default. Stands down while One-Key Weapon Controls is enabled (it owns the Reload key).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_modifier">
+        <text>Fast Reload Modifier</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_modifier_desc">
+        <text>Hold this modifier together with the Reload key to do a fast reload. A plain Reload (no modifier) stays normal.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_speed_mult">
+        <text>Reload Speed</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_speed_mult_desc">
+        <text>Animation speed multiplier for the fast reload (1.25 = 25% faster). Kept modest because the reload sound is not sped up with it.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_max_combined_speed">
+        <text>Max Speed With Fast Mag</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_max_combined_speed_desc">
+        <text>When loading a Mags Madness "fast mag" (it already speeds the reload by its own amount, up to about 35%), the fast reload boost above is throttled so the COMBINED reload speed does not exceed this multiplier (1.5 = at most 50% faster total). Our boost is never reduced below the fast mag's own speed; if this value is lower than the fast mag's multiplier, the fast reload simply adds nothing. No effect on normal mags.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_keep_last_mag">
+        <text>Keep Last Magazine</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_keep_last_mag_desc">
+        <text>Block the fast reload when you have no other magazine equipped, so you never throw away your only one. With this off, a fast reload with no spare will still drop the loaded mag. A normal reload is unaffected.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_direction">
+        <text>Throw Direction</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_direction_desc">
+        <text>Which way the dropped magazine is tossed, relative to where you are facing. "Drop" disables the toss (mag just falls at your feet).</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_drop">
+        <text>Drop (no throw)</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_forward">
+        <text>Forward</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_right">
+        <text>Right</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_left">
+        <text>Left</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_back">
+        <text>Backward</text>
+    </string>
+    <string id="rax_ammo_check_fastreload_throw_direction_lst_td_down">
+        <text>Down</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_force">
+        <text>Throw Force</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_throw_force_desc">
+        <text>How hard the magazine is thrown (0 = plain drop, 100 = strong toss). Has no effect when Throw Direction is set to Drop.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_enable">
+        <text>Slow Down Normal Reloads</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_enable_desc">
+        <text>Opposite of Fast Reload: makes every normal (non-fast) reload animation slower. Fast reloads are unaffected. Off by default.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_pct">
+        <text>Reload Slowdown</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_fastreload_slowdown_pct_desc">
+        <text>How much slower a normal reload plays, in percent (0 = no change, 25 = 25% slower). Needs "Slow Down Normal Reloads" enabled. Recommended maximum is 10-15%: going further desyncs the animation from the reload sound, which keeps playing at its original speed.</text>
+    </string>
+    <string id="ui_mm_title_rax_ammo_check_onekey">
+        <text>One Key Weapon Controls</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_desc">
+        <text>Multiplex a single key into several weapon actions: tap to reload, tap + modifier to unjam, double-tap to switch ammo type, hold to check ammo. Magazine actions use ATHI's Mags Reloaded when installed, otherwise they fall back to the engine reload.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_enable">
+        <text>Enable One Key Controls</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_enable_desc">
+        <text>Master switch for this feature. OFF by default so the Reload key behaves normally. Turn ON to route reload, unjam, ammo switch and ammo check through one key.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_key_reload">
+        <text>Action Key</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_key_reload_desc">
+        <text>The key that drives all One Key actions. It may be the same key as your vanilla Reload control (R by default): One Key then takes that key over automatically and performs the reload itself, so nothing double-fires. Any other key works too and leaves your vanilla Reload control untouched.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_reload_key_unjams">
+        <text>Tap Unjams a Jammed Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_reload_key_unjams_desc">
+        <text>When ON, a plain tap on a jammed weapon unjams it instead of reloading (no modifier needed). When the weapon is not jammed the tap reloads as usual. Requires Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_focuses_pda">
+        <text>Action Key Raises/Lowers PDA</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_focuses_pda_desc">
+        <text>When ON, pressing the Action Key while the PDA is in hand raises or lowers the PDA, so the same key toggles the device.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_tap_behavior">
+        <text>Tap Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_tap_behavior_desc">
+        <text>What a single tap does. Holding the modifier and tapping always unjams (and takes priority over this). Situational: ammo wheel when 3+ types are available, swap to next when exactly 2, reload when fewer. Next Ammo Type: cycle to the next available type. Ammo Wheel: always open the wheel. Reload: just reload. Fast Reload: speed reload that drops the old mag. Ammo Check: play the inspect/check. Inspect Weapon: play the same animation but show no ammo readout.</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_reload">
+        <text>Reload</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_fast_reload">
+        <text>Fast Reload (drop old mag)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_next">
+        <text>Next Ammo Type</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_wheel">
+        <text>Ammo Wheel</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_check">
+        <text>Ammo Check</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="rax_ammo_check_onekey_tap_behavior_lst_tp_situational">
+        <text>Situational</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_behavior">
+        <text>Double-Tap Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_behavior_desc">
+        <text>What a double-tap does. Situational: ammo wheel when 3+ types are available, swap to next when exactly 2, reload when fewer. Next Ammo Type: cycle to the next available type. Ammo Wheel: always open the wheel. Reload: just reload. Ammo Check: play the inspect/check. Inspect Weapon: play the same animation but show no ammo readout.</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_reload">
+        <text>Reload</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_fast_reload">
+        <text>Fast Reload (drop old mag)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_next">
+        <text>Next Ammo Type</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_wheel">
+        <text>Ammo Wheel</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_check">
+        <text>Ammo Check</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="rax_ammo_check_onekey_doubletap_behavior_lst_dt_situational">
+        <text>Situational</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_behavior">
+        <text>Hold Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_behavior_desc">
+        <text>What holding the key does. Ammo Check: play the inspect/check. Inspect Weapon: play the same animation but show no ammo readout. Reload: just reload. Fast Reload: speed reload that drops the old mag. Next Ammo Type: cycle to the next type. Ammo Wheel: open the wheel. Situational: wheel/next/reload by how many types are available. None: holding does nothing, the press still runs the tap action on release.</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_reload">
+        <text>Reload</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_fast_reload">
+        <text>Fast Reload (drop old mag)</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_next">
+        <text>Next Ammo Type</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_wheel">
+        <text>Ammo Wheel</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_check">
+        <text>Ammo Check</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="rax_ammo_check_onekey_hold_behavior_lst_ho_situational">
+        <text>Situational</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_ms">
+        <text>Hold Time (ms)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_hold_ms_desc">
+        <text>How long to hold the key before it triggers the ammo check instead of a reload. Lower feels snappier; too low may fire a check on a slightly long tap. Default 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_ms">
+        <text>Double-Tap Window (ms)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_doubletap_ms_desc">
+        <text>Time window for a second tap to count as a double-tap. Also how long a single tap-reload waits before firing, so a quick second tap can convert it to the ammo-type switch. Lower makes reload snappier but shrinks the double-tap window. Default 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_busy_instant_tap">
+        <text>Instant Action While Animating (Legacy)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_busy_instant_tap_desc">
+        <text>Replicates the original OneKey Weapon Controls behavior: while the weapon is mid-animation (aiming in or out, firing, drawing), pressing the key fires the Tap action immediately at key-down instead of waiting to tell a tap from a hold or double-tap. Snappiest possible reload during animations, but Hold and Double-Tap are unavailable until the weapon settles. Off keeps tap, double-tap and hold working the same in any weapon state.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_update_mcm">
+        <text>Update MCM to 1.6.0 or newer to rebind the action key here. Key defaults to R.</text>
+    </string>
+
+    <!-- ### Fire Mode Controls -->
+    <string id="ui_mcm_rax_ammo_check_title_firemode">
+        <text>Fire Mode Controls</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_desc">
+        <text>One key for fire-mode control. Tap, double-tap and hold are each configurable from the same actions: Switch (next mode, modifier reverses to previous), Check (show the current mode), Inspect (look the weapon over), or None. Defaults: tap switches, hold shows the mode. Uses its own key (default X), separate from reload.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_enable">
+        <text>Enable Fire Mode Key</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_enable_desc">
+        <text>Master switch for the fire mode key. OFF by default.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_key">
+        <text>Fire Mode Key</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_key_desc">
+        <text>Key that cycles the fire mode. Tap to go to the next mode, modifier + tap for the previous, hold to show the current mode.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hide_hud">
+        <text>Hide Vanilla Fire Mode HUD</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hud_behavior_hide_hud_desc">
+        <text>Hide the default on-screen fire mode indicator, so only this mod's message shows the mode. Needs the One-Key Fire Mode feature for the message.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_color_text">
+        <text>Color Fire Mode Text</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_color_text_desc">
+        <text>Tint the on-screen fire mode text by mode: green for single, amber for burst, red for full-auto. Uses the custom text rendering when that is enabled. OFF shows plain white text. Tints the Text and None styles, and the appended letter in the Dots styles; the dots themselves stay white. In the Ready or Not styles it switches the selector graphic between red (ON) and white (OFF).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_display_style">
+        <text>Fire Mode Display Style</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_display_style_desc">
+        <text>How to show the fire mode. Text: word labels. None: nothing (pair with Display Fire Mode Letter to show just the letter). Dots: four dots, white for active and dark for empty (single 1, burst N, full-auto 4). Dots alt.: only the white active dots, no padding. Custom Texture: a fire-selector graphic chosen in the Fire Mode Texture option below. The two-tone dark dots need Custom Text Rendering; without it empty dots show as 'o'.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_text">
+        <text>Text</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_none">
+        <text>None</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_dots">
+        <text>Dots</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_dots_alt">
+        <text>Dots alt.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_display_style_lst_ds_custom">
+        <text>Custom Texture</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_texture">
+        <text>Fire Mode Texture</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_texture_desc">
+        <text>Which selector graphic the Custom Texture display style draws. Ready or Not: a fire-selector with baked mode text. Ready or Not (no text): the same graphic without the text. Color ON draws it red, OFF white. BWais's Firemode: uses the fire-selector atlas by BWais (bundled, no separate mod needed) and is tinted by the Hue/Opacity options. The selector body (with or without a burst position) is derived from the weapon's own fire modes, so it works for any weapon. Only used when Display Style is set to Custom Texture.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_texture_lst_tx_ron_text">
+        <text>Ready or Not</text>
+    </string>
+    <string id="rax_ammo_check_firemode_texture_lst_tx_ron_notext">
+        <text>Ready or Not (no text)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_texture_lst_tx_bwais">
+        <text>BWais's Firemode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_position">
+        <text>Display Position</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_position_desc">
+        <text>Where the fire mode shows. Default: follow the AmmoCheck message position (Display settings). Screen Bottom: pin to the very bottom edge, below the bottom-center. Applies to all styles including Ready or Not. The text and dots styles only move when Custom Text Rendering is on; the plain message line always sits at the bottom.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_position_lst_pos_default">
+        <text>Default</text>
+    </string>
+    <string id="rax_ammo_check_firemode_position_lst_pos_bottom">
+        <text>Screen Bottom</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_show_letter">
+        <text>Display Fire Mode Letter</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_show_letter_desc">
+        <text>Append the mode letter to the message: [S] single, [B] burst, [A] auto. Works in the text, none and dots styles. With the None style it is the only thing shown.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_tap_action">
+        <text>Tap Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_tap_action_desc">
+        <text>What a single tap does. Switch: cycle to the next fire mode (hold the Previous Mode Modifier to go backwards). Set Single: jump straight to single fire. Set Auto (or Burst): jump to full-auto, or burst if the weapon has no auto, otherwise leave it. Check: show the current fire mode on screen. Inspect: play a weapon look-over animation. None: nothing.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_switch">
+        <text>Switch Fire Mode (next/prev)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_single">
+        <text>Set Single</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_auto">
+        <text>Set Auto (or Burst)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_check">
+        <text>Fire Mode Check</text>
+    </string>
+    <string id="rax_ammo_check_firemode_tap_action_lst_fa_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_action">
+        <text>Double-Tap Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_action_desc">
+        <text>What a double-tap does. Switch: cycle to the next fire mode (modifier reverses). Set Single: jump to single fire. Set Auto (or Burst): jump to full-auto, or burst if no auto, otherwise leave it. Check: show the current fire mode. Inspect: play a weapon look-over animation. None: double-tap does nothing, so the tap action fires immediately with no wait.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_switch">
+        <text>Switch Fire Mode (next/prev)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_single">
+        <text>Set Single</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_auto">
+        <text>Set Auto (or Burst)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_check">
+        <text>Fire Mode Check</text>
+    </string>
+    <string id="rax_ammo_check_firemode_doubletap_action_lst_fa_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_action">
+        <text>Hold Action</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_action_desc">
+        <text>What holding the key does. Check: show the current fire mode. Switch: cycle to the next fire mode (modifier reverses). Set Single: jump to single fire. Set Auto (or Burst): jump to full-auto, or burst if no auto, otherwise leave it. Inspect: play a weapon look-over animation. None: holding does nothing, the press runs the tap action on release.</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_none">
+        <text>None (Disabled)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_switch">
+        <text>Switch Fire Mode (next/prev)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_single">
+        <text>Set Single</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_auto">
+        <text>Set Auto (or Burst)</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_check">
+        <text>Fire Mode Check</text>
+    </string>
+    <string id="rax_ammo_check_firemode_hold_action_lst_fa_inspect">
+        <text>Inspect Weapon</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_ms">
+        <text>Hold Time (ms)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_hold_ms_desc">
+        <text>How long to hold the key before the Hold Action fires instead of the tap action. Lower feels snappier; too low may trigger on a slightly long tap. Default 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_ms">
+        <text>Double-Tap Window (ms)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_doubletap_ms_desc">
+        <text>Time window for a second tap to count as a double-tap. Also how long a single tap waits before firing, so a quick second tap can convert it to the Double-Tap Action. Lower makes the tap snappier but shrinks the double-tap window. Default 200.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_opacity">
+        <text>Custom Texture Opacity</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_opacity_desc">
+        <text>Transparency of the selected fire mode texture. 255 is fully opaque, 0 is invisible. Only applies to the Custom Texture display style.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_hue">
+        <text>Custom Texture Hue Tint</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_hue_desc">
+        <text>Color tint for the selected fire mode texture. 0 leaves the texture's own color. 1-360 applies a hue. Use the no-text (white) variant for a clean tint; the red texture fights a colored tint. Only applies to the Custom Texture display style.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_y_offset">
+        <text>Custom Texture Y Offset</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_ron_y_offset_desc">
+        <text>Nudge the custom texture up or down. Negative moves it up, positive moves it down (pixels in the 1024x768 UI space). Use it to fine-tune the position, for example to push the graphic right to the screen bottom. Only applies to the Custom Texture display style.</text>
+    </string>
+    <string id="st_ac_fm_fullauto">
+        <text>Full-Auto</text>
+    </string>
+    <string id="st_ac_fm_single">
+        <text>Single</text>
+    </string>
+    <string id="st_ac_fm_burst">
+        <text>Burst</text>
+    </string>
+
+    <!-- modifier option labels -->
+    <string id="ui_mcm_rax_ammo_check_onekey_modifier_unjam">
+        <text>Unjam Modifier</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_modifier_unjam_desc">
+        <text>Hold this modifier and tap the One Key to unjam the weapon instead of reloading. Needs Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_force_wpo_inspect">
+        <text>Force WPO Weapon Inspect on Unjam Modifier</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_onekey_force_wpo_inspect_desc">
+        <text>When ON, holding the Unjam Modifier and tapping the One Key on a NON-jammed weapon forces a proper Weapon Parts Overhaul inspection (the bored inspect animation plus the free no-jam shot), even when the Non-Jammed Weapon Behavior is set to "No Inspect on Unjam". Only applies to the modifier press; a jammed weapon still unjams as usual. Needs Weapon Parts Overhaul (arti_jamming).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_modifier_prev">
+        <text>Previous Mode Modifier</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_firemode_modifier_prev_desc">
+        <text>Hold this modifier and tap the Fire Mode key to cycle to the PREVIOUS fire mode instead of the next.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_modifier">
+        <text>Ammo Check Modifier</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_modifier_desc">
+        <text>Optional modifier to hold together with the Ammo Check key. None means the key works on its own.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_mode">
+        <text>Activation Mode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_mode_desc">
+        <text>How the Ammo Check key activates: Press (single tap), Double-Tap, or Hold.</text>
+    </string>
+
+    <!-- Eject Chambered Round -->
+    <string id="ui_mm_title_rax_ammo_check_eject">
+        <text>Eject Chambered Round</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_desc">
+        <text>One key ejects the round currently in the chamber back into your inventory and chambers the next round from the magazine. Useful after switching magazines with 1 in chamber: eject the old round so the next shot comes from the new mag. Bolt-action and pump weapons play their bolt cycle animation.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_mags_note">
+        <text>Magazine-fed weapons need ATHI's Mags Reloaded with its "1 in chamber" option enabled. Weapons outside the magazine system (internal-mag bolt rifles like the Mosin) always eject directly.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_enable">
+        <text>Enable</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_enable_desc">
+        <text>Master toggle for the Eject Chambered Round feature.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_key">
+        <text>Eject Round Key</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_key_desc">
+        <text>Key that ejects the chambered round. Unbound by default. Do not put it on the Reload key.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_modifier">
+        <text>Modifier</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_modifier_desc">
+        <text>Optional modifier to hold together with the Eject Round key. None means the key works on its own.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_mode">
+        <text>Activation Mode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_mode_desc">
+        <text>How the Eject Round key activates: Press (single tap), Double-Tap, or Hold.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_camera_anim">
+        <text>Camera Motion on Other Weapons</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_camera_anim_desc">
+        <text>Weapons without a bolt cycle animation play the small camera motion from Camera Reanimation Project (when installed), plus a rack sound. Off means sound only.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_auto_eject">
+        <text>Auto Eject Mismatched Round After Reload</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_eject_auto_eject_desc">
+        <text>After a reload, if the round kept in the chamber differs from the next round in the new magazine (e.g. an old FMJ round in front of a fresh AP mag), the weapon automatically racks it out into your inventory so the next shot comes from the new mag. Tip: reloading with an empty chamber plays the full reload animation natively, so ejecting the round with the key before reloading gives the same result by hand.</text>
+    </string>
+
+    <!-- ### Floating Mag HUD -->
+    <string id="ui_mm_title_rax_ammo_check_maghud">
+        <text>Floating Mag HUD</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_req_note">
+        <text>Requires the "Immersive Ammo Check" mod installed. (Exception: "Use AmmoCheck Text and Colors" renders on its own and works without it.)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_desc">
+        <text>Sticks a small ammo readout to the weapon's magazine on screen during a mag-check animation, so you read the count off the gun instead of a corner message. Covers proper inspect and fake-reload weapons. With "Use AmmoCheck Text and Colors" OFF it drives the "Immersive Ammo Check" mod's own numeric readout + bar (that mod must be installed). With it ON it renders this mod's own styled text at the magazine and needs no other mod.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_enable">
+        <text>Enable Floating Mag HUD</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_enable_desc">
+        <text>Master switch for the floating magazine HUD. OFF by default. The default mode needs the "Immersive Ammo Check" mod; turn on "Use AmmoCheck Text and Colors" to run without it.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_use_our_text">
+        <text>Use AmmoCheck Text and Colors</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_use_our_text_desc">
+        <text>When ON, the floating HUD renders this mod's full status text at the magazine using the custom text renderer: your Display Mode, colors, ammo type/tag, all highlight modes (including two-tone and the mismatch line) and the chosen font/size/shadow. Works with or without the Immersive Ammo Check mod. When OFF, the other mod's own numeric readout + bar is shown (that mod required).</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_show_bar">
+        <text>Show Progress Bar (with AmmoCheck Text)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_show_bar_desc">
+        <text>When ON, draw a magazine fill bar under the floating readout, centered on the text. Only applies when "Use AmmoCheck Text and Colors" is ON (in the other mode the bar is already shown). Works with or without the Immersive Ammo Check mod.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_gray">
+        <text>Progress Bar Always Gray</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_gray_desc">
+        <text>When ON, the fill bar is always gray. When OFF, it shifts color by remaining ammo: gray when full, orange around half, red near empty.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_height">
+        <text>Progress Bar Height</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_height_desc">
+        <text>Thickness of the floating fill bar, in pixels.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_alpha">
+        <text>Progress Bar Opacity</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_alpha_desc">
+        <text>Opacity of the floating fill bar, in percent. Lower = more transparent.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_1line">
+        <text>Bar Y offset (1 line)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_1line_desc">
+        <text>Vertical offset of the bar when the readout is a single line. Lower = bar higher.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_2line">
+        <text>Bar Y offset (2 lines)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_maghud_bar_y_2line_desc">
+        <text>Vertical offset of the bar when the readout is two lines. Lower = bar higher.</text>
+    </string>
+
+    <!-- ### MCM section headers -->
+    <string id="ui_mcm_rax_ammo_check_hdr_message">
+        <text>Message</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_color">
+        <text>Color</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_content">
+        <text>Content</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_render">
+        <text>Custom Render</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_hud">
+        <text>HUD Elements</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_behavior">
+        <text>Behavior</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_wpo">
+        <text>WPO (Weapon Parts Overhaul)</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_mode">
+        <text>Mode</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_fallback">
+        <text>Fallbacks</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_fakereload">
+        <text>Fake Reload Mechanics</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_timing">
+        <text>Timing</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_controls">
+        <text>Controls</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_display">
+        <text>Display</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_texture">
+        <text>Custom Texture</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_speed">
+        <text>Controls &amp; Speed</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_throw">
+        <text>Mag Throw</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_hdr_trigger">
+        <text>Controls</text>
+    </string>
+
+    <!-- ### MCM notes -->
+    <string id="ui_mcm_rax_ammo_check_doubletap_delay_note">
+        <text>Enabling this adds a slight input delay, needed to tell a tap from a double-tap. For immediate actions, set the Double-Tap action to None: the Tap action then fires instantly.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_keybind_note">
+        <text>This keybind works alongside One Key Weapon Controls or on its own. Any combination is possible.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_bone_debug">
+        <text>Bone Tracking Debug Log</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_bone_debug_desc">
+        <text>Log the magazine bone the floating HUD anchors to, and its screen position, to the game log (xray_*.log) each check. Use it to find why the readout does not stick on a given weapon: lines tagged [AC-BONE] show the bone name found (or NO_BONE when the weapon has no recognized mag/round bone). Only applies to the "Use AmmoCheck Text and Colors" overlay. Leave OFF for normal play.</text>
+    </string>
+    <string id="ui_mcm_rax_ammo_check_debug_bone_dump_note">
+        <text>Press / (slash) while Debug Mode is ON to log every bone name of the weapon in hand. Lines are tagged [AC-BONE]. Use it to find a magazine or round bone for the Floating Mag HUD on weapons it does not stick to (revolvers, exotic mags), then set it as a per-weapon override.</text>
+    </string>
+</string_table>

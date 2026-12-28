@@ -1,0 +1,615 @@
+;==============================================================================	
+![wpn_sr2_m1]
+visual                           = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_world.ogf
+position                         = -0.021965, 0.066757, -0.412139
+silencer_x			             = 182
+silencer_y			             = 7
+rpm                              = 900
+		
+<scopes      	= eot, point_aimpro, compm4s, rakurs, pn23, leupold
+>scopes			= aim_acro, p1x42, pk6, hco, 1p87, monstrum, trihawk, vulcan, acog, specter, t12, echo1, c79, uh2, romeo8, bossxe, he510
+
+lewd_lens_hide_enabled       = true	
+lewd_lens_hide_bone          = lens
+lewd_lens_hide_delays        = 0.1,0
+lewd_lens_hide_aim_mode      = true, false, false
+
+use_alt_aim_hud							 = true
+laser_status                             = true
+
+![wpn_sr2_m1_hud]
+		anm_shots                    	= syn_sr2_fire_3dss, syn_sr2_fire_wpn
+
+        hands_orientation                = 0.346998, 0.470001, -0.177002
+        hands_orientation_16x9           = 0.346998, 0.470001, -0.177002
+        hands_position                   = 0.030625, -0.019358, 0.044167
+        hands_position_16x9              = 0.030625, -0.019358, 0.044167
+		
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.07276, 0.036322, -0.043497
+        aim_hud_offset_pos_16x9          = -0.07276, 0.036322, -0.043497
+        aim_hud_offset_rot               = 0.007051, 0.005778, -0.092037
+        aim_hud_offset_rot_16x9          = 0.007051, 0.005778, -0.092037
+
+        base_hud_offset_pos              = -0.027174, 0.006755, 0.002648
+        base_hud_offset_pos_16x9         = -0.027174, 0.006755, 0.002648
+        base_hud_offset_rot              = -0.012516, 1.5e-05, 0
+        base_hud_offset_rot_16x9         = -0.012516, 1.5e-05, 0
+		
+        lowered_hud_offset_pos           = 0.025753, -0.303563, 0.001036
+        lowered_hud_offset_pos_16x9      = 0.025753, -0.303563, 0.001036
+        lowered_hud_offset_rot           = -1.023096, 0.006295, 0.01
+        lowered_hud_offset_rot_16x9      = -1.023096, 0.006295, 0.01
+
+        shell_point                      = 0.022799, 0.011903, -0.077009
+		
+;---------------------------------------------------SIGHTS---------------------------------------------------
+![wpn_sr2_m1_ac10632]
+1icon_layer		        = ac10632_x
+1icon_layer_x   = 88
+1icon_layer_y   = -17
+
+![wpn_sr2_m1_ac10632_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.07308, 0.017781, -0.043497
+        aim_hud_offset_pos_16x9          = -0.07308, 0.017781, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.092037
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.092037
+		
+![wpn_sr2_m1_c-more]
+1icon_layer		= c-more_x		
+1icon_layer_x   = 85
+1icon_layer_y   = -16
+
+![wpn_sr2_m1_c-more_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072919, 0.018207, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072919, 0.018207, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_aim_low]
+1icon_layer		= aim_low_x
+1icon_layer_x   = 87
+1icon_layer_y   = -13
+
+![wpn_sr2_m1_aim_low_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072813, 0.027721, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072813, 0.027721, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_ekp8_18]
+1icon_layer		= ekp8_18_x		
+1icon_layer_x   = 83
+1icon_layer_y   = -9
+
+![wpn_sr2_m1_ekp8_18_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073025, 0.010823, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073025, 0.010823, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_d0cter]
+1icon_layer		= d0cter_x		
+1icon_layer_x   = 89
+1icon_layer_y   = -17
+
+![wpn_sr2_m1_d0cter_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072813, 0.02836, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072813, 0.02836, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_mepro]
+1icon_layer		= mepro_x	
+1icon_layer_x   = 89
+1icon_layer_y   = -12
+	
+![wpn_sr2_m1_mepro_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073078, 0.012669, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073078, 0.012669, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_0kp2]
+1icon_layer		= 0kp2_x	
+1icon_layer_x   = 84
+1icon_layer_y   = -11
+	
+![wpn_sr2_m1_0kp2_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.07142, 0.021615, -0.043497
+        aim_hud_offset_pos_16x9          = -0.07142, 0.021615, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_e0t2]
+1icon_layer		= e0t2_x
+1icon_layer_x   = 86
+1icon_layer_y   = -20
+	
+![wpn_sr2_m1_e0t2_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072813, 0.016432, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072813, 0.016432, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+		
+![wpn_sr2_m1_rmr]
+1icon_layer		= rmr_x		
+1icon_layer_x   = 85
+1icon_layer_y   = -13
+
+![wpn_sr2_m1_rmr_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072707, 0.026798, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072707, 0.026798, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_deltapoint]
+1icon_layer		= deltapoint_x	
+1icon_layer_x   = 86
+1icon_layer_y   = -12
+	
+![wpn_sr2_m1_deltapoint_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072972, 0.02339, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072972, 0.02339, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+		
+![wpn_sr2_m1_kemper]
+1icon_layer		= kemper_x
+1icon_layer_x   = 84
+1icon_layer_y   = -21
+	
+![wpn_sr2_m1_kemper_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073186, 0.013734, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073186, 0.013734, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+		
+![wpn_sr2_m1_aimpoint]
+1icon_layer		= aimpoint_x
+1icon_layer_x   = 86
+1icon_layer_y   = -23
+	
+![wpn_sr2_m1_aimpoint_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072866, 0.019698, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072866, 0.019698, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+
+![wpn_sr2_m1_kp_sr2]
+1icon_layer		= kp_sr2_x
+1icon_layer_x   = 86
+1icon_layer_y   = -11
+
+![wpn_sr2_m1_kp_sr2_hud]
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073026, 0.014799, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073026, 0.014799, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;--------------------------------------------------------------------------------------------
+[wpn_sr2_m1_aim_acro]:wpn_sr2_m1
+hud					= wpn_sr2_m1_aim_acro_hud
+
+1icon_layer     = aim_acro_x
+1icon_layer_x   = 90
+1icon_layer_y   = -27
+
+[wpn_sr2_m1_aim_acro_hud]:wpn_sr2_m1_hud
+item_visual                		= dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_aim_acro_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072919, 0.020053, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072919, 0.020053, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;--------------------------------------------------------------------------------------------
+[wpn_sr2_m1_p1x42]:wpn_sr2_m1
+hud					= wpn_sr2_m1_p1x42_hud
+
+1icon_layer     = p1x42_x
+1icon_layer_x   = 88
+1icon_layer_y   = -23
+
+[wpn_sr2_m1_p1x42_hud]:wpn_sr2_m1_hud
+item_visual                		= dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_p1x42_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073025, 0.017142, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073025, 0.017142, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;--------------------------------------------------------------------------------------------
+[wpn_sr2_m1_pk6]:wpn_sr2_m1
+hud					= wpn_sr2_m1_pk6_hud
+
+1icon_layer     = pk6_x
+1icon_layer_x   = 91
+1icon_layer_y   = -18
+
+[wpn_sr2_m1_pk6_hud]:wpn_sr2_m1_hud
+item_visual                		= dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_pk6_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073025, 0.023674, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073025, 0.023674, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;--------------------------------------------------------------------------------------------
+[wpn_sr2_m1_hco]:wpn_sr2_m1
+hud					= wpn_sr2_m1_hco_hud
+
+1icon_layer     = hco_x
+1icon_layer_x   = 91
+1icon_layer_y   = -27
+
+[wpn_sr2_m1_hco_hud]:wpn_sr2_m1_hud
+item_visual                		= dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_hco_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073184, 0.010681, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073184, 0.010681, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;--------------------------------------------------------------------------------------------
+[wpn_sr2_m1_1p87]:wpn_sr2_m1
+hud					= wpn_sr2_m1_1p87_hud
+
+1icon_layer     = 1p87_x
+1icon_layer_x   = 86
+1icon_layer_y   = -21
+
+[wpn_sr2_m1_1p87_hud]:wpn_sr2_m1_hud
+item_visual                		= dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_1p87_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072548, 0.006563, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072548, 0.006563, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;--------------------------------------------------------------------------------------------
+[wpn_sr2_m1_t12]:wpn_sr2_m1
+hud					= wpn_sr2_m1_t12_hud
+
+1icon_layer     = t12_x
+1icon_layer_x   = 86
+1icon_layer_y   = -18
+
+[wpn_sr2_m1_t12_hud]:wpn_sr2_m1_hud
+item_visual                		= dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_t12_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072867, 0.024669, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072867, 0.024669, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;---------------------------------------------------SCOPES---------------------------------------------------
+[wpn_sr2_m1_acog]:wpn_sr2_m1
+hud                     = wpn_sr2_m1_acog_hud
+
+1icon_layer		= acog_x
+1icon_layer_x   = 82
+1icon_layer_y   = -17
+
+scope_status            = 1
+scope_zoom_factor       = 60
+
+[wpn_sr2_m1_acog_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_acog_hud.ogf	
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073021, 0.015789, -0.086156
+        aim_hud_offset_pos_16x9          = -0.073021, 0.015789, -0.086156
+        aim_hud_offset_rot               = 0.005127, 0.006369, -0.096652
+        aim_hud_offset_rot_16x9          = 0.005127, 0.006369, -0.096652
+;--------------------------------------------------------------------------------------------		
+[wpn_sr2_m1_monstrum]:wpn_sr2_m1
+hud                     = wpn_sr2_m1_monstrum_hud
+
+1icon_layer		= monstrum_x
+1icon_layer_x   = 87
+1icon_layer_y   = -21
+
+scope_status            = 1
+scope_zoom_factor       = 60
+
+[wpn_sr2_m1_monstrum_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_monstrum_hud.ogf	
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072759, 0.020195, -0.090216
+        aim_hud_offset_pos_16x9          = -0.072759, 0.020195, -0.090216
+        aim_hud_offset_rot               = 0.007119, 0.00514, -0.096652
+        aim_hud_offset_rot_16x9          = 0.007119, 0.00514, -0.096652
+;--------------------------------------------------------------------------------------------		
+[wpn_sr2_m1_trihawk]:wpn_sr2_m1
+hud                     = wpn_sr2_m1_trihawk_hud
+
+1icon_layer		= trihawk_x
+1icon_layer_x   = 82
+1icon_layer_y   = -21
+
+scope_status            = 1
+scope_zoom_factor       = 30
+
+[wpn_sr2_m1_trihawk_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_trihawk_hud.ogf	
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072436, 0.009829, -0.077568
+        aim_hud_offset_pos_16x9          = -0.072436, 0.009829, -0.077568
+        aim_hud_offset_rot               = 0.005769, 0.00519, -0.096652
+        aim_hud_offset_rot_16x9          = 0.005769, 0.00519, -0.096652
+;--------------------------------------------------------------------------------------------		
+[wpn_sr2_m1_vulcan]:wpn_sr2_m1
+hud                     = wpn_sr2_m1_vulcan_hud
+
+1icon_layer		= vulcan_x
+1icon_layer_x   = 58
+1icon_layer_y   = -21
+
+        scope_status				= 1
+        scope_zoom_factor			= 35
+
+[wpn_sr2_m1_vulcan_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_vulcan_hud.ogf	
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072549, 0.008344, -0.060292
+        aim_hud_offset_pos_16x9          = -0.072549, 0.008344, -0.060292
+        aim_hud_offset_rot               = 0.004917, 0.005671, -0.096652
+        aim_hud_offset_rot_16x9          = 0.004917, 0.005671, -0.096652
+;--------------------------------------------------------------------------------
+[wpn_sr2_m1_specter]:wpn_sr2_m1
+        hud                         = wpn_sr2_m1_specter_hud
+
+1icon_layer		= specter_x
+1icon_layer_x   = 54
+1icon_layer_y   = -21
+
+		zoom_step_count				= 1        
+        scope_status				= 1
+        scope_zoom_factor			= 30
+        scope_dynamic_zoom			= on
+	
+[wpn_sr2_m1_specter_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_specter_hud.ogf	
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072597, 0.013162, -0.060341
+        aim_hud_offset_pos_16x9          = -0.072597, 0.013162, -0.060341
+        aim_hud_offset_rot               = 0.007541, 0.00605, -0.096652
+        aim_hud_offset_rot_16x9          = 0.007541, 0.00605, -0.096652
+;--------------------------------------------------------------------------------
+[wpn_sr2_m1_echo1]:wpn_sr2_m1
+        hud                         = wpn_sr2_m1_echo1_hud
+
+1icon_layer		= echo1_x
+1icon_layer_x   = 86
+1icon_layer_y   = -18
+
+		zoom_step_count				= 1        
+        scope_status				= 1
+        scope_zoom_factor			= 60
+        scope_dynamic_zoom			= on
+	
+[wpn_sr2_m1_echo1_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_echo1_hud.ogf	
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.07191, 0.007486, -0.061362
+        aim_hud_offset_pos_16x9          = -0.07191, 0.007486, -0.061362
+        aim_hud_offset_rot               = -0.001689, 0.000555, -0.096652
+        aim_hud_offset_rot_16x9          = -0.001689, 0.000555, -0.096652
+;--------------------------------------------------------------------------------
+[wpn_sr2_m1_c79]:wpn_sr2_m1
+        hud                         = wpn_sr2_m1_c79_hud
+
+1icon_layer	    = c79_x
+1icon_layer_x   = 85
+1icon_layer_y   = -16
+       
+        scope_status				= 1
+        scope_zoom_factor			= 35.3
+
+[wpn_sr2_m1_c79_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_c79_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072866, 0.013237, -0.060341
+        aim_hud_offset_pos_16x9          = -0.072866, 0.013237, -0.060341
+        aim_hud_offset_rot               = 0.005553, 0.005837, -0.096652
+        aim_hud_offset_rot_16x9          = 0.005553, 0.005837, -0.096652
+;------------------------------------------------------------------------------------------------
+
+;----------------------------------------NEW OPTICS----------------------------------------------	
+[wpn_sr2_m1_uh2]:wpn_sr2_m1
+hud                                      = wpn_sr2_m1_uh2_hud
+
+1icon_layer     = uh2_x
+1icon_layer_x   = 84
+1icon_layer_y   = -19
+
+ms_count                                 = 2
+
+[wpn_sr2_m1_uh2_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_uh1_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072919, 0.014444, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072919, 0.014444, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+;------------------------------------------------------------------------------------------------
+[wpn_sr2_m1_romeo8]:wpn_sr2_m1
+hud                                      = wpn_sr2_m1_romeo8_hud
+
+1icon_layer     = romeo8_x
+1icon_layer_x   = 87
+1icon_layer_y   = -22
+
+
+[wpn_sr2_m1_romeo8_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_romeo8_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073078, 0.015083, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073078, 0.015083, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+		
+;------------------------------------------------------------------------------------------------
+[wpn_sr2_m1_he510]:wpn_sr2_m1
+hud                                      = wpn_sr2_m1_he510_hud
+
+1icon_layer     = he510_x
+1icon_layer_x   = 82
+1icon_layer_y   = -19
+
+ms_count                                 = 2
+
+[wpn_sr2_m1_he510_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_he510_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.072813, 0.015864, -0.043497
+        aim_hud_offset_pos_16x9          = -0.072813, 0.015864, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652
+		
+;------------------------------------------------------------------------------------------------
+[wpn_sr2_m1_bossxe]:wpn_sr2_m1
+hud                                      = wpn_sr2_m1_bossxe_hud
+
+1icon_layer     = bossxe_x
+1icon_layer_x   = 85
+1icon_layer_y   = -21
+
+
+[wpn_sr2_m1_bossxe_hud]:wpn_sr2_m1_hud
+item_visual                              = dynamics\weapons\wpn_sr2_m1\wpn_sr2_m1_bossxe_hud.ogf
+        aim_hud_offset_alt_pos           = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_pos_16x9      = -0.097792, -0.086614, -0.047139
+        aim_hud_offset_alt_rot           = 0.007717, 0.005913, 0.8
+        aim_hud_offset_alt_rot_16x9      = 0.007717, 0.005913, 0.8
+		
+        aim_hud_offset_pos               = -0.073025, 0.008338, -0.043497
+        aim_hud_offset_pos_16x9          = -0.073025, 0.008338, -0.043497
+        aim_hud_offset_rot               = 0.008038, 0.006036, -0.096652
+        aim_hud_offset_rot_16x9          = 0.008038, 0.006036, -0.096652

@@ -1,0 +1,205 @@
+--[[
+  Anh Em Zone Fixpack - better status alerts
+  Upgrades every bottom-left alert icon (actor_status.script):
+    - the icon is dimmed and a bright copy fills up from the bottom with the value
+    - a label under the icon, coloured like the alert level, e.g. "Doi (48%)", "Hoi mau (45s)"
+  States : hunger/thirst/sleep = how full/rested you still are (same as the inventory),
+           radiation = radiation level, overweight = carried / max weight,
+           bleeding = bleed level (100% = GAMMA's worst level)
+  Boosters: remaining time; the fill drains as the effect runs out.
+  On/off notices (gas mask, artefact) and unknown alerts from other mods: label only.
+  Alerts still appear only when the game raises them. Runs when the alert bar itself
+  refreshes (once per second). Labels default to English; the Vietnamese option has no diacritics (cp1251 fonts).
+]]
+
+local ICON_PX   = 43              -- every alert icon (ui\alticons\*, headgear_indicator\*) is 43x43
+local CLR_DIM   = GetARGB(255, 80, 80, 80)
+local CLR_WHITE = GetARGB(255, 255, 255, 255)
+local CLR_BOOST = GetARGB(255, 110, 220, 110)   -- boosters: green, so they read as "good" next to warnings
+
+local function satiety() return db.actor:cast_Actor():conditions():GetSatiety() end
+local function overweight()
+    local _, tot, max = actor_status.get_overweight(false)
+    if max and max > 0 then return tot / max end
+end
+
+-- kind: "pct" = fraction 0..1 (may exceed 1 for overweight), "time" = booster seconds, nil = label only
+local SPEC = {
+    Hunger    = { vi = "Doi",      en = "Hunger", kind = "pct", get = satiety },
+    Thirst    = { vi = "Khat",     en = "Thirst", kind = "pct", get = function() return 1 - actor_status_thirst.get_water_deprivation() end },
+    Sleep     = { vi = "Ngu",      en = "Sleep",  kind = "pct", get = function() return 1 - actor_status_sleep.get_sleep_deprivation() end },
+    Radiation = { vi = "Xa",       en = "Rad",    kind = "pct", get = function() return db.actor.radiation end },
+    Overweight= { vi = "Tai",      en = "Weight", kind = "pct", get = overweight },
+    Bleed     = { vi = "Mau",      en = "Bleed",  kind = "pct", get = function() return (db.actor.bleeding or 0) / 1.5 end },
+    Gasmask   = { vi = "Matna",    en = "Mask" },
+    Artefact  = { vi = "Arte",     en = "Arte" },
+    -- names are kept to <= 6 characters so each label fits under its own icon
+    HpRestore              = { vi = "HoiMau", en = "Heal",   kind = "time" },
+    BleedingRestore        = { vi = "CamMau", en = "Clot",   kind = "time" },
+    RadiationRestore       = { vi = "GiamXa", en = "-Rad",   kind = "time" },
+    MaxWeight              = { vi = "Mang",   en = "Carry",  kind = "time" },
+    PowerRestore           = { vi = "TheLuc", en = "Stam",   kind = "time" },
+    RadiationProtection    = { vi = "KhXa",   en = "RadPr",  kind = "time" },
+    TelepaticProtection    = { vi = "KhPsy",  en = "PsyPr",  kind = "time" },
+    ChemicalBurnProtection = { vi = "KhHoa",  en = "ChemPr", kind = "time" },
+    FireWoundImmunity      = { vi = "KhLua",  en = "FirePr", kind = "time" },
+}
+local LINE_H = 9                  -- height of one label line (UI units)
+
+local cfg = { enabled = true, fill = true, label = true, english = true }
+local boost_max = {}              -- longest remaining time seen per booster, to drain the fill
+
+local function load_cfg()
+    if not ui_mcm then return end
+    local function g(k, def) local v = ui_mcm.get("aez_alerts/" .. k); if v == nil then return def end; return v end
+    cfg.enabled = g("enabled", true)
+    cfg.fill    = g("fill", true)
+    cfg.label   = g("label", true)
+    cfg.english = g("english", true)
+end
+
+local function num(fn)
+    local ok, v = pcall(fn)
+    if ok and type(v) == "number" then return v end
+end
+
+local function is_file_icon(icon)
+    return type(icon) == "string" and icon:find("\\", 1, true) ~= nil
+end
+
+local function overlay(self, i)
+    self._aez = self._aez or {}
+    local o = self._aez[i]
+    if o then return o end
+    local xml = CScriptXmlInit()
+    xml:ParseFile("ui_aez_alerts.xml")
+    o = { fill  = xml:InitStatic("aez_fill", self.dialog),
+          name  = xml:InitTextWnd("aez_label", self.dialog),
+          value = xml:InitTextWnd("aez_label", self.dialog) }
+    o.fill:Show(false); o.name:Show(false); o.value:Show(false)
+    self._aez[i] = o
+    return o
+end
+
+local function reset(self)
+    if self._aez then for _, o in pairs(self._aez) do o.fill:Show(false); o.name:Show(false); o.value:Show(false) end end
+    for _, s in pairs(self.slot or {}) do   -- slots are reused by different alerts
+        if s.icon_s then s.icon_s:SetTextureColor(CLR_WHITE) end
+        if s.icon_f then s.icon_f:SetTextureColor(CLR_WHITE) end
+    end
+end
+
+-- returns fill fraction (0..1 or nil) and the bracket text ("48%", "45s" or nil)
+local function measure(name, t, sp)
+    if sp and sp.kind == "pct" then
+        local v = num(sp.get); if not v then return end
+        v = math.max(0, v)
+        return math.min(1, v), string.format("%d%%", math.floor(v * 100 + 0.5))
+    end
+    if (sp and sp.kind == "time") or t.typ == "booster" then
+        local sec = num(function() return actor_status.get_boost(name, true) end)
+        if not sec then return end
+        if not boost_max[name] or sec > boost_max[name] then boost_max[name] = sec end
+        return (boost_max[name] > 0) and (sec / boost_max[name]) or 1, string.format("%ds", math.ceil(sec))
+    end
+end
+
+local function decorate(self)
+    reset(self)
+    if not cfg.enabled or not main_hud_shown() then return end
+
+    -- walk the alerts with the same order/rules as UIIndicators:Update to match slots
+    local i, active = 0, {}
+    for name, t in spairs(actor_status.indicators, actor_status.func_index) do
+        local value = t.functor and execute_func(unpack(t.functor))
+        local pass
+        if t.typ == "state" then pass = value and value <= 4 and value >= 1
+        elseif t.typ == "booster" then pass = value and true or false end
+        if pass then
+            i = i + 1
+            active[name] = true
+            local s = self.slot[i]
+            if s then
+                local sp = SPEC[name]
+                local p, bracket = measure(name, t, sp)
+                local ico = s.icon_f:IsShown() and s.icon_f or s.icon_s
+                local pos, w, h = ico:GetWndPos(), ico:GetWidth(), ico:GetHeight()
+                local o = overlay(self, i)
+
+                if cfg.fill and p and is_file_icon(t.icon) then
+                    ico:SetTextureColor(CLR_DIM)
+                    if p > 0.005 then
+                        local fh = h * p
+                        o.fill:InitTexture(t.icon)
+                        o.fill:SetTextureRect(Frect():set(0, ICON_PX * (1 - p), ICON_PX, ICON_PX))
+                        o.fill:SetWndPos(vector2():set(pos.x, pos.y + h - fh))
+                        o.fill:SetWndSize(vector2():set(w, fh))
+                        o.fill:Show(true)
+                    end
+                end
+
+                if cfg.label then
+                    -- two short lines (name / value), each exactly one icon slot wide and
+                    -- centred under its own icon, so neighbouring labels can't overlap
+                    local slot_w = w + (self.offset or 0)
+                    local x = pos.x - (self.offset or 0) / 2
+                    -- name: alert-level colour for states, green for boosters; value: always white
+                    local clr = (t.typ == "state") and (self.clr_list and self.clr_list[value] or CLR_WHITE) or CLR_BOOST
+                    local txt = sp and (cfg.english and sp.en or sp.vi) or string.sub(name, 1, 6)
+                    o.name:SetText(txt)
+                    o.name:SetTextColor(clr)
+                    o.name:SetWndPos(vector2():set(x, pos.y + h + 1))
+                    o.name:SetWndSize(vector2():set(slot_w, LINE_H))
+                    o.name:Show(true)
+                    -- GAMMA shows mSv above the radiation icon (geiger needed): keep that number instead of ours
+                    local msv = name == "Radiation" and s.xcvb_time and s.xcvb_time:IsShown()
+                    if bracket and not msv then
+                        o.value:SetText(bracket)
+                        o.value:SetTextColor(CLR_WHITE)
+                        -- above the icon: the bar sits at the bottom edge, a second line below gets cut off
+                        o.value:SetWndPos(vector2():set(x, pos.y - LINE_H - 1))
+                        o.value:SetWndSize(vector2():set(slot_w, LINE_H))
+                        o.value:Show(true)
+                    end
+                    if s.xcvb_time and not msv then s.xcvb_time:Show(false) end   -- time now lives in the label
+                end
+            end
+        end
+    end
+    for k in pairs(boost_max) do if not active[k] then boost_max[k] = nil end end
+end
+
+local function patch()
+    local UI = actor_status and actor_status.UIIndicators
+    if not UI or UI._aez_alerts then return end
+    local orig = UI.Update
+    function UI:Update(force)
+        local before = self._tmr
+        orig(self, force)
+        if force or self._tmr ~= before then      -- the bar actually refreshed this call
+            local ok, err = pcall(decorate, self)
+            if not ok then printf("![aez_alerts] %s", tostring(err)) end
+        end
+    end
+    UI._aez_alerts = true
+end
+
+local function on_option_change()
+    load_cfg()
+    if actor_status and actor_status.update_hud then actor_status.update_hud() end
+end
+
+function on_mcm_load()
+    return { id = "aez_alerts", sh = true, gr = {
+        { id = "enabled", type = "check", val = 1, def = true },
+        { id = "fill",    type = "check", val = 1, def = true },
+        { id = "label",   type = "check", val = 1, def = true },
+        { id = "english", type = "check", val = 1, def = true },
+    } }
+end
+
+function on_game_start()
+    load_cfg()
+    patch()
+    RegisterScriptCallback("on_option_change", on_option_change)
+end

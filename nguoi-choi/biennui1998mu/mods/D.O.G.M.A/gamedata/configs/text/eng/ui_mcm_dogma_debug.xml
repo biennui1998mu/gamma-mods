@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="windows-1251" ?>
+<string_table>
+	<string id="ui_mcm_menu_dogma_debug">
+		<text>Debug</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_page_description">
+		<text>Debug logging, on-screen overlay, and test keys. Leave logging on when reporting a bug.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_reset_all_dogma">
+		<text>Reset all D.O.G.M.A. to defaults</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_reset_all_dogma_desc">
+		<text>Reset every D.O.G.M.A. option to default. Accept to apply.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_reset_all_dogma_msg">
+		<text>All D.O.G.M.A. options reset to defaults - Accept to apply.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_debug_log">
+		<text>Enable debug logging</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_debug_log_desc">
+		<text>Writes D.O.G.M.A. debug lines to the game log. On by default.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_debug_overlay">
+		<text>Enable debug overlay</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_debug_overlay_desc">
+		<text>On-screen debug overlay for features that support it.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_hdr_vitals">
+		<text>Actor vitals (hold)</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_radiation_key">
+		<text>Increase radiation</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_radiation_key_desc">
+		<text>Hold to raise radiation.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_radiation_key">
+		<text>Decrease radiation</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_radiation_key_desc">
+		<text>Hold to lower radiation.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_bleed_key">
+		<text>Increase bleed</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_bleed_key_desc">
+		<text>Hold to raise bleed.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_bleed_key">
+		<text>Decrease bleed</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_bleed_key_desc">
+		<text>Hold to lower bleed.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_health_key">
+		<text>Increase health</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_health_key_desc">
+		<text>Hold to raise health.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_health_key">
+		<text>Decrease health</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_health_key_desc">
+		<text>Hold to lower health.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_hdr_limbs">
+		<text>Limbs (press +/-1 BHS)</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_limb_head_key">
+		<text>Head +1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_limb_head_key">
+		<text>Head -1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_limb_torso_key">
+		<text>Torso +1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_limb_torso_key">
+		<text>Torso -1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_limb_leftarm_key">
+		<text>Left arm +1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_limb_leftarm_key">
+		<text>Left arm -1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_limb_rightarm_key">
+		<text>Right arm +1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_limb_rightarm_key">
+		<text>Right arm -1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_limb_leftleg_key">
+		<text>Left leg +1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_limb_leftleg_key">
+		<text>Left leg -1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_inc_limb_rightleg_key">
+		<text>Right leg +1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_dec_limb_rightleg_key">
+		<text>Right leg -1</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_hdr_fps">
+		<text>FPS</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_fps_long_frame_threshold_desc">
+		<text>Log a warning if a frame takes longer than this. Needs debug logging.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_fps_long_frame_threshold_ms">
+		<text>Long frame threshold (ms)</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_fps_long_frame_threshold_ms_desc">
+		<text>Log a warning if a frame takes longer than this. 0 = off. Needs debug logging.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_hdr_perf">
+		<text>Perf</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_perf_log">
+		<text>Enable perf logging</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_perf_log_desc">
+		<text>Writes a timing summary every 10 seconds. Off by default.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_gc_log">
+		<text>Log Lua GC</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_gc_log_desc">
+		<text>Log when the Lua heap shrinks. Off by default.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_mcm_cache_log">
+		<text>Log MCM read cache</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_mcm_cache_log_desc">
+		<text>Hit count every 10 seconds. Off by default.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_perf_warn_threshold_desc">
+		<text>Warn when something takes longer than this. 0 = off.</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_perf_warn_threshold_us">
+		<text>Perf warn threshold (us)</text>
+	</string>
+	<string id="ui_mcm_dogma_debug_perf_warn_threshold_us_desc">
+		<text>Warn when something takes longer than this. 0 = off.</text>
+	</string>
+
+</string_table>
