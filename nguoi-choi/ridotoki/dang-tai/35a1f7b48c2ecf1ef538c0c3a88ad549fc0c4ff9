@@ -1,0 +1,59 @@
+--[[
+  Anh Em Zone Fixpack - Use key (F) sometimes does nothing
+  Ammo Check (Priler) checks ammo with F by default, the same key as Use. With a
+  weapon that has no magazine loaded, or in grenade launcher mode, it blocks that
+  key press completely, so nothing can be picked up, opened or talked to until the
+  weapon changes. Now it can no longer block the key bound to Use. Checking ammo
+  with that key still works, and a separate ammo check key behaves as before.
+
+  If another mod blocks the Use key, one line is written to the log (at most one
+  every 5 seconds) to help find it. Some blocks are normal, e.g. helping a wounded
+  NPC or a downed teammate.
+]]
+
+local orig_handler, new_handler
+local next_log = 0
+
+local function patch()
+    local ac = ammo_check_mcm
+    if not (ac and type(ac.on_before_key_press) == "function") then return false end
+    if ac._aez_use_key_fix then return true end
+
+    orig_handler = ac.on_before_key_press
+    new_handler = function(key, bind, dis, flags)
+        if flags and dik_to_bind(key) == key_bindings.kUSE then
+            -- run it with its own flags: it may act, but not block the key
+            orig_handler(key, bind, dis, { ret_value = flags.ret_value })
+            return
+        end
+        orig_handler(key, bind, dis, flags)
+    end
+    ac.on_before_key_press = new_handler
+    ac._aez_use_key_fix = true
+    return true
+end
+
+local function report_blocked_use(key, bind, dis, flags)
+    if not (flags and flags.ret_value == false) then return end
+    if dik_to_bind(key) ~= key_bindings.kUSE then return end
+    local now = time_global()
+    if now < next_log then return end
+    next_log = now + 5000
+    local wpn = db.actor and db.actor:active_item()
+    printf("[AEZ] Use key %s blocked by another script (in hands: %s)", key, wpn and wpn:section() or "nothing")
+end
+
+local function actor_on_first_update()
+    -- Correct whichever script registered first, then listen after everyone else.
+    if new_handler then
+        UnregisterScriptCallback("on_before_key_press", orig_handler)
+        UnregisterScriptCallback("on_before_key_press", new_handler)
+        RegisterScriptCallback("on_before_key_press", new_handler)
+    end
+    RegisterScriptCallback("on_before_key_press", report_blocked_use)
+end
+
+function on_game_start()
+    printf("[AEZ] use key fix: ammo_check=%s", tostring(patch()))
+    RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+end

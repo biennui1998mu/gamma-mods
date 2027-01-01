@@ -1,0 +1,289 @@
+--[[
+  xrRazom — STALKER Anomaly Co-op
+  Разом нас багато. (Together we are many.)
+
+  Wearable Devices keeps each device's worn state in m_data, which a peer never
+  saves; the keys ride the peer m_data blob instead. WD writes them only inside
+  save_state, which a peer fires only at level change and session end, so its own
+  handlers re-run on the peer every sweep period and a host save sees current state.
+
+  A glowstick worn on the bracer leaves the detector slot and is lit by a first-person
+  script light only; its id goes to the avatar as a body-worn light.
+
+  Map marks are point spots with no object behind them, and WD knows spots only by
+  object id: its navigation (the Vektor's arrow, Promin's quest marker) follows the
+  active task, and Promin's map lists object spots. Each mark is given an id above the
+  u16 range: the selected one takes their arrow, the others show on Promin's map.
+]]
+
+local KEYS = {
+    -- Worn state + the worn item's id, per device. A dangling id after a failed
+    -- gear adoption resolves to no object, and the mod's drop poll takes the
+    -- device off. Charges are left out: they are the item's condition.
+    "wd_bracer_worn", "wd_bracer_worn_id",
+    "wd_bracer_patch", "wd_bracer_patch_id",
+    "metro_watch_worn", "metro_watch_worn_id",
+    "vektor_worn", "vektor_worn_id",
+    "wd_promin_worn", "wd_promin_worn_id",
+    "wd_glowstick_section", "wd_glowstick_section_id",
+    "wd_slots_loadout", "wd_slots_loadout_ids",
+    -- Installing a module consumes its item, so this list is the only record.
+    "wd_promin_modules",
+    "wd_promin_page",
+}
+
+-- The peer m_data sweep's period.
+local REFRESH_MS = 5000
+local next_refresh = 0
+
+local function refresh_peer_mdata()
+    local now = time_global()
+    if now < next_refresh and next_refresh - now <= REFRESH_MS then return end
+    next_refresh = now + REFRESH_MS
+    if not XrrIsConnected() then return end
+
+    local m_data = alife_storage_manager.get_state()
+    for _, device in ipairs(wd_core.get_devices()) do
+        local handlers = device.callbacks and device.callbacks.save_state
+        for _, handler in ipairs(handlers or {}) do
+            local fn = type(handler) == "table" and handler[1] or handler
+            fn(m_data)
+        end
+    end
+end
+
+local WORN_LIGHT_MS = 500
+local next_worn_light = 0
+
+-- d_glowstick's own is_lit rule; its charge floor defaults as WD's does.
+local function worn_light_id()
+    local item = wd_slots.get_mounted_object("side")
+    if not item or wd_exo.is_exo() then return 65535 end
+    if item:condition() < ini_sys:r_float_ex(item:section(), "power_critical", 0.03) then return 65535 end
+    return item:id()
+end
+
+-- Stated every period, not on change: the engine's copy resets with the session.
+local function update_worn_light()
+    if not XrrSessionActive then return end
+    local now = time_global()
+    if now < next_worn_light and next_worn_light - now <= WORN_LIGHT_MS then return end
+    next_worn_light = now + WORN_LIGHT_MS
+    XrrPlayers():SetWornLight(worn_light_id())
+end
+
+-- The selected mark stands in as a task target with no object: Promin's spot and
+-- category lookups on that id come back empty. It routes to any level, so it reads
+-- the engine's arrow set, which carries a game vertex.
+local MARK_TARGET_ID = 65535
+local MARK_TARGET = { id = MARK_TARGET_ID, storyline = false, active = true }
+
+-- This level's other marks, as map spots: id MARK_ID_BASE + mark id, and a spot type
+-- of "<spot>|<argb>" so each draws in its own colour.
+local MARK_ID_BASE = 65536
+local MARKS_REFRESH_MS = 1000 -- Promin's map rescan
+local mark_spots = {}         -- icon index + 1 -> spot type
+local level_marks = {}        -- spot id -> level position
+local mark_entries, marks_base, marks_built_at
+local tinted_icons = {}
+local MIN_ICON_PX = 16        -- the minimap spots' 10-12 px are hard to see on Promin
+
+local orig_active_task_target, orig_target_pos_of, orig_target_global_xyz
+local orig_get_registry, orig_get_entries, orig_get_icon, orig_update_map
+
+-- WD's own arrow sheet: 64 headings, clockwise from north, 8 to a row. Not SetHeading:
+-- the engine clips a rotated static to the game screen's rect, and Promin's screen
+-- lies partly outside it.
+local ARROW_SHEET = "wd_map_arrow_frames"
+local ARROW_GRID = 8
+local ARROW_CELL = 48
+local ARROW_ART_H = 29
+local PLAYER_SPOT = "xrr_player_location"
+local player_icon
+local arrow_rect = Frect()
+
+local function active_task_target()
+    if map_marks.takes_arrow() then
+        return MARK_TARGET
+    end
+    return orig_active_task_target()
+end
+
+local function target_pos_of(target_id)
+    if target_id == MARK_TARGET_ID then
+        for _, pointer in ipairs(sticky_pointers.list()) do
+            if pointer.source == "mark" then
+                if not pointer.gvid then return nil end
+                return wd_compass.get_global_pos(pointer.pos, pointer.gvid), pointer.gvid
+            end
+        end
+        return nil
+    end
+    if target_id and target_id >= MARK_ID_BASE then
+        local pos = level_marks[target_id]
+        if not (pos and db.actor) then return nil end
+        local gvid = db.actor:game_vertex_id()
+        return wd_compass.get_global_pos(pos, gvid), gvid
+    end
+    return orig_target_pos_of(target_id)
+end
+
+-- Promin positions its marks and its quest marker through this one, the Vektor through
+-- get_target_pos_of.
+local function target_global_xyz(target_id)
+    if target_id and target_id >= MARK_TARGET_ID then
+        local pos, gvid = target_pos_of(target_id)
+        if not pos then return nil end
+        return pos.x, pos.y, pos.z, gvid
+    end
+    return orig_target_global_xyz(target_id)
+end
+
+-- The engine lists every point spot under id 65535, which names no object; the marks
+-- among them are added back under ids of their own. The followed mark is left out:
+-- Promin already draws it as the quest marker.
+local function build_mark_entries(base)
+    local entries = {}
+    for _, entry in ipairs(base) do
+        if entry.id < MARK_TARGET_ID then
+            entries[#entries + 1] = entry
+        end
+    end
+    level_marks = {}
+    local level_name = level.name()
+    local followed = map_marks.takes_arrow() and map_marks.selected()
+    for _, mark in ipairs(map_marks.list()) do
+        local spot = mark_spots[mark.icon + 1]
+        if spot and mark.level == level_name and mark.id ~= followed then
+            local id = MARK_ID_BASE + mark.id
+            level_marks[id] = mark.pos
+            entries[#entries + 1] = { id = id, spot_type = spot .. "|" .. mark.argb }
+        end
+    end
+    return entries
+end
+
+local function get_entries_with_marks()
+    local base = orig_get_entries()
+    local now = time_global()
+    if base ~= marks_base or not marks_built_at or now < marks_built_at
+        or now - marks_built_at >= MARKS_REFRESH_MS then
+        marks_base = base
+        marks_built_at = now
+        mark_entries = build_mark_entries(base)
+    end
+    return mark_entries
+end
+
+-- Wrapped as WD first builds it: building it reads alife():max_id(), which faults
+-- natively until the ALife constructor is done.
+local function get_registry()
+    local registry = orig_get_registry()
+    if registry.get_entries ~= get_entries_with_marks then
+        orig_get_entries = registry.get_entries
+        registry.get_entries = get_entries_with_marks
+    end
+    return registry
+end
+
+local function get_player_icon()
+    local base = not player_icon and orig_get_icon(PLAYER_SPOT)
+    if base then
+        local side = base.px_h * ARROW_CELL / ARROW_ART_H
+        player_icon = {
+            id = ARROW_SHEET, px_w = side, px_h = side,
+            r = base.r, g = base.g, b = base.b,
+            location_level = base.location_level,
+        }
+    end
+    return player_icon
+end
+
+local function update_map(state)
+    orig_update_map(state)
+    local page = d_promin_ui.ensure_page(d_promin_config.MAP_PAGE)
+    if not (page and page.visible) then return end
+    for i, mark in ipairs(state.marks) do
+        local slot = page.marks[i]
+        -- The slot's texture, not the mark's icon: an icon cut off by the map's edge is
+        -- never bound, and the slot keeps its previous one.
+        if slot.icon_id == ARROW_SHEET then
+            local player = level.object_by_id(mark.id)
+            local dir = player and player:direction()
+            local frame = dir and d_promin_map_ui.get_arrow_frame(dir.x, -dir.z) or 0
+            local x = frame % ARROW_GRID * ARROW_CELL
+            local y = math.floor(frame / ARROW_GRID) * ARROW_CELL
+            slot.widget:SetTextureRect(arrow_rect:set(x, y, x + ARROW_CELL, y + ARROW_CELL))
+        end
+    end
+end
+
+local function get_icon(spot_type)
+    if spot_type == PLAYER_SPOT then
+        return get_player_icon()
+    end
+    local icon = tinted_icons[spot_type]
+    if icon ~= nil then
+        return icon or nil
+    end
+    if type(spot_type) ~= "string" then
+        return orig_get_icon(spot_type)
+    end
+    local spot, argb = spot_type:match("^(.-)|(%d+)$")
+    if not spot then
+        return orig_get_icon(spot_type)
+    end
+    local base = orig_get_icon(spot)
+    icon = false
+    if base then
+        icon = {}
+        for k, v in pairs(base) do
+            icon[k] = v
+        end
+        argb = tonumber(argb)
+        icon.r = bit.band(bit.rshift(argb, 16), 255)
+        icon.g = bit.band(bit.rshift(argb, 8), 255)
+        icon.b = bit.band(argb, 255)
+        icon.tint, icon.tint_level = nil, nil
+        local grow = math.max(1, MIN_ICON_PX / base.px_h)
+        icon.px_w, icon.px_h = base.px_w * grow, base.px_h * grow
+    end
+    tinted_icons[spot_type] = icon
+    return icon or nil
+end
+
+local function install_marks()
+    if not (wd_compass and wd_map_spots) then return end
+    if wd_compass.get_target_pos_of == target_pos_of then return end
+
+    for i, icon in ipairs(map_marks.icons()) do
+        mark_spots[i] = icon.spot
+    end
+
+    orig_active_task_target = wd_compass.get_active_task_target
+    orig_target_pos_of = wd_compass.get_target_pos_of
+    wd_compass.get_active_task_target = active_task_target
+    wd_compass.get_target_pos_of = target_pos_of
+    orig_target_global_xyz = wd_compass.get_target_global_xyz
+    wd_compass.get_target_global_xyz = target_global_xyz
+
+    orig_get_registry = wd_map_spots.get_registry
+    wd_map_spots.get_registry = get_registry
+    orig_get_icon = wd_map_spots.get_icon
+    wd_map_spots.get_icon = get_icon
+
+    orig_update_map = d_promin_ui.update_map
+    d_promin_ui.update_map = update_map
+end
+
+function on_game_start()
+    if not wd_core then return end
+    for _, key in ipairs(KEYS) do
+        xrr_peer_mdata.register(key)
+    end
+    if XrrPeering then
+        RegisterScriptCallback("actor_on_update", refresh_peer_mdata)
+    end
+    RegisterScriptCallback("actor_on_update", update_worn_light)
+    install_marks()
+end

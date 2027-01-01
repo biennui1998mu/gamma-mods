@@ -1,0 +1,137 @@
+--[[
+  Anh Em Zone Fixpack - hideout furniture crash fixes
+  1) Weapon rack / pistol shelf / pegboard (470- Gadgets for Hideout Furniture):
+     mounting a weapon on a display with no free slot looks up an ini line with a
+     nil name and the engine crashes to desktop. In co-op this hits the HOST when
+     a friend puts one more weapon on a full rack. Now the mount is skipped: the
+     weapon stays stored in the rack, it is just not shown.
+  2) Lamps and table fans: a lamp whose saved data has not arrived yet (joining a
+     co-op game) crashed with
+     bind_light_furniture.script:10: attempt to index a nil value.
+     Now it stays off until its data arrives.
+  Only wraps the original functions; no original file is replaced.
+]]
+
+local function peering()
+    return rawget(_G, "XrrPeering") and true or false
+end
+
+local function log(fmt, ...)
+    printf("[AEZ] " .. fmt, ...)
+end
+
+----------------------------------------------------------------------------------
+-- 1) Weapon displays. Runs before xrRazom (script name order), which keeps its
+--    own reference to spawn_displayed_item for mounts requested by friends.
+----------------------------------------------------------------------------------
+local function patch_showcase()
+    local ws = weapon_showcase
+    if not (ws and ws.spawn_displayed_item and ws.get_first_open_slot) then return false end
+    if ws._aez_full_rack_fix then return true end
+
+    local orig = ws.spawn_displayed_item
+    ws.spawn_displayed_item = function(case_id, item_id, gun_number, item_sec)
+        if peering() then
+            return orig(case_id, item_id, gun_number, item_sec)
+        end
+
+        local slots = ws.weapon_display_slots and ws.weapon_display_slots[case_id] or {}
+        local shown = ws.weapon_displays and ws.weapon_displays[case_id]
+        local world_id = shown and shown[item_id]
+        if world_id then
+            -- already on display: a second copy would use up another slot
+            if alife_object(world_id) then return world_id end
+            -- its display copy is gone: give the slot back
+            for slot, id in pairs(slots) do
+                if id == world_id then
+                    slots[slot] = nil
+                    break
+                end
+            end
+        end
+
+        if not gun_number then
+            local case_obj = get_object_by_id(case_id)
+            local max_slots = case_obj and ws.valid_stash and ws.valid_stash[case_obj:section()]
+            if max_slots and not ws.get_first_open_slot(slots, max_slots) then
+                log("display %s is full (%s slots): item %s stored but not shown", case_id, max_slots, item_id)
+                return nil
+            end
+        end
+
+        return orig(case_id, item_id, gun_number, item_sec)
+    end
+
+    ws._aez_full_rack_fix = true
+    return true
+end
+
+----------------------------------------------------------------------------------
+-- 2) Lamps and fans
+----------------------------------------------------------------------------------
+-- Returns the furniture data. Whoever owns the world creates a missing entry;
+-- a friend's machine only waits for the host's copy.
+local function ensure_data(id)
+    local data = hf_obj_manager.get_data(id)
+    if data or peering() then return data end
+    hf_obj_manager.update_data(id, { is_on = false })
+    log("furniture %s had no data: created", id)
+    return hf_obj_manager.get_data(id)
+end
+
+local function patch_lamp()
+    local mod = bind_light_furniture
+    local class_lamp = mod and mod.placeable_light_wrapper
+    if not (class_lamp and mod.turn_off_lamp) then return false end
+    if mod._aez_nil_data_fix then return true end
+
+    local orig_turn_off = mod.turn_off_lamp
+    mod.turn_off_lamp = function(obj_id)
+        local obj = get_object_by_id(obj_id)
+        if not (obj and obj.get_hanging_lamp) then return end
+        if ensure_data(obj_id) then return orig_turn_off(obj_id) end
+        obj:get_hanging_lamp():turn_off()
+        return true
+    end
+
+    local orig_update = class_lamp.update
+    class_lamp.update = function(self, delta)
+        if ensure_data(self.object:id()) then
+            return orig_update(self, delta)
+        end
+        local lamp = self.object:get_hanging_lamp()
+        if lamp and lamp:is_on() then lamp:turn_off() end
+        -- do not charge the waiting time to the lamp's fuel
+        self.time_last = game.get_game_time():diffSec(level.get_start_time())
+    end
+
+    mod._aez_nil_data_fix = true
+    return true
+end
+
+local function patch_fan()
+    local mod = bind_table_fan
+    local class_fan = mod and mod.haru_placeable_fan_wrapper
+    if not class_fan then return false end
+    if mod._aez_nil_data_fix then return true end
+
+    local orig_update = class_fan.update
+    class_fan.update = function(self, delta)
+        if ensure_data(self.object:id()) then
+            return orig_update(self, delta)
+        end
+    end
+
+    mod._aez_nil_data_fix = true
+    return true
+end
+
+function on_game_start()
+    local racks = patch_showcase()
+    local lamps, fans = false, false
+    if hf_obj_manager and bind_hf_base then
+        lamps = patch_lamp()
+        fans = patch_fan()
+    end
+    log("furniture fix: racks=%s lamps=%s fans=%s", tostring(racks), tostring(lamps), tostring(fans))
+end
