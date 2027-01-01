@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+	
+<string id="st_wpn_g3">
+		<text>Heckler & Koch G3</text>
+	</string>
+	<string id="st_wpn_g3_k_descr">
+		<text>  The Heckler & Koch G3 is a battle rifle chambered in 7.62x51mm NATO developed in the 1950s by the German firearms manufacturer Heckler & Koch, in collaboration with the Spanish state-owned firearms manufacturer CETME. The G3 was the service rifle of the German Bundeswehr until it was replaced by the Heckler & Koch G36 in the 1990s, and was adopted into service with numerous other countries. The DMR configuration is outfitted with a mid range scope and integrated bipod. \n \n
+		%c[ui_gray_3]ATTACHMENTS:\n \n
+		%c[ui_gray_3]REFLEX SIGHTS:\n
+		%c[d_purple] %c[ui_gray_2] Aimpoint Acro, Aimpoint T2, Wilcox BossXE, Eotech EXPS2, EKP8-18 Reflex, Holosun HE510, Mepro, Sig Romeo 8, P1x42 Reflex, Vortex AMG UH2 \n \n
+		%c[ui_gray_3]MAGNIFIED OPTICS:\n
+		%c[d_purple] %c[ui_gray_2] Trijicon Acog, Monstrum Prism, AN/PN23 Night Vision Scope, Vortex RazorHD Gen II, Elcan Specter, Trihawk Prism, Vulcan Night Vision Scope\n \n
+		%c[ui_gray_3]SILENCER:\n
+		%c[d_purple] %c[ui_gray_2] NATO 7.62 x 51 \n \n
+		</text>
+	</string>	
+
+<string id="st_wpn_g3sg1">
+		<text>G3SG1 Designated Marksman Rifle</text>
+	</string>
+	<string id="st_wpn_g3sg1_k_descr">
+		<text>  The Heckler & Koch G3SG1 is the Designated Marksman Rifle (DMR) variant of the G3, chambered in 7.62x51mm NATO developed in the 1950s by the German firearms manufacturer Heckler & Koch, in collaboration with the Spanish state-owned firearms manufacturer CETME. The G3 was the service rifle of the German Bundeswehr until it was replaced by the Heckler & Koch G36 in the 1990s, and was adopted into service with numerous other countries. The DMR configuration is outfitted with a mid range scope and integrated bipod. \n \n
+		%c[ui_gray_3]ATTACHMENTS:\n \n
+		%c[ui_gray_3]MAGNIFIED OPTICS:\n
+		%c[d_purple] %c[ui_gray_2] G3SG1 4x Scope\n \n
+		%c[ui_gray_3]SILENCER:\n
+		%c[d_purple] %c[ui_gray_2] NATO 7.62 x 51 \n \n
+		</text>
+	</string>	
+
+<string id="st_wpn_hk51">
+		<text>HK 51</text>
+	</string>
+	<string id="st_wpn_hk51_descr">
+		<text>  The Heckler & Koch HK51 is a short barreled, select-fire battle rifle chambered in 7.62x51mm NATO developed in the 1950s by the German firearms manufacturer Heckler & Koch, in collaboration with the Spanish state-owned firearms manufacturer CETME. The G3 was the service rifle of the German Bundeswehr until it was replaced by the Heckler & Koch G36 in the 1990s, and was adopted into service with numerous other countries. This version of the HK51 comes outfitted with a picatinny quad rail and a side mounted peq laser.  \n \n
+		%c[ui_gray_3]ATTACHMENTS:\n \n
+		%c[ui_gray_3]REFLEX SIGHTS:\n
+		%c[d_purple] %c[ui_gray_2] Aimpoint Acro, Aimpoint T2, Wilcox BossXE, Eotech EXPS2, EKP8-18 Reflex, Holosun HE510, Mepro, Sig Romeo 8, P1x42 Reflex, Vortex AMG UH2 \n \n
+		%c[ui_gray_3]MAGNIFIED OPTICS:\n
+		%c[d_purple] %c[ui_gray_2] Trijicon Acog, Monstrum Prism, AN/PN23 Night Vision Scope, Vortex RazorHD Gen II, Elcan Specter, Trihawk Prism, Vulcan Night Vision Scope\n \n
+		%c[ui_gray_3]SILENCER:\n
+		%c[d_purple] %c[ui_gray_2] NATO 7.62 x 51 \n \n
+		</text>
+	</string>
+
+<string id="st_wpn_cetme">
+		<text>Cetme Model 58 (Civilian)</text>
+	</string>
+	<string id="st_wpn_cetme_descr">
+		<text>The CETME Model 58 is a stamped-steel, select-fire battle rifle produced by the Spanish armaments manufacturer Centro de Estudios Tecnicos de Materiales Especiales (CETME).The Model 58 used a 20-round box magazine and was chambered for the 7.62?51mm NATO round.The CETME 58 would become the foundation of the widely deployed German Heckler & Koch G3 battle rifle. Semi-automatic variants such as this one were also produced for the civilian market.    \n \n
+		%c[ui_gray_2]ATTACHMENTS: \n
+		%c[d_purple] - %c[ui_gray_2]  \n</text>
+	</string>
+	
+</string_table>

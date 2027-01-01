@@ -1,0 +1,9 @@
+[texture]
+; none - no bump, use - load bump texture, parallax - load bump texture and set steep parallax flag, default - none
+bump_mode = use
+
+; default - the .ltx path with "_bump" suffix
+bump_name = wpn\wpn_m82_kmack\supressor_bump
+
+; 0 - Oren–Nayar, 1 - Blinn, 2 - Phong, 3 - Metal, factor part interpolates between two, default - 1
+material = 4.5

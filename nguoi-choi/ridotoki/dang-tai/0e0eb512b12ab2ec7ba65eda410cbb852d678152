@@ -1,0 +1,61 @@
+![addons_table]
+mlok_kit                                        = scope
+infiltrator_kit                                 = scope
+jaeger_kit                                      = scope
+whisper_kit                                     = scope
+;-------------------------------------------------------------------------------
+[mlok_kit]:addon
+visual				                                = dynamics\weapons\wpn_tac_kit_cases\wpn_tac_kit_case_small.ogf
+cost                		                        = 120000
+inv_name        		                            = st_addon_scope_mlok_kit 
+inv_name_short  		                            = st_addon_scope_mlok_kit 
+description    			                            = st_addon_scope_mlok_kit_descr
+inv_weight        		                            = 2.0
+inv_grid_width     = 4
+inv_grid_height    = 2
+inv_grid_x         = 15
+inv_grid_y         = 2
+repair_type                                         = scope
+icons_texture                                       = ui\g3_pack_icons
+
+[infiltrator_kit]:addon
+visual				                                = dynamics\weapons\wpn_tac_kit_cases\wpn_tac_kit_case_small.ogf
+cost                		                        = 40000
+inv_name        		                            = st_addon_scope_infiltrator_kit 
+inv_name_short  		                            = st_addon_scope_infiltrator_kit 
+description    			                            = st_addon_scope_infiltrator_kit_descr
+inv_weight        		                            = 2.0
+inv_grid_width     = 4
+inv_grid_height    = 2
+inv_grid_x         = 15
+inv_grid_y         = 0
+repair_type                                         = scope
+icons_texture                                       = ui\g3_pack_icons
+
+[jaeger_kit]:addon
+visual				                                = dynamics\weapons\wpn_tac_kit_cases\wpn_tac_kit_case_small.ogf
+cost                		                        = 120000
+inv_name        		                            = st_addon_scope_jaeger_kit 
+inv_name_short  		                            = st_addon_scope_jaeger_kit 
+description    			                            = st_addon_scope_jaeger_kit_descr
+inv_weight        		                            = 2.0
+inv_grid_width     = 4
+inv_grid_height    = 2
+inv_grid_x         = 15
+inv_grid_y         = 4
+repair_type                                         = scope
+icons_texture                                       = ui\g3_pack_icons
+
+[whisper_kit]:addon
+visual				                                = dynamics\weapons\wpn_tac_kit_cases\wpn_tac_kit_case_small.ogf
+cost                		                        = 70000
+inv_name        		                            = st_addon_scope_whisper_kit 
+inv_name_short  		                            = st_addon_scope_whisper_kit 
+description    			                            = st_addon_scope_whisper_kit_descr
+inv_weight        		                            = 2.0
+inv_grid_width     = 4
+inv_grid_height    = 2
+inv_grid_x         = 15
+inv_grid_y         = 6
+repair_type                                         = scope
+icons_texture                                       = ui\g3_pack_icons

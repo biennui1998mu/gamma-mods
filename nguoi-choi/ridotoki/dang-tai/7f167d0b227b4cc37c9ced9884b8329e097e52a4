@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<!--
+	Weapons Attachments
+-->
+
+<string_table>
+
+	<string id="st_addon_scope_mlok_kit">
+		<text>G3 MLOK Kit</text>
+	</string>
+	<string id="st_addon_scope_mlok_kit_descr">
+		<text>\n \n%c[ui_gray_1] The Mlok Kit brings the G3 into the modern world. Comes with an upgraded Mlok handguard for attachement of lights and lasers. Comes fit with an Elcan Spectre with flip to side Voodoo thermal and Ngal Laser.  \n \n
+		%c[ui_gray_2]Features: \n
+		%c[d_green] • %c[ui_gray_2] Increased fire rate.\n
+        %c[d_green] • %c[ui_gray_2] Lower recoil due to enhanced ergonomics.\n		
+        %c[d_green] • %c[ui_gray_2] Slightly increased bullet velocity & effective range.\n	
+		%c[d_green] • %c[ui_gray_2] Slightly increased weapon damage.\n \n</text>
+	</string>
+
+	<string id="st_addon_scope_infiltrator_kit">
+		<text>Cetme "Infiltrator" Kit</text>
+	</string>
+	<string id="st_addon_scope_infiltrator_kit_descr">
+		<text>\n \n%c[ui_gray_1]Infiltrator Kit for the Cetme battle rifle. The kit includes a more modernized polymer handguard, stock endcap for maneuverability, as well as a scope for engagements at further distances. \n \n
+		%c[ui_gray_2]Features: \n
+		%c[d_green] • %c[ui_gray_2] Slightly increased accuracy.\n
+        %c[d_green] • %c[ui_gray_2] Slightly increased bullet flight speed and weapon range.\n		
+        %c[d_green] • %c[ui_gray_2] Increased recoil due to no stock.\n	
+		%c[d_green] • %c[ui_gray_2] Slight increased weapon damage.\n \n</text>			
+	</string>		
+
+	<string id="st_addon_scope_jaeger_kit">
+		<text>G3SG1 "Jaeger" Kit</text>
+	</string>
+	<string id="st_addon_scope_jaeger_kit_descr">
+		<text>\n \n%c[ui_gray_1]Wrapped in ghillie netting, armed with a rugged suppressor and field-fitted bipod, as well as laser rangefinder and modern optic, the Jaeger Kit expands the effectiveness of the G3 platform at distance.  \n \n
+		%c[ui_gray_2]Features: \n
+		%c[d_green] • %c[ui_gray_2] Significantly increased accuracy.\n
+        %c[d_green] • %c[ui_gray_2] Significantly increased bullet flight speed and effective weapon range.\n		
+        %c[d_green] • %c[ui_gray_2] Slower fire rate.\n	
+        %c[d_green] • %c[ui_gray_2] Increased Recoil.\n	
+		%c[d_green] • %c[ui_gray_2] Increased weapon damage.\n \n</text>
+	</string>
+
+	<string id="st_addon_scope_whisper_kit">
+		<text>HK51 "Whisper" Kit</text>
+	</string>
+	<string id="st_addon_scope_whisper_kit_descr">
+		<text>\n \n%c[ui_gray_1]"Whisper" Kit for the HK51. Swaps front end with integrally suppressed model, adds an NGAL laser and comes fitted with the Wilcox BossXE and Unity FTC magnifier. \n \n
+		%c[ui_gray_2]Features: \n
+		%c[d_green] • %c[ui_gray_2] Slightly increased fire rate.\n
+        %c[d_green] • %c[ui_gray_2] Slightly decreased weapon range due to shorter barrel.\n	
+        %c[d_green] • %c[ui_gray_2] Slightly decreased recoil due to soft shooting SD barrel.\n				
+		%c[d_green] • %c[ui_gray_2] Slight increased weapon damage.\n \n</text>			
+	</string>		
+
+</string_table>

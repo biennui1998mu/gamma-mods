@@ -1,0 +1,17 @@
+![con_parts_list]
+wpn_g3	            =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_g3m	            =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_g3sg1	        =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_hk51	        =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_cetme	        =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_infiltrator  	=	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_hk51_w	        =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+
+wpn_g3_jaeger	    =	 prt_w_barrel_7, 	prt_w_trigger_components_3,		prt_w_bolt_carrier_3, 		prt_w_bolt_9, 		prt_w_gas_tube_6 
+

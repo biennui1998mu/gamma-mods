@@ -1,0 +1,33 @@
+-- Extension script for weapon_cover_tilt_positions.script file
+-- Open weapon_cover_tilt_positions.script file for instructions
+
+if weapon_cover_tilt_positions then
+
+	if not weapon_cover_tilt_positions.weapon_offsets then
+		weapon_cover_tilt_positions.weapon_offsets = {}
+	end
+	
+	local o = weapon_cover_tilt_positions.weapon_offsets
+    
+	
+	o["wpn_g3"] = {
+    x = 0.070000000298023,
+    y = 0.15000000596046,
+    z = -0.019999999552965,
+}
+o["wpn_cetme"] = {
+    x = 0.070000000298023,
+    y = 0.14000000059605,
+    z = 0.0099999997764826,
+}
+o["wpn_hk51"] = {
+    x = 0.059999998658895,
+    y = 0.20999999344349,
+    z = -0.050000000745058,
+}
+o["wpn_g3sg1"] = {
+    x = 0.070000000298023,
+    y = 0.23999999463558,
+}
+	
+end
