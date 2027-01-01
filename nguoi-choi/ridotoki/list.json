@@ -1,7 +1,7 @@
 {
   "format": 1,
   "by": "ridotoki",
-  "time": 1798797050,
+  "time": 1798806575,
   "gamma": "17/12/2026 (91ad391)",
   "list": [
     {
@@ -2485,6 +2485,10 @@
       "on": true
     },
     {
+      "name": "[Kmack] Maxim PDX and Optics Package",
+      "on": true
+    },
+    {
       "name": "410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50",
       "on": true
     },
@@ -3369,6 +3373,26 @@
       "on": true
     },
     {
+      "name": "[Kmack] G3 Remodel + Expansion",
+      "on": true
+    },
+    {
+      "name": "[Kmack] L96 Remodel",
+      "on": true
+    },
+    {
+      "name": "[GRYF] RSH12 Remodel",
+      "on": true
+    },
+    {
+      "name": "RD-939 Reanimation - Verdatim",
+      "on": true
+    },
+    {
+      "name": "RD-939 Tactical Kit & Textures Overhaul - Pedritos",
+      "on": true
+    },
+    {
       "name": "[SoulCrystal] Shell Particles Redone",
       "on": true
     },
@@ -3434,6 +3458,7 @@
     }
   ],
   "own": [
+    "[Kmack] Maxim PDX and Optics Package",
     "Black Market Extended",
     "NotSoperatorsDrinksCompendium",
     "N.D.A. (NPCs Die in Anomalies) - Priler",
@@ -3452,6 +3477,11 @@
     "M1 Garand",
     "Smith and Wesson Model 1917 Revolver",
     "[GRYF] Saiga Remodel",
+    "[Kmack] G3 Remodel + Expansion",
+    "[Kmack] L96 Remodel",
+    "[GRYF] RSH12 Remodel",
+    "RD-939 Reanimation - Verdatim",
+    "RD-939 Tactical Kit & Textures Overhaul - Pedritos",
     "[SoulCrystal] Shell Particles Redone",
     "Shells fix",
     "REPACK NITPICKER 1.2",
@@ -3470,8 +3500,8 @@
     "Anh Em Zone Fixpack"
   ],
   "too_big": [],
-  "files": 10303,
-  "bytes": 13661099401,
+  "files": 11853,
+  "bytes": 17526037098,
   "configs": {
     "100- BAS Scopes Extravaganza 2d scopes - Kuez": "38267abd05b1",
     "102- UMP Reanimation - FIREBREATH": "e22270dea44e",
@@ -3907,16 +3937,16 @@
   },
   "saves": [
     {
+      "name": "91",
+      "time": 1798798335
+    },
+    {
       "name": "darkass - tempsave",
       "time": 1798796930
     },
     {
       "name": "player - autosave",
       "time": 1798795545
-    },
-    {
-      "name": "91",
-      "time": 1798795306
     },
     {
       "name": "90",

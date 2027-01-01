@@ -1,4 +1,4 @@
-# List của ridotoki, 652 mod đang bật. Dòng dưới nạp sau và thắng.
+# List của ridotoki, 658 mod đang bật. Dòng dưới nạp sau và thắng.
 
 == 1- Audio
 + 2- Main Menu Theme - Deathcard Cabin - Grokitach
@@ -643,6 +643,7 @@
 + 422- Desert Eagle Re-animated - TheShinyHaxorus
 + 411- Renegades Fixed Ports Collection - Cr3pis
 + 436- Alpha AKM Reanimation - SeDzhiMol
++ [Kmack] Maxim PDX and Optics Package
 + 410- 3DSS for GAMMA - Redotix99 & Andtheherois & party50
 + 461- GAMMA Immaculate Munitions Pack GIMP - andtheherois
 + 465- Laser Settings - Borksy
@@ -870,6 +871,11 @@
 + M1 Garand
 + Smith and Wesson Model 1917 Revolver
 + [GRYF] Saiga Remodel
++ [Kmack] G3 Remodel + Expansion
++ [Kmack] L96 Remodel
++ [GRYF] RSH12 Remodel
++ RD-939 Reanimation - Verdatim
++ RD-939 Tactical Kit & Textures Overhaul - Pedritos
 + [SoulCrystal] Shell Particles Redone
 + Shells fix
 + REPACK NITPICKER 1.2

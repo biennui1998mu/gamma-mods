@@ -1,4 +1,5 @@
 [better_debug_inputs]
+        ui_debug_launcher\UIDebug_Executer\dl2_input = true
         ui_debug_launcher\UIDebug_ItemSpawn\d14_input = true
  
 [character_creation]
@@ -3377,8 +3378,8 @@
         scop/vulcan_fov                  = 0.6
         scop/zf4_fov                     = 0.6
         serious_the_job_can_wait/scan_mode_override = 0
-        session_id                       = 236
-        session_start                    = 1798796626000
+        session_id                       = 239
+        session_start                    = 1798804844000
         sidhud/radhealthshow             = true
         skill_system/debug               = false
         skill_system/exp_multiplier_endurance = 1.0
@@ -5134,6 +5135,11 @@
         fov_changed                      = false
         fov_value                        = 0.65
         rspec_default                    = true
+ 
+[ui_debug_launcher\uidebug_executer\dl2_input]
+        input1                           = for\s_, s\sin\sipairs{"g3", "g3sg1", "hk51", "cetme", "l96a1", "l96a1m", "l96_gravebinder"}\sdo\salife_create_item("wpn_"..s, db.actor)\send
+        input2                           = for\s_, s\sin\sipairs{"7.62x51_fmj", "magnum_300", "12.7x55_fmj", "9x39_pab9", "5.56x45_fmj"}\sdo\salife_create_item("ammo_"..s, db.actor)\send
+        input3                           = for\s_, s\sin\sipairs{"m82", "eft_rsh12", "vintorez_isg", "pdx", "pdx_terminal"}\sdo\salife_create_item("wpn_"..s, db.actor)\send
  
 [ui_debug_launcher\uidebug_itemspawn\d14_input]
         input1                           = wpn_mp412
