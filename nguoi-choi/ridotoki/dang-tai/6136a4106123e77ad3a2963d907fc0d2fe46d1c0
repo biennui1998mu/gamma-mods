@@ -1,0 +1,345 @@
+;------------------------------------------------------------------------------------------------
+[wpn_pdx_terminal]:identity_immunities,weapon_probability,default_weapon_params,wpn_ak74_sounds
+GroupControlSection                      = spawn_group
+$npc                                     = on
+$prefetch                                = 8
+$spawn                                   = "weapons\pdx"
+scheduled                                = off
+cform                                    = skeleton
+parent_section                           = wpn_pdx_terminal
+
+class                                    = WP_AK74
+slot                                     = 2
+animation_slot                           = 2
+ef_main_weapon_type                      = 2
+ef_weapon_type                           = 8
+hand_dependence                          = 1
+single_handed                            = 0
+
+default_to_ruck                          = false
+sprint_allowed                           = true
+
+        icons_texture                            = ui\pdx_icons
+        inv_grid_height                          = 2
+        inv_grid_width                           = 5
+        inv_grid_x                               = 0
+        inv_grid_y                               = 2
+		
+		upgr_icon_path                           = ui\pdx_icons
+        upgr_icon_x                              = 0
+        upgr_icon_y                              = 350
+        upgr_icon_width                          = 300
+        upgr_icon_height                         = 150
+		
+        inv_name                                 = st_wpn_pdx_terminal
+        inv_name_short                           = st_wpn_pdx_terminal
+        description                              = st_wpn_pdx_terminal_descr
+
+kind                                     = w_rifle
+inv_weight					             = 2.68
+cost                                     = 29560
+repair_type                              = rifle_5
+weapon_class                             = assault_rifle
+
+hud                                      = wpn_pdx_terminal_hud
+visual                                   = dynamics\weapons\wpn_pdx\wpn_pdx_terminal_world.ogf
+position                                 = -0.07, 0.097, -0.094
+orientation                              = 0, 0, 0
+fire_point                               = 0.05, -0.06, 0.575
+fire_point2                              = 0, 0.199, 0.575
+strap_bone0                              = bip01_spine2
+strap_bone1                              = bip01_spine1
+strap_position                           = -0.15, -0.15, 0.2
+strap_orientation                        = -10, -5, 10
+ph_mass                                  = 3
+
+flame_particles                          = weapons\generic_weapon05
+;smoke_particles                          = weapons\generic_shoot_00
+grenade_flame_particles                  = weapons\generic_weapon01
+
+shell_point             				 = 0.120000, 0.000000, 0.070000
+shell_dir               				 = 0.0, 0.0, 0.4
+shell_particles         				 = 
+
+light_disabled                           = false
+light_color                              = 0.6, 0.5, 0.3
+light_range                              = 5
+light_time                               = 0.2
+light_var_color                          = 0.05
+light_var_range                          = 0.1
+
+upgrades                                 = up_gr_firstab_m4a1, up_gr_seconab_m4a1, up_gr_thirdab_m4a1, up_gr_fourtab_m4a1;, up_gr_fifthab_m4a1
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_lr300
+
+
+fire_modes                               = 1, -1
+ammo_class                               = ammo_5.56x45_fmj, ammo_5.56x45_fmj_bad, ammo_5.56x45_fmj_verybad, ammo_5.56x45_ss190, ammo_5.56x45_ss190_bad, ammo_5.56x45_ss190_verybad, ammo_5.56x45_ap, ammo_5.56x45_ap_bad, ammo_5.56x45_ap_verybad
+ammo_elapsed                             = 30
+ammo_mag_size                            = 30
+startup_ammo                             = 90
+
+scopes                                   = 
+scope_status                             = 0
+scope_zoom_factor                        = 0
+ms_count                                 = 2
+
+lewd_lens_hide_enabled       = true
+lewd_lens_hide_bone          = lens
+lewd_lens_hide_delays        = 0.1,0
+lewd_lens_hide_aim_mode      = true, false, false
+
+use_alt_aim_hud                   = true
+laser_status                      = true
+
+silencer_name                            = wpn_sil_nato
+silencer_status                          = 1
+silencer_x                               = 200
+silencer_y                               = 14 ;19
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_time                      = 0.2
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_smoke_particles                 = weapons\generic_shoot_00
+smoke_particles				             = ghost_particles\weapons\flame_eft_ak
+silencer_smoke_particles   		         = ghost_particles\weapons\generic_smoke_eft_sil	
+
+
+grenade_class                            = ammo_m209, ammo_m209_bad, ammo_m209_verybad
+grenade_launcher_name                    = wpn_addon_grenade_launcher_m203
+grenade_launcher_status                  = 0
+grenade_launcher_x                       = 123
+grenade_launcher_y                       = 32
+grenade_vel                              = 76
+launch_speed                             = 0
+
+hit_impulse                              = 25
+hit_power                                = 0.49, 0.49, 0.49, 0.49
+hit_type                                 = fire_wound
+fire_distance                            = 1000
+bullet_speed                             = 880
+rpm                                      = 770
+rpm_empty_click                          = 200
+
+use_aim_bullet                           = false
+use_first_bullet                         = false
+time_to_aim                              = 0.0 ;  2.0
+zoom_dof                                 = 0.5, 1.0, 180
+zoom_enabled                             = true
+zoom_rotate_time                         = 0.25
+reload_dof                               = 0.0, 0.5, 5, 2
+control_inertion_factor                  = 1.0f
+crosshair_inertion                       = 4.8
+fire_dispersion_base                     = 0.39
+fire_dispersion_condition_factor         = 0.001
+
+misfire_probability                      = 0.004
+misfire_start_condition                  = 0.7 ;  0.88
+misfire_start_prob                       = 0.007
+misfire_end_condition                    = 0.12
+misfire_end_prob                         = 0.11
+
+condition_queue_shot_dec                 = 0.0008
+condition_shot_dec                       = 0.0008
+
+cam_return                               = 0
+cam_relax_speed                          = 10
+cam_dispersion                           = 0.556
+cam_dispersion_frac                      = 1.0
+cam_dispersion_inc                       = 0.0675
+cam_max_angle                            = 54.0
+cam_max_angle_horz                       = 54.0
+cam_step_angle_horz                      = 1.62
+zoom_cam_relax_speed                     = 10
+zoom_cam_dispersion                      = 0.466
+zoom_cam_dispersion_frac                 = 1.0
+zoom_cam_dispersion_inc                  = 0.0525
+zoom_cam_max_angle                       = 54.0
+zoom_cam_max_angle_horz                  = 54.0
+zoom_cam_step_angle_horz                 = 1.57
+
+PDM_disp_accel_factor                    = 1.745
+PDM_disp_base                            = 0.84
+PDM_disp_crouch                          = 1.0
+PDM_disp_crouch_no_acc                   = 1.0
+PDM_disp_vel_factor                      = 1.745
+
+hworner_fov_modifier                     = 1.0
+hworner_range_modifier                   = 1.0
+cam_relax_speed_ai                       = 360
+zoom_cam_relax_speed_ai                  = 360
+holder_fov_modifier                      = 1.0
+holder_range_modifier                    = 1.0
+min_radius                               = 0
+max_radius                               = 500
+hit_probability_gd_novice                = 1.00
+hit_probability_gd_stalker               = 1.00
+hit_probability_gd_veteran               = 1.00
+hit_probability_gd_master                = 1.00
+
+kill_msg_x                               = 175
+kill_msg_y                               = 0
+kill_msg_width                           = 82
+kill_msg_height                          = 28
+
+        s3ds_exit_pupil                  = 1.97
+        s3ds_eye_relief                  = 3.66
+        s3ds_image_type                  = 2
+        s3ds_reticle_size                = 2.6
+
+;-------------------------------------------------------------------SOUNDS-----------------------------------------------------------------------------
+scripted_snd_ammo_check                  = weapons\pdx\magcheck
+scripted_snd_ammo_check_empty            = weapons\pdx\magcheck
+scripted_snd_ammo_check_jammed           = weapons\pdx\magcheck
+scripted_snd_ammo_check_empty_jammed     = weapons\pdx\magcheck
+;scripted_snd_ammo_check_no_mag           = $no_sound
+scripted_snd_bore                        = 
+;		
+snd_draw                                 = weapons\pdx\draw
+snd_reload_empty                         = weapons\pdx\reload_empty
+snd_reload_misfire                       = weapons\pdx\unjam
+snd_holster                              = weapons\pdx\holster
+snd_reload                               = weapons\pdx\reload
+
+scripted_snd_reload_misfire_empty        = weapons\pdx\unjam
+;---------------------------------------------------------------------HUD-------------------------------------------------------------------------------
+[wpn_pdx_terminal_hud]:hud_base
+item_visual                              = anomaly_weapons\wpn_pdx\wpn_pdx_terminal_hud.ogf
+attach_place_idx                         = 0
+zoom_hide_crosshair                      = true
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+        base_hud_offset_pos              = 0.00198, -0.017141, 0.026739
+        base_hud_offset_pos_16x9         = 0.00198, -0.017141, 0.026739
+        base_hud_offset_rot              = -0.004552, -0.01193, 0.086486
+        base_hud_offset_rot_16x9         = -0.004552, -0.01193, 0.086486
+
+        hands_position                          = 0.009, -0.005, 0.036
+        hands_position_16x9						= 0.009, -0.005, 0.036
+        hands_orientation                       = -0.4, 0, 0
+        hands_orientation_16x9					= -0.4, 0, 0
+
+        aim_hud_offset_pos               = -0.05211, 0.001255, -0.019395
+        aim_hud_offset_pos_16x9          = -0.05211, 0.001255, -0.019395
+        aim_hud_offset_rot               = 0.002478, -0.007234, 0.005905
+        aim_hud_offset_rot_16x9          = 0.002478, -0.007234, 0.005905
+		
+        aim_hud_offset_alt_pos           = -0.07733, -0.046924, 0
+        aim_hud_offset_alt_pos_16x9      = -0.07733, -0.046924, 0
+        aim_hud_offset_alt_rot           = -0.003502, -0.006961, 0.676696
+        aim_hud_offset_alt_rot_16x9      = -0.003502, -0.006961, 0.676696
+
+       gl_hud_offset_pos                       = -0.0887, -0.0647, -0.1
+       gl_hud_offset_pos_16x9					= -0.0887, -0.0647, -0.1
+       gl_hud_offset_rot                       = -0.0248, 0.0287, 0.25
+       gl_hud_offset_rot_16x9					= -0.0248, 0.0287, 0.25
+
+       lowered_hud_offset_pos           = -0.008588, -0.024851, 0.013925
+       lowered_hud_offset_pos_16x9      = -0.008588, -0.024851, 0.013925
+       lowered_hud_offset_rot           = 0.030061, -0.37616, 0.4
+       lowered_hud_offset_rot_16x9      = 0.030061, -0.37616, 0.4
+
+       lean_hud_offset_pos                      = 0, 0, 0
+       lean_hud_offset_rot                      = 0, 0, 0
+
+;-----------
+anm_show                        = pdx_draw, draw_long
+anm_hide                        = pdx_holster, idle
+anm_idle                        = pdx_idle, idle
+anm_idle_aim                    = pdx_idle_aim, idle
+anm_idle_aim_moving             = pdx_idle_aim, idle
+anm_idle_moving_crouch          = pdx_idle, idle
+anm_idle_aim_moving_crouch      = pdx_idle_aim, idle, 0.7
+anm_idle_moving                 = pdx_walk, idle, 0.75
+anm_idle_sprint                 = pdx_sprint, idle
+anm_reload                      = pdx_reload, reload
+anm_reload_empty                = pdx_reload_empty, reload_empty
+anm_shots                       = pdx_shoot_hip           
+anm_shot_l                      = pdx_shoot_hip, pdx_shoot_last         
+anm_shots_aim                   = pdx_shoot_aim
+anm_shots_l_aim                 = pdx_shoot_aim, pdx_shoot_aim_last
+anm_reload_misfire              = pdx_unjam, unjam
+anm_bore                        = pdx_inspect, idle
+anm_switch                      = pdx_switchmode, idle
+
+; Empty
+anm_show_empty                           = pdx_draw, draw_long_empty
+anm_idle_empty                           = pdx_idle, idle_empty
+anm_hide_empty                           = pdx_holster, idle_empty
+anm_idle_aim_empty                       = pdx_idle_aim, idle_empty
+anm_idle_aim_moving_empty                = pdx_idle_aim, idle_empty
+anm_idle_moving_crouch_empty             = pdx_walk, idle_empty
+anm_idle_aim_moving_crouch_empty         = pdx_idle_aim, idle_empty
+anm_idle_moving_empty                    = pdx_walk, idle_empty
+anm_idle_sprint_empty                    = pdx_sprint, idle_empty
+anm_shots_empty                          = pdx_shoot_hip, idle_empty
+anm_show_empty                           = pdx_draw, draw_long_empty
+anm_bore_empty				             = pdx_inspect, idle_empty
+
+; Jammed
+
+anm_bore_jammed                          = pdx_inspect_jammed, inspect_jammed
+
+
+
+; Mag Check
+anm_ammo_check                           = pdx_magcheck, magcheck
+
+anm_ammo_check_empty                     = pdx_magcheck, magcheck_empty       
+
+; Sprint Transitions
+
+anm_sprint_end                           = pdx_sprint_end, idle
+anm_sprint_end_empty                     = pdx_sprint_end, idle_empty
+anm_sprint_end_jammed                    = pdx_sprint_end, idle_jammed
+anm_sprint_start                         = pdx_sprint_start, idle
+anm_sprint_start_empty                   = pdx_sprint_start, idle_empty
+anm_sprint_start_jammed                  = pdx_sprint_start, idle_jammed
+
+;anm_walk2sprint                          = pdx_sprint_start, idle
+
+;anm_sprint2walk                          = pdx_sprint_end
+
+ts_pattern_sprint_end                    = anm_idle_sprint, ^anm_idle.*, anm_sprint_end
+ts_pattern_sprint_start                  = .+, anm_idle_sprint, anm_sprint_start, 1
+ts_strict_sprint_end_move                = anm_sprint_start, anm_idle_moving, anm_sprint_end
+ts_pattern_sprint2walk_aim               = anm_sprint_start, ^anm_idle_aim.*, anm_sprint_end, 1
+ts_strict_sprint2walk_idle               = anm_sprint_start, anm_idle, anm_sprint_end
+ts_strict_sprint2aim                     = anm_idle_sprint, anm_idle_aim, anm_sprint_end
+ts_strict_sprint2inspect                 = anm_idle_sprint, anm_bore, anm_sprint_end
+ts_strict_walk2sprint_inspect            = anm_sprint_start, anm_bore, anm_sprint_end
+
+
+;ts_pattern_walk2sprint                   = .+, anm_idle_sprint, anm_walk2sprint, 1
+
+;ts_pattern_sprint2walk                   = anm_idle_sprint, ^anm_idle.*, anm_sprint2walk, 1
+
+
+
+shell_bone                               = casing
+shell_dir                                = 0, 1, 0
+shell_point                              = 0, -0.03, 0
+
+fire_bone                                = muzzle
+fire_bone2                               = wpn_silencer
+fire_point                               = 0.01, -0.0185, -0.09
+fire_point2                              = 0, 0, 0
+
+freelook_z_offset_mul					 = 0.15
+
+;-------------------------------------------------------------------------------
+[wpn_pdx_terminal_off]:wpn_pdx_terminal
+hud				= wpn_pdx_terminal_off_hud
+ms_count                                 = 2
+
+[wpn_pdx_terminal_off_hud]:wpn_pdx_terminal_hud
+item_visual                	= anomaly_weapons\wpn_pdx\wpn_pdx_terminal_off_hud.ogf
+        aim_hud_offset_pos               = -0.05275, -0.002795, -0.018752
+        aim_hud_offset_pos_16x9          = -0.05275, -0.002795, -0.018752
+        aim_hud_offset_rot               = 0.000278, -0.006498, 0.005905
+        aim_hud_offset_rot_16x9          = 0.000278, -0.006498, 0.005905
+        aim_hud_offset_alt_pos           = -0.058876, -0.075083, 0
+        aim_hud_offset_alt_pos_16x9      = -0.058876, -0.075083, 0

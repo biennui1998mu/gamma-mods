@@ -1,0 +1,92 @@
+local PDX_SPAWNER = {
+	section = "wpn_pdx_terminal",
+	pos = { -404.40844726562, 12.909940719604, -51.893608093262 },
+	lvid = 172385,
+	gvid = 4419,
+	save_key = "pdx_terminal_spawned_id",
+}
+
+----------------------------------------------------
+-- Helpers
+----------------------------------------------------
+
+local function get_saved_id()
+	return load_var(db.actor, PDX_SPAWNER.save_key)
+end
+
+local function save_spawned_id(id)
+	save_var(db.actor, PDX_SPAWNER.save_key, id)
+end
+
+local function item_exists()
+	local id = get_saved_id()
+	if not id then
+		return false
+	end
+	local obj = alife():object(id)
+	-- item still exists and isn't held by actor
+	return obj ~= nil
+end
+
+----------------------------------------------------
+-- Main spawning logic
+----------------------------------------------------
+
+function actor_on_first_update()
+	local actor = db.actor
+	if not actor then
+		return
+	end
+
+	-- Anh Em Zone: xrRazom co-op, only the host may create world items
+	if XrrPeering then
+		return
+	end
+
+	if level.name() ~= "zaton" then
+		return
+	end
+
+	-- If the item still exists (or was already spawned once), do nothing
+	if item_exists() then
+		return
+	end
+
+	-- Spawn item
+	local pos = vector():set(
+		PDX_SPAWNER.pos[1],
+		PDX_SPAWNER.pos[2],
+		PDX_SPAWNER.pos[3]
+	)
+
+	local se_obj = alife():create(
+		PDX_SPAWNER.section,
+		pos,
+		PDX_SPAWNER.lvid,
+		PDX_SPAWNER.gvid
+	)
+
+	assert(se_obj, "Failed to create item: " .. PDX_SPAWNER.section)
+
+	-- Save the spawned object’s ID so it’s remembered across loads
+	save_spawned_id(se_obj.id)
+
+	printf("[PDX] Spawned '%s' once at Zaton", PDX_SPAWNER.section)
+end
+
+----------------------------------------------------
+-- Debug: reset spawn
+----------------------------------------------------
+
+function dbg_reset_pdx_spawn()
+	save_var(db.actor, PDX_SPAWNER.save_key, nil)
+	printf("[PDX DBG] Reset '%s' spawn flag — will respawn next time you enter Zaton.", PDX_SPAWNER.section)
+end
+
+----------------------------------------------------
+-- Initialization
+----------------------------------------------------
+
+function on_game_start()
+	RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+end

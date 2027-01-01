@@ -1,0 +1,17 @@
+![supplies_2]
+aim_t2				    = 1, 1
+407						= 1, 1	                                               
+507						= 1, 1	                                             
+509						= 1, 1	
+dppro					= 1, 1
+
+![supplies_4]
+aim_t2_magd				= 1, 0.75											
+e0t2_magd_unity			= 1, 0.75									
+uh1_magd_unity			= 1, 0.75	
+atacr	                = 1, 0.75
+
+![supplies_5]
+uh1_voodoo				= 1, 0.2										   	                                              	                                            
+drs						= 1, 0.2                                                	                                            
+atacr_voodoo			= 1, 0.70

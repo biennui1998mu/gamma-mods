@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+
+	<string id="st_wpn_pdx">
+		<text>Maxim PDX</text>
+	</string>
+	<string id="st_wpn_pdx_descr">
+		<text>The Maxim PDX is a compact personal defense weapon, designed for close-quarters combat with minimal sound signature when suppressed. It made a name for itself being a reliable and maneuverable weapon favored by elite mercenaries and ISG forces who need speed and ample firepower in tight, unpredictable environments.\n \n
+		%c[ui_gray_3]ATTACHMENTS:\n \n
+		%c[ui_gray_3]REFLEX SIGHTS:\n
+		%c[d_purple] %c[ui_gray_2] Barska Ac10632, OKP2 Reflex, Aimpoint Acro, Aimpoint T2, Wilcox BossXE, Eotech EXPS2, EKP8-18 Reflex, Holosun HE510, Mepro, Sig Romeo 4, Sig Romeo 8, P1x42 Reflex, Vortex AMG UH2 \n \n
+		%c[ui_gray_3]MAGNIFIED OPTICS:\n
+		%c[d_purple] %c[ui_gray_2] Trijicon Acog, C79, Eotech EXPS, Monstrum Prism, AN/PN23 Night Vision Scope, Vortex RazorHD Gen II, Elcan Specter, T12 Thermal, Trihawk Prism, Vulcan Night Vision Scope\n \n
+		%c[ui_gray_3]SILENCER:\n
+		%c[d_purple] • %c[ui_gray_2] NATO \n \n
+		</text>
+	</string>
+
+	<string id="st_wpn_pdx_terminal">
+		<text>"Terminal"</text>
+	</string>
+	<string id="st_wpn_pdx_terminal_descr">
+		<text>Designed and outfitted to hunt down its enemies, this unique configuration of the Maxim PDX was intended for both day and night time engagements, outfitted with a unique suppressor and flip to side thermal sight system: she is as deadly as she is pretty.\n \n
+		%c[ui_gray_3]ATTACHMENTS:\n \n
+		%c[ui_gray_3]OPTICSs:\n
+		%c[d_purple] %c[ui_gray_2] Vortex UH1 w Voodoo FTS Thermal \n \n
+		%c[ui_gray_3]SILENCER:\n
+		%c[d_purple] %c[ui_gray_2] Maxim PDX Wrapped Suppressor \n \n
+		</text>
+	</string>
+	
+</string_table>
