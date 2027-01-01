@@ -1,0 +1,167 @@
+--[[
+  Anh Em Zone Fixpack - party direction + distance
+  Adds to each xrRazom party nameplate (right side of the screen):
+    - a left column spanning the name and health rows: an arrow pointing to that player, relative to where you are looking
+      (up = straight ahead, right = turn right, down = behind you)
+    - under the arrow, the distance in metres; name and health bar move right of it
+  Shows "--" when the player is not on your level / not streamed in.
+  Wraps xrr_peer_hud.UIPeerList without editing it. Arrows refresh 10x per second,
+  distances with the arrows; nothing runs every frame.
+]]
+
+local ARROW_MS = 100
+local TWO_PI = 2 * math.pi
+
+local cfg = { enabled = true, arrow = true, dist = true, flip = false }
+
+local function load_cfg()
+    if not ui_mcm then return end
+    local function g(k, def) local v = ui_mcm.get("aez_peer_nav/" .. k); if v == nil then return def end; return v end
+    cfg.enabled = g("enabled", true)
+    cfg.arrow   = g("arrow", true)
+    cfg.dist    = g("dist", true)
+    cfg.flip    = g("flip", false)
+end
+
+local function fmt_dist(m)
+    if m < 1000 then return string.format("%dm", math.floor(m + 0.5)) end
+    return string.format("%.1fkm", m / 1000)
+end
+
+-- angle (radians) of the target relative to the camera's forward direction, clockwise, 0..2pi
+local function bearing(target_pos)
+    local cam, dir = device().cam_pos, device().cam_dir
+    local dx, dz = target_pos.x - cam.x, target_pos.z - cam.z
+    local rel = math.atan2(dx, dz) - math.atan2(dir.x, dir.z)
+    return rel % TWO_PI
+end
+
+local function update_nav(self)
+    if not (self and self.slots and self._aez_map and db.actor) then return end
+    local P = XrrPlayers()
+    for n, s in ipairs(self.slots) do
+        if s.aez_dist then
+            local idx = s.base:IsShown() and self._aez_map[n]
+            local obj
+            if cfg.enabled and idx then
+                local cid = P:GetPeerLocalIdAt(idx)
+                obj = cid and cid > 0 and level.object_by_id(cid)
+            end
+            if cfg.enabled and idx and obj then
+                local pos = obj:position()
+                if cfg.dist then
+                    s.aez_dist:SetText(fmt_dist(db.actor:position():distance_to(pos)))
+                    s.aez_dist:Show(true)
+                else
+                    s.aez_dist:Show(false)
+                end
+                if cfg.arrow then
+                    local rel = bearing(pos)
+                    s.aez_arrow:SetHeading(cfg.flip and rel or (TWO_PI - rel) % TWO_PI)
+                    local clr = self.name_clr and self.name_clr[s._state or "ok"]
+                    if clr then s.aez_arrow:SetTextureColor(clr) end
+                    s.aez_arrow:Show(true)
+                else
+                    s.aez_arrow:Show(false)
+                end
+            else
+                s.aez_dist:SetText(cfg.enabled and idx and cfg.dist and "--" or "")
+                s.aez_dist:Show(cfg.enabled and idx and cfg.dist and true or false)
+                s.aez_arrow:Show(false)
+            end
+        end
+    end
+end
+
+local function patch()
+    local C = xrr_peer_hud and xrr_peer_hud.UIPeerList
+    if not C or C._aez_nav then return end
+
+    local orig_init = C.InitControls
+    function C:InitControls()
+        orig_init(self)
+        local xml = CScriptXmlInit()
+        xml:ParseFile("ui_aez_peer_nav.xml")
+        for _, s in ipairs(self.slots) do
+            s.aez_dist  = xml:InitTextWnd("aez_peer_nav:dist",  s.base)
+            s.aez_arrow = xml:InitStatic ("aez_peer_nav:arrow", s.base)
+            utils_xml.correct_ratio(s.aez_dist)
+            utils_xml.correct_ratio(s.aez_arrow)
+            s.aez_dist:SetFont(GetFontSmall())          -- same font as the name
+            s.aez_arrow:EnableHeading(true)
+            s.aez_dist:Show(false); s.aez_arrow:Show(false)
+            -- left column spanning the name row and the health row:
+            --   arrow centred in the name row, distance centred in the health row
+            local np, nw, nh = s.name:GetWndPos(), s.name:GetWidth(), s.name:GetHeight()
+            local hp, hw, hh = s.hp:GetWndPos(), s.hp:GetWidth(), s.hp:GetHeight()
+            local col_x, col_w = s.aez_dist:GetWndPos().x, s.aez_dist:GetWidth()
+            local top    = np.y
+            local mid    = np.y + nh
+            local bottom = math.max(hp.y + hh, mid + s.aez_dist:GetHeight())
+            local aw = s.aez_arrow:GetWidth()
+            local ah = s.aez_arrow:GetHeight()
+            s.aez_arrow:SetWndPos(vector2():set(col_x + (col_w - aw) / 2, top + (nh - ah) / 2))
+            s.aez_dist:SetWndPos(vector2():set(col_x, mid))
+            s.aez_dist:SetWndSize(vector2():set(col_w, bottom - mid))
+            -- name and health bar start right of the column, keeping their right edges
+            local left = col_x + col_w + 2
+            local n_right, h_right = np.x + nw, hp.x + hw
+            if n_right - left > 8 then
+                s.name:SetWndPos(vector2():set(left, np.y))
+                s.name:SetWndSize(vector2():set(n_right - left, nh))
+            end
+            if h_right - left > 8 then
+                s.hp:SetWndPos(vector2():set(left, hp.y))
+                s.hp:SetWndSize(vector2():set(h_right - left, hh))
+            end
+        end
+    end
+
+    local orig_repaint = C.Repaint
+    function C:Repaint()
+        orig_repaint(self)
+        -- same slot order as xrr_peer_hud's Repaint: peers with a nickname, up to the slot count
+        self._aez_map = {}
+        local P, shown = XrrPlayers(), 0
+        for i = 1, P:GetPeerCount() do
+            if shown >= #self.slots then break end
+            if P:GetPeerNicknameAt(i) ~= "" then
+                shown = shown + 1
+                self._aez_map[shown] = i
+            end
+        end
+        local ok, err = pcall(update_nav, self)
+        if not ok then printf("![aez_peer_nav] %s", tostring(err)) end
+    end
+
+    C._aez_nav = true
+end
+
+local tmr = 0
+local function actor_on_update()
+    local tg = time_global()
+    if tg < tmr then return end
+    tmr = tg + ARROW_MS
+    local hud = xrr_peer_hud and xrr_peer_hud.HUD
+    if hud then pcall(update_nav, hud) end
+end
+
+local function on_option_change()
+    load_cfg()
+end
+
+function on_mcm_load()
+    return { id = "aez_peer_nav", sh = true, gr = {
+        { id = "enabled", type = "check", val = 1, def = true },
+        { id = "arrow",   type = "check", val = 1, def = true },
+        { id = "dist",    type = "check", val = 1, def = true },
+        { id = "flip",    type = "check", val = 1, def = false },
+    } }
+end
+
+function on_game_start()
+    load_cfg()
+    patch()
+    RegisterScriptCallback("actor_on_update", actor_on_update)
+    RegisterScriptCallback("on_option_change", on_option_change)
+end

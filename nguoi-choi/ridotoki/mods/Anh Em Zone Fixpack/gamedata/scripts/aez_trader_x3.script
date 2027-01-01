@@ -1,0 +1,134 @@
+--[[
+  Anh Em Zone Fixpack - trader stock multiplier (default x3)
+  Every trader restock is multiplied by the MCM value (AEZ Trader Stock): each item
+  the restock adds (vanilla buy_supplies plus GAMMA's trader_autoinject extras) gets
+  mult-1 more copies. A fraction is a chance: x2.5 = 1 extra copy, plus a second one
+  half the time. x1 turns it off. Without MCM the default below is used.
+
+  How: trade_manager.update stamps resupply_time when (and only when) it restocks.
+  Around each call that could restock, the trader's item ids are noted; if the stamp
+  changed, the items that appear afterwards are the new stock and are copied.
+  Items already owned (old stock, the trader's own gear) are never copied, so stock
+  does not compound across restocks. Order of wrapping with trader_autoinject does
+  not matter.
+
+  Black Market Extended: the guns and outfits it adds to its own traders are rare on
+  purpose and tracked by that mod one by one, so they are never copied.
+
+  xrRazom: restock runs on the host only (a peer's trade_manager.update is replaced
+  by xrRazom and never restocks), and the copies are ordinary alife items the host
+  replicates like any other stock.
+]]
+
+local MULT_DEF = 3   -- default multiplier (MCM: AEZ Trader Stock)
+local MULT_MAX = 50  -- MCM cap: every copy is an alife object
+local DELAY = 2.0   -- seconds after restock: buy_supplies items and the 0.1 s autoinject extras are online by then
+
+local pending = {}  -- npc id -> set of item ids owned before the restock
+
+local function owned_ids(npc)
+    local ids = {}
+    npc:iterate_inventory(function(_, item) ids[item:id()] = true end, npc)
+    return ids
+end
+
+local function may_restock(id, force_refresh)
+    if force_refresh then return true end
+    local t = trade_manager.get_trade_profile(id, "resupply_time")
+    if not t then return true end
+    local ct = game.CTime()
+    ct:set(t.Y, t.M, t.D, t.h, t.m, t.s, t.ms)
+    local restock_time = game_difficulties.get_eco_factor("restock") or 24
+    return game.get_game_time():diffSec(ct) >= restock_time * 3600
+end
+
+function get_mult()
+    local v = ui_mcm and ui_mcm.get("aez_trader_x3/mult")
+    v = tonumber(v) or MULT_DEF
+    if v < 1 then v = 1 elseif v > MULT_MAX then v = MULT_MAX end
+    return v
+end
+
+-- stock that Black Market Extended rolls for this trader (nil-safe when it is not installed)
+local function is_black_market(npc, sec)
+    if not (black_market_trade and black_market_core) then return false end
+    if not black_market_trade.get_policy_for_trader(npc) then return false end
+    local data = black_market_core.get_weapon_data(sec)
+    return data ~= nil and data.supply_level ~= nil
+end
+
+local function multiply(npc_id)
+    local before = pending[npc_id]
+    pending[npc_id] = nil
+    local npc = before and level.object_by_id(npc_id)
+    if not (npc and npc:alive()) then return true end
+
+    local in_slot = {}
+    for i = 1, 12 do
+        local it = npc:item_in_slot(i)
+        if it then in_slot[it:id()] = true end
+    end
+
+    local new_items = {}
+    npc:iterate_inventory(function(_, item)
+        local id = item:id()
+        if not before[id] and not in_slot[id] then
+            new_items[#new_items + 1] = item
+        end
+    end, npc)
+
+    local mult = get_mult()
+    local added = 0
+    for _, item in ipairs(new_items) do
+        local sec = item:section()
+        if not ini_sys:r_bool_ex(sec, "quest_item", false) and not is_black_market(npc, sec) then
+            local t
+            if IsAmmo(item) then
+                t = { ammo = item:ammo_get_count() }
+            elseif IsItem("multiuse", sec) then
+                t = { uses = item:get_remaining_uses() }
+            end
+            local extra = math.floor(mult - 1)
+            if math.random() < (mult - 1) - extra then extra = extra + 1 end
+            for _ = 1, extra do
+                alife_create_item(sec, npc, t)
+                added = added + 1
+            end
+        end
+    end
+    printf("[AEZ] trader x%s: %s restocked %s items, added %s", mult, npc:name(), #new_items, added)
+    return true
+end
+
+local function patch()
+    if trade_manager._aez_x3 then return end
+    local orig = trade_manager.update
+    trade_manager.update = function(npc, force_refresh, ...)
+        local id = npc and npc:id()
+        local cfg = id and get_mult() > 1 and trade_manager.get_trade_profile(id, "cfg_ltx")
+        if (XrrIsClient and XrrIsClient()) or not cfg or pending[id]
+            or not trade_manager.get_trade_cfg(cfg) or not may_restock(id, force_refresh) then
+            return orig(npc, force_refresh, ...)
+        end
+        local stamp  = trade_manager.get_trade_profile(id, "resupply_time")
+        local before = owned_ids(npc)
+        local r = orig(npc, force_refresh, ...)
+        local now = trade_manager.get_trade_profile(id, "resupply_time")
+        if now and now ~= stamp then
+            pending[id] = before
+            CreateTimeEvent("aez_trader_x3", "aez_trader_x3_" .. id, DELAY, multiply, id)
+        end
+        return r
+    end
+    trade_manager._aez_x3 = true
+end
+
+function on_mcm_load()
+    return { id = "aez_trader_x3", sh = true, gr = {
+        { id = "mult", type = "input", val = 2, def = MULT_DEF, min = 1, max = MULT_MAX },
+    } }
+end
+
+function on_game_start()
+    patch()
+end

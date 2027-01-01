@@ -1,0 +1,268 @@
+--[[
+    SHORT_RANGE_BLOOD_PROFILER V1.0
+    Performance profiler for the blood mod.
+    
+    Toggle via MCM: Blood > General > Enable Debug (reuses existing toggle)
+    Press NUMPAD_0 to dump stats to console + log
+    Press NUMPAD_DECIMAL to reset counters
+    
+    Hooks into place_blood_wm and tracks:
+    - CPU time per system (os.clock delta)
+    - Wallmark placement count per system
+    - Ray cast count per system
+    - Total callback time
+    
+    Shows live overlay every 2 seconds via news_manager tip.
+    Full dump to console on keypress for copy/paste analysis.
+]]
+
+local enabled = false
+local SAMPLE_WINDOW = 2.0  -- seconds between HUD updates
+local last_hud_time = 0
+
+-- Per-system accumulators (reset each sample window)
+local sys_time = {}      -- system_name -> total os.clock seconds this window
+local sys_wm_count = {}  -- system_name -> wallmark placements this window
+local sys_ray_count = {} -- system_name -> ray casts this window
+local sys_calls = {}     -- system_name -> number of times entered this window
+local callback_time = 0  -- total time in on_before_hit_after_calcs this window
+local callback_count = 0 -- number of callbacks this window
+local total_wm = 0
+local total_rays = 0
+
+-- Lifetime accumulators (reset on keypress only)
+local life_sys_time = {}
+local life_sys_wm = {}
+local life_sys_rays = {}
+local life_total_time = 0
+local life_total_wm = 0
+local life_total_rays = 0
+local life_samples = 0
+
+-- Timing stack
+local _clock_stack = {}
+
+-- ─────────────────────────────────────────────────────────────────────
+-- PUBLIC API: called by main script
+-- ─────────────────────────────────────────────────────────────────────
+
+function is_enabled()
+    if ui_mcm then
+        local val = ui_mcm.get("blood/general/enable_debug")
+        if val ~= nil then return val end
+    end
+    return false
+end
+
+-- Call at start of a system block
+function begin_sample(system_name)
+    if not is_enabled() then return end
+    _clock_stack[system_name] = os.clock()
+end
+
+-- Call at end of a system block
+function end_sample(system_name)
+    if not is_enabled() then return end
+    local start = _clock_stack[system_name]
+    if not start then return end
+    local dt = os.clock() - start
+    _clock_stack[system_name] = nil
+    
+    sys_time[system_name] = (sys_time[system_name] or 0) + dt
+    sys_calls[system_name] = (sys_calls[system_name] or 0) + 1
+    life_sys_time[system_name] = (life_sys_time[system_name] or 0) + dt
+end
+
+-- Call when a wallmark is placed (from place_blood_wm)
+function count_wm(system_name)
+    if not is_enabled() then return end
+    sys_wm_count[system_name] = (sys_wm_count[system_name] or 0) + 1
+    total_wm = total_wm + 1
+    life_sys_wm[system_name] = (life_sys_wm[system_name] or 0) + 1
+    life_total_wm = life_total_wm + 1
+end
+
+-- Call when a geometry ray is cast
+function count_ray(system_name)
+    if not is_enabled() then return end
+    sys_ray_count[system_name] = (sys_ray_count[system_name] or 0) + 1
+    total_rays = total_rays + 1
+    life_sys_rays[system_name] = (life_sys_rays[system_name] or 0) + 1
+    life_total_rays = life_total_rays + 1
+end
+
+-- Call at start/end of main callback
+function begin_callback()
+    if not is_enabled() then return end
+    _clock_stack["__callback__"] = os.clock()
+end
+
+function end_callback()
+    if not is_enabled() then return end
+    local start = _clock_stack["__callback__"]
+    if not start then return end
+    local dt = os.clock() - start
+    _clock_stack["__callback__"] = nil
+    callback_time = callback_time + dt
+    callback_count = callback_count + 1
+    life_total_time = life_total_time + dt
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- HUD UPDATE
+-- ─────────────────────────────────────────────────────────────────────
+
+local function build_report(use_life)
+    local t_data = use_life and life_sys_time or sys_time
+    local w_data = use_life and life_sys_wm or sys_wm_count
+    local r_data = use_life and life_sys_rays or sys_ray_count
+    
+    -- Collect all system names
+    local systems = {}
+    local seen = {}
+    for name, _ in pairs(t_data) do
+        if not seen[name] then systems[#systems + 1] = name; seen[name] = true end
+    end
+    for name, _ in pairs(w_data) do
+        if not seen[name] then systems[#systems + 1] = name; seen[name] = true end
+    end
+    
+    -- Sort by time descending (biggest offenders first)
+    table.sort(systems, function(a, b)
+        return (t_data[a] or 0) > (t_data[b] or 0)
+    end)
+    
+    return systems, t_data, w_data, r_data
+end
+
+local function format_hud()
+    local systems, t_data, w_data, r_data = build_report(false)
+    
+    local lines = {}
+    lines[#lines + 1] = string.format("[SRB PROFILER] %.1fs window | %d hits | %d wm | %d rays",
+        SAMPLE_WINDOW, callback_count, total_wm, total_rays)
+    
+    if callback_time > 0 then
+        lines[#lines + 1] = string.format("  CALLBACK: %.2fms avg (%.2fms total)",
+            (callback_time / math.max(callback_count, 1)) * 1000,
+            callback_time * 1000)
+    end
+    
+    for i, name in ipairs(systems) do
+        if i > 8 then break end  -- top 8 only for HUD
+        local t = (t_data[name] or 0) * 1000
+        local w = w_data[name] or 0
+        local r = r_data[name] or 0
+        local c = sys_calls[name] or 0
+        lines[#lines + 1] = string.format("  %-14s %6.2fms  %3dw  %3dr  %3dc", name, t, w, r, c)
+    end
+    
+    return table.concat(lines, "\\n")
+end
+
+local function format_full_dump()
+    local systems, t_data, w_data, r_data = build_report(true)
+    
+    local lines = {}
+    lines[#lines + 1] = "═══════════════════════════════════════════════"
+    lines[#lines + 1] = "  SRB PROFILER — LIFETIME STATS"
+    lines[#lines + 1] = string.format("  Samples: %d | Total time: %.1fms | WM: %d | Rays: %d",
+        life_samples, life_total_time * 1000, life_total_wm, life_total_rays)
+    lines[#lines + 1] = "═══════════════════════════════════════════════"
+    lines[#lines + 1] = string.format("  %-16s %8s  %6s  %6s  %6s", "SYSTEM", "TIME ms", "WM", "RAYS", "% TIME")
+    lines[#lines + 1] = "  ───────────────────────────────────────────"
+    
+    for _, name in ipairs(systems) do
+        local t = (t_data[name] or 0) * 1000
+        local w = w_data[name] or 0
+        local r = r_data[name] or 0
+        local pct = life_total_time > 0 and ((t_data[name] or 0) / life_total_time * 100) or 0
+        lines[#lines + 1] = string.format("  %-16s %8.2f  %6d  %6d  %5.1f%%", name, t, w, r, pct)
+    end
+    
+    lines[#lines + 1] = "  ───────────────────────────────────────────"
+    lines[#lines + 1] = string.format("  %-16s %8.2f  %6d  %6d  100.0%%", "TOTAL",
+        life_total_time * 1000, life_total_wm, life_total_rays)
+    lines[#lines + 1] = "═══════════════════════════════════════════════"
+    
+    return table.concat(lines, "\n")
+end
+
+local function reset_window()
+    sys_time = {}
+    sys_wm_count = {}
+    sys_ray_count = {}
+    sys_calls = {}
+    callback_time = 0
+    callback_count = 0
+    total_wm = 0
+    total_rays = 0
+    life_samples = life_samples + 1
+end
+
+local function reset_all()
+    reset_window()
+    life_sys_time = {}
+    life_sys_wm = {}
+    life_sys_rays = {}
+    life_total_time = 0
+    life_total_wm = 0
+    life_total_rays = 0
+    life_samples = 0
+    printf("SRB PROFILER: All counters reset")
+end
+
+-- ─────────────────────────────────────────────────────────────────────
+-- UPDATE LOOP
+-- ─────────────────────────────────────────────────────────────────────
+
+local function on_actor_update()
+    if not is_enabled() then return end
+    
+    local now = time_global() / 1000.0
+    if now - last_hud_time >= SAMPLE_WINDOW then
+        last_hud_time = now
+        
+        if callback_count > 0 or total_wm > 0 then
+            local msg = format_hud()
+            if db.actor and news_manager then
+                news_manager.send_tip(db.actor, msg, nil, "default", SAMPLE_WINDOW * 1000 + 500, nil, nil)
+            end
+        end
+        
+        reset_window()
+    end
+end
+
+local function on_key_press(dik)
+    if not is_enabled() then return end
+    
+    -- NUMPAD_0: dump full stats
+    if dik == DIK_keys.DIK_NUMPAD0 then
+        local dump = format_full_dump()
+        printf(dump)
+        -- Also log to file
+        local f = io.open("gamedata\\\\srb_profiler_dump.txt", "w")
+        if f then
+            f:write(dump)
+            f:close()
+            printf("SRB PROFILER: Dump saved to gamedata\\srb_profiler_dump.txt")
+        end
+        if db.actor then
+            news_manager.send_tip(db.actor, "SRB PROFILER: Stats dumped to console + file", nil, "default", 3000, nil, nil)
+        end
+    end
+    
+    -- NUMPAD_DECIMAL: reset all
+    if dik == DIK_keys.DIK_DECIMAL then
+        reset_all()
+        if db.actor then
+            news_manager.send_tip(db.actor, "SRB PROFILER: Counters reset", nil, "default", 2000, nil, nil)
+        end
+    end
+end
+
+function on_game_start()
+    RegisterScriptCallback("actor_on_update", on_actor_update)
+    RegisterScriptCallback("on_key_press", on_key_press)
+end

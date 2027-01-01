@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<!-- Anh Em Zone Fixpack: overlay widgets for aez_alerts.script (sizes/positions set at runtime) -->
+<w>
+	<aez_fill x="0" y="0" width="10" height="10" stretch="1"/>
+	<aez_label x="0" y="0" width="30" height="10">
+		<text font="small" r="255" g="255" b="255" a="255" align="c" vert_align="t"/>
+	</aez_label>
+</w>

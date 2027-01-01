@@ -1,0 +1,1829 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+<!--  MAIN  -->
+<string id="ui_mcm_menu_blood">
+<text>Painter of the Zone</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 1: GENERAL  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_general">
+<text>General</text>
+</string>
+<string id="ui_mcm_blood_general_title">
+<text>General Settings</text>
+</string>
+<string id="ui_mcm_blood_general_enable_debug">
+<text>Enable Debug Mode</text>
+</string>
+<string id="ui_mcm_blood_general_enable_debug_desc">
+<text>Shows debug raycasts and logging in console.</text>
+</string>
+<string id="ui_mcm_blood_general_enable_npc_on_npc">
+<text>Enable NPC-on-NPC Effects</text>
+</string>
+<string id="ui_mcm_blood_general_enable_npc_on_npc_desc">
+<text>When enabled, NPC-on-NPC combat creates wallmarks, particles, and dismemberment. May impact performance in large firefights.</text>
+</string>
+<string id="ui_mcm_blood_general_particle_debug">
+<text>Particle Debug Mode</text>
+</string>
+<string id="ui_mcm_blood_general_particle_debug_desc">
+<text>Hold a knife and left/right click to cycle through all blood particles one by one. Middle click replays current particle.</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 2: WALLMARKS  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_wm">
+<text>Wallmarks</text>
+</string>
+<!--  Global  -->
+<string id="ui_mcm_blood_wm_global_title">
+<text>Global Scaling</text>
+</string>
+<string id="ui_mcm_blood_wm_global_size_mult">
+<text>Master Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_wm_global_size_mult_desc">
+<text>Multiplies the size of ALL blood decals.</text>
+</string>
+<string id="ui_mcm_blood_wm_lifetime">
+<text>Wallmark Lifetime (sec)</text>
+</string>
+<string id="ui_mcm_blood_wm_lifetime_desc">
+<text>How long blood decals remain visible.</text>
+</string>
+<string id="ui_mcm_blood_wm_delay">
+<text>Spawn Delay (sec)</text>
+</string>
+<string id="ui_mcm_blood_wm_delay_desc">
+<text>Minimum time between wallmark spawns.</text>
+</string>
+<!--  Offset  -->
+<string id="ui_mcm_blood_wm_offset_title">
+<text>Z-Fighting Prevention</text>
+</string>
+<string id="ui_mcm_blood_wm_global_wm_offset">
+<text>Surface Offset (m)</text>
+</string>
+<string id="ui_mcm_blood_wm_global_wm_offset_desc">
+<text>Distance to push wallmarks away from surfaces. Increase if you see flickering.</text>
+</string>
+<string id="ui_mcm_blood_wm_culling_enable">
+<text>Enable Proximity Culling</text>
+</string>
+<string id="ui_mcm_blood_wm_culling_enable_desc">
+<text>Prevents wallmarks from spawning too close together.</text>
+</string>
+<string id="ui_mcm_blood_wm_culling_dist">
+<text>Culling Distance (m)</text>
+</string>
+<string id="ui_mcm_blood_wm_culling_dist_desc">
+<text>Minimum distance between wallmarks.</text>
+</string>
+<!--  Physics  -->
+<string id="ui_mcm_blood_wm_physics_title">
+<text>Physics</text>
+</string>
+<string id="ui_mcm_blood_wm_gravity">
+<text>Gravity Strength</text>
+</string>
+<string id="ui_mcm_blood_wm_gravity_desc">
+<text>How strongly blood is pulled downward.</text>
+</string>
+<string id="ui_mcm_blood_wm_bounce_spread">
+<text>Bounce Spread</text>
+</string>
+<string id="ui_mcm_blood_wm_bounce_spread_desc">
+<text>Random spread added to blood trajectories.</text>
+</string>
+<string id="ui_mcm_blood_wm_bounce_angle">
+<text>Rotation Randomness</text>
+</string>
+<string id="ui_mcm_blood_wm_bounce_angle_desc">
+<text>Maximum random rotation for decals (0-360).</text>
+</string>
+<!--  Performance  -->
+<string id="ui_mcm_blood_wm_perf_title">
+<text>Performance</text>
+</string>
+<string id="ui_mcm_blood_wm_enable_spatial_cache">
+<text>Enable Spatial Cache</text>
+</string>
+<string id="ui_mcm_blood_wm_enable_spatial_cache_desc">
+<text>Caches raycast results to reduce calculations. Improves FPS.</text>
+</string>
+<string id="ui_mcm_blood_wm_shotgun_lock_enable">
+<text>Enable Shotgun Lock</text>
+</string>
+<string id="ui_mcm_blood_wm_shotgun_lock_enable_desc">
+<text>Prevents exit spray spam when shotguns trigger dismemberment.</text>
+</string>
+<string id="ui_mcm_blood_wm_shotgun_lock_duration">
+<text>Lock Duration (ms)</text>
+</string>
+<string id="ui_mcm_blood_wm_shotgun_lock_duration_desc">
+<text>How long to block exit spray after dismemberment.</text>
+</string>
+<!--  Dynamic Wallmarks  -->
+<string id="ui_mcm_blood_wm_dynamic_wm_enable">
+<text>Enable Dynamic Wallmarks</text>
+</string>
+<string id="ui_mcm_blood_wm_dynamic_wm_enable_desc">
+<text>When enabled, blood wallmarks can land on NPC and mutant meshes in addition to world surfaces. Rays use static+dynamic collision. May impact performance.</text>
+</string>
+<!--  Textures  -->
+<string id="ui_mcm_blood_wm_tex_title">
+<text>Texture Types</text>
+</string>
+<string id="ui_mcm_blood_wm_enable_normal">
+<text>Enable Normal Textures</text>
+</string>
+<string id="ui_mcm_blood_wm_enable_drip">
+<text>Enable Drip Textures</text>
+</string>
+<string id="ui_mcm_blood_wm_enable_splash">
+<text>Enable Splash Textures</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 3: WOUNDS  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_wounds">
+<text>Wounds & Floor</text>
+</string>
+<string id="ui_mcm_blood_wounds_body_title">
+<text>Body Wound Marks</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_exit_wound">
+<text>Enable Exit Wounds</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_exit_wound_desc">
+<text>Places an exit wound decal on the opposite side of the NPC from bullet entry. Size varies by ammo type.</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_power_overlay">
+<text>Enable Power Hit Overlay</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_power_overlay_desc">
+<text>Adds a secondary blood splatter on top of entry and exit wounds when a powerful hit is dealt.</text>
+</string>
+<string id="ui_mcm_blood_wounds_power_overlay_threshold">
+<text>Wound Probability (%)</text>
+</string>
+<string id="ui_mcm_blood_wounds_power_overlay_threshold_desc">
+<text>Base chance for entry overlay and exit wound per hit. Actual chance scales with ammo power — pistols trigger less often, rifles and slugs more. 0 = never, 100 = always regardless of weapon.</text>
+</string>
+<string id="ui_mcm_blood_wounds_wound_ray_offset">
+<text>Wound Ray Offset</text>
+</string>
+<string id="ui_mcm_blood_wounds_wound_ray_offset_desc">
+<text>Distance the entry/exit wound rays start from the bone. Higher = rays start further from the body. Increase if wounds appear inside the mesh, decrease if rays miss the body.</text>
+</string>
+<string id="ui_mcm_blood_wounds_overlay_max_size">
+<text>Entry Overlay Max Size</text>
+</string>
+<string id="ui_mcm_blood_wounds_overlay_max_size_desc">
+<text>Maximum size for entry mist overlay wallmarks. Lower to prevent stretching on curved body parts. Default 0.35.</text>
+</string>
+<string id="ui_mcm_blood_wounds_exit_wound_max_size">
+<text>Exit Wound Max Size</text>
+</string>
+<string id="ui_mcm_blood_wounds_exit_wound_max_size_desc">
+<text>Maximum size for exit wound wallmarks. Lower to prevent stretching on curved body parts. Default 0.15.</text>
+</string>
+<string id="ui_mcm_blood_wounds_floor_title">
+<text>Floor Blood</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_floor">
+<text>Enable Floor Blood</text>
+</string>
+<string id="ui_mcm_blood_wounds_size">
+<text>Floor Blood Size</text>
+</string>
+<string id="ui_mcm_blood_wounds_pool_title">
+<text>Blood Pools</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_pool">
+<text>Enable Blood Pools</text>
+</string>
+<string id="ui_mcm_blood_wounds_size_pool">
+<text>Pool Size</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 4: SPRAY  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_spray">
+<text>Exit Spray</text>
+</string>
+<string id="ui_mcm_blood_spray_title">
+<text>Exit Spray System</text>
+</string>
+<string id="ui_mcm_blood_spray_spray_cnt_min">
+<text>Min Spray Count</text>
+</string>
+<string id="ui_mcm_blood_spray_spray_cnt_max">
+<text>Max Spray Count</text>
+</string>
+<string id="ui_mcm_blood_spray_spray_range">
+<text>Spray Range (m)</text>
+</string>
+<string id="ui_mcm_blood_spray_spray_spread">
+<text>Spray Spread</text>
+</string>
+<string id="ui_mcm_blood_spray_splatter_cap">
+<text>Max Splatter Size</text>
+</string>
+<!--  Exit Cascade  -->
+<string id="ui_mcm_blood_spray_cascade_title">
+<text>Exit Cascade</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_enable">
+<text>Enable Exit Cascade</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_enable_desc">
+<text>Burst of tiny blood droplets that rain down along the bullet path from the exit wound. Probability scales with ammo power.</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_chance">
+<text>Base Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_chance_desc">
+<text>Base probability. Scaled by sqrt(ammo power) — pistols rarely, rifles usually.</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_count_min">
+<text>Droplet Count Min</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_count_max">
+<text>Droplet Count Max</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_spread_min">
+<text>Scatter Spread Min</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_spread_max">
+<text>Scatter Spread Max</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_range">
+<text>Ray Range (m)</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_size_min">
+<text>Droplet Size Min</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_size_max">
+<text>Droplet Size Max</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_travel_min">
+<text>Travel Min (m)</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_travel_min_desc">
+<text>Minimum distance along bullet path where cascade droplets start appearing.</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_travel_max">
+<text>Travel Max (m)</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_travel_max_desc">
+<text>Maximum distance along bullet path where cascade droplets reach.</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_chain_chance">
+<text>Chain Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_chain_chance_desc">
+<text>Each placed droplet has this chance to spawn another from where it landed.</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_chain_depth">
+<text>Max Chain Depth</text>
+</string>
+<string id="ui_mcm_blood_spray_cascade_chain_depth_desc">
+<text>Maximum chain links per droplet. Higher = longer splatter trails.</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 4.5: DEAD BODY  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_deadbody">
+<text>Dead Body</text>
+</string>
+<string id="ui_mcm_blood_deadbody_title">
+<text>Dead Body Impact Effects</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable">
+<text>Enable Dead Body Effects</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_desc">
+<text>Master toggle for all blood effects when shooting dead NPCs. Disable to completely skip dead body processing for maximum performance.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_throttle_ms">
+<text>Throttle Interval (ms)</text>
+</string>
+<string id="ui_mcm_blood_deadbody_throttle_ms_desc">
+<text>Minimum time between dead body effect passes per NPC. At 100ms only ~10 hits/sec per corpse will produce effects. Higher = better FPS when mag dumping bodies. 0 = no throttle (old behavior).</text>
+</string>
+<string id="ui_mcm_blood_deadbody_systems_title">
+<text>Per-System Toggles</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_spray">
+<text>Dead Body Spray</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_spray_desc">
+<text>Directional blood splatter from impact point on dead bodies.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_spray_count">
+<text>Spray Direction Count</text>
+</string>
+<string id="ui_mcm_blood_deadbody_spray_count_desc">
+<text>Number of directional rays per dead body hit. Lower = fewer raycasts = better FPS.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_spray_range">
+<text>Spray Range (m)</text>
+</string>
+<string id="ui_mcm_blood_deadbody_spray_range_desc">
+<text>How far dead body spray raycasts travel.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_exit_spray">
+<text>Exit Spray on Dead</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_exit_spray_desc">
+<text>Exit spray wallmarks on dead NPCs. Each hit fires 3-6 raycasts.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_cascade">
+<text>Cascade on Dead</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_cascade_desc">
+<text>Satellite droplet cascade on dead NPCs. This is the most expensive system — 15-30+ chained raycasts per hit. Disable first if FPS drops when shooting corpses.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_body_trail">
+<text>Body Trail on Dead</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_body_trail_desc">
+<text>Blood drip trails on dead NPC mesh. Creates ongoing timed events that stack with rapid fire.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_floor">
+<text>Floor Blood on Dead</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_floor_desc">
+<text>Floor blood wallmarks when shooting dead NPCs.</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_pool">
+<text>Blood Pool on Dead</text>
+</string>
+<string id="ui_mcm_blood_deadbody_enable_pool_desc">
+<text>Blood pool under dead NPCs on hit.</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 5: BLEEDING  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_bleeding">
+<text>Bleeding</text>
+</string>
+<string id="ui_mcm_blood_bleeding_title">
+<text>Bleeding System</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_enable">
+<text>Enable Bleeding</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_hp_thresh">
+<text>Low Health Threshold</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_chance_low">
+<text>Bleed Chance (Low HP)</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_chance_high">
+<text>Bleed Chance (High HP)</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_dur_base">
+<text>Base Duration (sec)</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_rate_fast">
+<text>Fast Drip Rate</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_rate_slow">
+<text>Slow Drip Rate</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_sz_min">
+<text>Min Drip Size</text>
+</string>
+<string id="ui_mcm_blood_bleeding_bleed_sz_max">
+<text>Max Drip Size</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 6: ARTERIAL  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_arterial">
+<text>Arterial Spray</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_title">
+<text>Fluid Arterial (New)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_enable">
+<text>Enable Fluid Arterial</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_killing_blow_only">
+<text>Killing Blow Only</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_killing_blow_only_desc">
+<text>When enabled, fluid arterial only fires on the hit that kills the target. Produces a continuous cascade burst instead of a persistent spray.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_duration_min">
+<text>KB Duration Min (s)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_duration_min_desc">
+<text>Minimum duration of the killing blow cascade effect in seconds.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_duration_max">
+<text>KB Duration Max (s)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_duration_max_desc">
+<text>Maximum duration of the killing blow cascade effect in seconds.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_tick_rate">
+<text>KB Tick Rate</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_tick_rate_desc">
+<text>How fast the cascade updates in seconds. Lower = smoother tracking and more blood. 0.01 is fastest.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_drop_count">
+<text>KB Floor Drops Per Tick</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_drop_count_desc">
+<text>Number of blood drops fired downward each tick. More drops = messier floor splatter.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_wall_count">
+<text>KB Wall Drops Per Tick</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_wall_count_desc">
+<text>Number of blood drops fired upward each tick to hit walls. Set 0 to disable wall splatter.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_spread_min">
+<text>KB Spread Min</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_spread_min_desc">
+<text>Minimum random spread applied to each drop direction.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_spread_max">
+<text>KB Spread Max</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_spread_max_desc">
+<text>Maximum random spread applied to each drop direction.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_gravity_min">
+<text>KB Gravity Min</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_gravity_min_desc">
+<text>Minimum downward gravity pull on floor drops. Higher = drops land closer to the body.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_gravity_max">
+<text>KB Gravity Max</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_gravity_max_desc">
+<text>Maximum downward gravity pull on floor drops.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_range">
+<text>KB Ray Range</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_range_desc">
+<text>Maximum distance each drop ray can travel in meters.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_size_min">
+<text>KB Drop Size Min</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_size_min_desc">
+<text>Minimum wallmark size for cascade drops.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_size_max">
+<text>KB Drop Size Max</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_size_max_desc">
+<text>Maximum wallmark size for cascade drops.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_chain_chance">
+<text>KB Chain Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_chain_chance_desc">
+<text>Probability each placed drop spawns another from where it landed.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_chain_depth">
+<text>KB Chain Depth</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_chain_depth_desc">
+<text>Maximum number of times a drop can chain from its landing point.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_spray_angle">
+<text>KB Spray Angle</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_kb_spray_angle_desc">
+<text>Angle between floor and wall ray fans in degrees. 90 = right angle (default L shape). Lower = more acute (rays converge). Higher = more obtuse (rays spread apart).</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_enable">
+<text>Hitbox Trigger</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_enable_desc">
+<text>Replace the global trigger chance with per-bone probabilities. Hits to bones not listed below will not trigger arterial spray.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_neck">
+<text>Neck Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_neck_desc">
+<text>Probability of arterial spray when the neck is hit.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_jaw">
+<text>Jaw Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_jaw_desc">
+<text>Probability of arterial spray when the jaw is hit.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_l_upperarm">
+<text>Left Upper Arm Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_l_upperarm_desc">
+<text>Probability of arterial spray when the left upper arm is hit.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_r_upperarm">
+<text>Right Upper Arm Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_r_upperarm_desc">
+<text>Probability of arterial spray when the right upper arm is hit.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_l_thigh">
+<text>Left Thigh Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_l_thigh_desc">
+<text>Probability of arterial spray when the left thigh is hit.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_r_thigh">
+<text>Right Thigh Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_hitbox_r_thigh_desc">
+<text>Probability of arterial spray when the right thigh is hit.</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_pulse_enable">
+<text>Enable Pulse Effect</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_chance">
+<text>Trigger Chance (%)</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_size_mult">
+<text>Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_flow_rate">
+<text>Flow Rate</text>
+</string>
+<string id="ui_mcm_blood_arterial_new_arterial_bpm">
+<text>Heartbeat BPM</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_particles_enable">
+<text>Enable Fluid Particles</text>
+</string>
+<string id="ui_mcm_blood_arterial_classic_title">
+<text>Classic Arterial</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_enable">
+<text>Enable Classic Arterial</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_duration_min">
+<text>Min Duration (sec)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_duration_max">
+<text>Max Duration (sec)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_bpm_min">
+<text>Min BPM</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_bpm_max">
+<text>Max BPM</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_delay">
+<text>Start Delay (sec)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray_range">
+<text>Ray Range (m)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray_height">
+<text>All Rays Height Offset (m above bone)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_size_mult">
+<text>Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_use_splash">
+<text>Use Splash Textures</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_use_all_normal">
+<text>Use All Normal Textures</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_particles_enable">
+<text>Enable Classic Particles</text>
+</string>
+<!--  Fluid Particle Toggles  -->
+<string id="ui_mcm_blood_arterial_fluid_part_desc">
+<text>Fluid System Particles (Randomized)</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_02">
+<text>blood_imp_02</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_03">
+<text>blood_imp_03</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_10">
+<text>blood_imp_10</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_11">
+<text>blood_imp_11</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_30">
+<text>blood_imp_30</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_31">
+<text>blood_imp_31</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_33">
+<text>blood_imp_33</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_34">
+<text>blood_imp_34</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_19">
+<text>blood_imp_19</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_21">
+<text>blood_imp_21</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_22">
+<text>blood_imp_22</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_24">
+<text>blood_imp_24</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_27">
+<text>blood_imp_27</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_imp_28">
+<text>blood_imp_28</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_n_spl">
+<text>new_blood_spl</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_n_spt">
+<text>new_blood_spt</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_ex_rnd">
+<text>exit_rnd</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_ex_rth">
+<text>exit_rth</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_ex_th">
+<text>exit_th</text>
+</string>
+<string id="ui_mcm_blood_arterial_fluid_p_w_ex_r">
+<text>wound_exit_r</text>
+</string>
+<!--  Classic Arterial Secondary Ray  -->
+<string id="ui_mcm_blood_arterial_ray2_desc">
+<text>Secondary Ray (Arc/Gravity)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray2_dist">
+<text>Ray 2 Distance</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray2_gravity">
+<text>Ray 2 Gravity</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray2_offset_fwd">
+<text>Ray 2 Forward Offset</text>
+</string>
+<string id="ui_mcm_blood_arterial_ray3_desc">
+<text>Downward Cast Ray (fires from above onto ground/NPCs)</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray3_dist">
+<text>Ray 3 Distance</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_ray3_spread">
+<text>Ray 3 Spread</text>
+</string>
+<string id="ui_mcm_blood_arterial_pos_desc">
+<text>Arterial Position Offsets</text>
+</string>
+<string id="ui_mcm_blood_arterial_arterial_offset_fwd">
+<text>Forward Offset</text>
+</string>
+<!--  Classic Arterial Particle Toggles  -->
+<string id="ui_mcm_blood_arterial_part_desc">
+<text>Arterial Particles (Randomized)</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_up_spl">
+<text>Up Splash</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_tear">
+<text>Headshot Tear</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_burst">
+<text>Head Burst</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_gush">
+<text>Gush</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_back">
+<text>Back Splash</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_02">
+<text>blood_imp_02</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_03">
+<text>blood_imp_03</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_10">
+<text>blood_imp_10</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_11">
+<text>blood_imp_11</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_30">
+<text>blood_imp_30</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_31">
+<text>blood_imp_31</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_33">
+<text>blood_imp_33</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_34">
+<text>blood_imp_34</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_19">
+<text>blood_imp_19</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_21">
+<text>blood_imp_21</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_22">
+<text>blood_imp_22</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_24">
+<text>blood_imp_24</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_27">
+<text>blood_imp_27</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_imp_28">
+<text>blood_imp_28</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_n_spl">
+<text>new_blood_spl</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_n_spt">
+<text>new_blood_spt</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_ex_rnd">
+<text>exit_rnd</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_ex_rth">
+<text>exit_rth</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_ex_th">
+<text>exit_th</text>
+</string>
+<string id="ui_mcm_blood_arterial_art_p_w_ex_r">
+<text>wound_exit_r</text>
+</string>
+<!--  Wounds Tab - Missing Settings  -->
+<string id="ui_mcm_blood_wounds_enable_static_size">
+<text>Use Static Size</text>
+</string>
+<string id="ui_mcm_blood_wounds_enable_avoid_wallmark">
+<text>Avoid Existing Wallmarks</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 7: MELEE  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_melee">
+<text>Melee</text>
+</string>
+<string id="ui_mcm_blood_melee_title">
+<text>Melee Blood System</text>
+</string>
+<string id="ui_mcm_blood_melee_melee_enable">
+<text>Enable Melee Blood</text>
+</string>
+<string id="ui_mcm_blood_melee_melee_ray_count">
+<text>Splatter Count</text>
+</string>
+<string id="ui_mcm_blood_melee_melee_size_mult">
+<text>Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_melee_melee_spread">
+<text>Hit Spread</text>
+</string>
+<string id="ui_mcm_blood_melee_melee_angle_min">
+<text>Min Spray Angle</text>
+</string>
+<string id="ui_mcm_blood_melee_melee_angle_max">
+<text>Max Spray Angle</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 8: DISMEMBERMENT  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_dismemberment">
+<text>Dismemberment</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_title">
+<text>Dismemberment System</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable">
+<text>Enable Dismemberment</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_stalker">
+<text>Enable for Stalkers</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_threshold_stalker">
+<text>Stalker Threshold</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_threshold_stalker_desc">
+<text>Damage required to dismember stalkers. Lower = easier.</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_mutant">
+<text>Enable for Mutants</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_threshold_mutant">
+<text>Mutant Threshold</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_bone_removal">
+<text>Enable Bone Removal</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_bone_removal_desc">
+<text>Actually hides the bone mesh. Disable for blood only.</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_head">
+<text>Head Only Mode</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_head_desc">
+<text>Only allow head dismemberment.</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_wm_title">
+<text>Dismemberment Wallmarks</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_dismemberment">
+<text>Enable Dismemberment WM</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dismemberment_distance">
+<text>Spray Distance</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dismemberment_count">
+<text>Splatter Count</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dismemberment_wm_size">
+<text>Wallmark Size</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_stump_wm_size">
+<text>Stump Wound Size</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_stump_wm_size_desc">
+<text>Size of the blood wound texture placed on the dismemberment stump. Independent from other wound size controls.</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_stump_wm_offset">
+<text>Stump Wound Offset</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_stump_wm_offset_desc">
+<text>How far the stump wallmark is pushed outward from the body center. Increase if the wound appears inside the mesh. Default 0.2.</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_particles_title">
+<text>Dismemberment Particles</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dism_p_enable">
+<text>Enable Debris Particles</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dism_p_skull">
+<text>Skull Debris</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dism_p_skull_00">
+<text>Skull Debris 00</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dism_p_skull_01">
+<text>Skull Debris 01</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_dism_p_skull_02">
+<text>Skull Debris 02</text>
+</string>
+<string id="ui_mcm_blood_dismemberment_enable_debug">
+<text>Enable Debug</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 9: EXPLOSIVES  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_explosives">
+<text>Explosives</text>
+</string>
+<string id="ui_mcm_blood_explosives_title">
+<text>Explosion Blood System</text>
+</string>
+<string id="ui_mcm_blood_explosives_enable">
+<text>Enable Explosion Blood</text>
+</string>
+<string id="ui_mcm_blood_explosives_ray_count">
+<text>Ray Count</text>
+</string>
+<string id="ui_mcm_blood_explosives_size_mult">
+<text>Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_explosives_spread">
+<text>Spread</text>
+</string>
+<string id="ui_mcm_blood_explosives_bounce_angle">
+<text>Rotation Randomness</text>
+</string>
+<string id="ui_mcm_blood_explosives_enable_ground">
+<text>Enable Ground Splatters</text>
+</string>
+<string id="ui_mcm_blood_explosives_enable_walls">
+<text>Enable Wall Splatters</text>
+</string>
+<string id="ui_mcm_blood_explosives_enable_debug">
+<text>Enable Debug</text>
+</string>
+<!--  ================================================================  -->
+<!--  ================================================================  -->
+<!--  PERFORMANCE BUDGET  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_budget">
+<text>Performance</text>
+</string>
+<string id="ui_mcm_blood_budget_title">
+<text>Wallmark Budget System</text>
+</string>
+<string id="ui_mcm_blood_budget_enable">
+<text>Enable Budget System</text>
+</string>
+<string id="ui_mcm_blood_budget_enable_desc">
+<text>Master toggle for all performance optimization. Tracks wallmark density per area and automatically reduces placements when zones get saturated.</text>
+</string>
+<string id="ui_mcm_blood_budget_max_effect_range">
+<text>Max Effect Range (m)</text>
+</string>
+<string id="ui_mcm_blood_budget_max_effect_range_desc">
+<text>Hard cutoff distance from the player. Hits beyond this range skip ALL blood processing — no rays, no wallmarks, no timed events. Zero = unlimited. Default 60m covers typical engagement range with headroom.</text>
+</string>
+<string id="ui_mcm_blood_budget_cell_budget">
+<text>Cell Budget (max wallmarks)</text>
+</string>
+<string id="ui_mcm_blood_budget_cell_budget_desc">
+<text>Maximum wallmarks allowed in a 5m grid cell. New placements are skipped when a cell is full. Lower = better FPS in heavy combat, higher = more blood.</text>
+</string>
+<string id="ui_mcm_blood_budget_skeleton_budget_mult">
+<text>Skeleton Budget Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_skeleton_budget_mult_desc">
+<text>Skeleton wallmarks (on NPC bodies) use this fraction of the cell budget. 0.5 = half the budget of static wallmarks. Skeleton marks are more expensive to render.</text>
+</string>
+<string id="ui_mcm_blood_budget_culling_title">
+<text>Smart Culling</text>
+</string>
+<string id="ui_mcm_blood_budget_smart_culling_enable">
+<text>Enable Smart Culling</text>
+</string>
+<string id="ui_mcm_blood_budget_smart_culling_enable_desc">
+<text>Automatically reduces wallmark lifetime as an area fills up. Blood fades faster in saturated zones so the engine has fewer marks to render.</text>
+</string>
+<string id="ui_mcm_blood_budget_min_lifetime_mult">
+<text>Minimum Lifetime Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_min_lifetime_mult_desc">
+<text>When a cell is nearly full, new wallmark lifetime is multiplied by this value. 0.2 = blood fades 5x faster in saturated areas.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_title">
+<text>Distance LOD</text>
+</string>
+<string id="ui_mcm_blood_budget_distance_lod_enable">
+<text>Enable Distance LOD</text>
+</string>
+<string id="ui_mcm_blood_budget_distance_lod_enable_desc">
+<text>Reduce wallmark count and size for kills far from the player. Saves FPS on distant firefights you can barely see.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_close_range">
+<text>Close Range (m)</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_close_range_desc">
+<text>Within this distance, full quality — no reduction.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_range">
+<text>Mid Range (m)</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_range_desc">
+<text>At this distance, mid-level reduction kicks in.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_range">
+<text>Far Range (m)</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_range_desc">
+<text>Beyond this distance, maximum reduction.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_skip">
+<text>Mid Skip Chance</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_skip_desc">
+<text>Probability of skipping a wallmark at mid range. 0.3 = 30% of wallmarks skipped.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_skip">
+<text>Far Skip Chance</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_skip_desc">
+<text>Probability of skipping a wallmark at far range.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_size_mult">
+<text>Mid Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_size_mult_desc">
+<text>Wallmark size multiplier at mid range.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_size_mult">
+<text>Far Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_size_mult_desc">
+<text>Wallmark size multiplier at far range.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_title">
+<text>NPC-on-NPC Reduction</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_reduction_enable">
+<text>Enable NPC Reduction</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_reduction_enable_desc">
+<text>When NPCs shoot each other, skip expensive systems and reduce wallmark counts. Player shots are always full quality.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_count_mult">
+<text>NPC Count Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_count_mult_desc">
+<text>Spray/cascade counts are multiplied by this for NPC-on-NPC hits. 0.5 = half the droplets.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_size_mult">
+<text>NPC Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_size_mult_desc">
+<text>Wallmark size multiplier for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_extra_skip_chance">
+<text>NPC Extra Skip Chance</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_extra_skip_chance_desc">
+<text>Additional probability of skipping wallmarks for NPC-on-NPC hits, on top of distance LOD.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_wall_drip">
+<text>Skip Wall Drips</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_wall_drip_desc">
+<text>Disable wall drip trails entirely for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_body_trail">
+<text>Skip Body Trails</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_body_trail_desc">
+<text>Disable body wound trails for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_floor">
+<text>Skip Floor Blood</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_floor_desc">
+<text>Disable floor blood for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_pool">
+<text>Skip Blood Pools</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_pool_desc">
+<text>Disable blood pools for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_exit_wound">
+<text>Skip Exit Wounds</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_exit_wound_desc">
+<text>Disable entry/exit wound raycasts for NPC-on-NPC hits. These are expensive (2 geometry rays per hit).</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_power_overlay">
+<text>Skip Power Overlay</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_power_overlay_desc">
+<text>Disable power overlay mist for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_cascade">
+<text>Skip Cascade Droplets</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_cascade_desc">
+<text>Disable exit spray cascade for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_bleeding">
+<text>Skip Bleeding System</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_bleeding_desc">
+<text>Disable bleeding drip trails for NPC-on-NPC hits.</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_arterial">
+<text>Skip Arterial Spray</text>
+</string>
+<string id="ui_mcm_blood_budget_npc_skip_arterial_desc">
+<text>Disable arterial spray for NPC-on-NPC hits. Off by default — arterial is a key visual even for background combat.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_title">
+<text>Budget Exemptions</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_arterial">
+<text>Exempt: Arterial Spray</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_arterial_desc">
+<text>Arterial spray bypasses all budget throttling — density cap, distance LOD, smart culling, and NPC reduction. Always fires at full quality.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_cascade">
+<text>Exempt: Cascade Droplets</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_cascade_desc">
+<text>Exit spray cascade bypasses all budget controls. Warning: cascades are expensive (up to 30 raycasts per hit).</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_exit_wound">
+<text>Exempt: Exit Wounds</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_exit_wound_desc">
+<text>Entry overlay and exit wound raycasts bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_exit_spray">
+<text>Exempt: Exit Spray</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_exit_spray_desc">
+<text>Exit spray wallmarks bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_wall_drip">
+<text>Exempt: Wall Drips</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_wall_drip_desc">
+<text>Wall drip trails bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_body_trail">
+<text>Exempt: Body Trails</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_body_trail_desc">
+<text>Body wound trails bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_floor_wm">
+<text>Exempt: Floor Blood</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_floor_wm_desc">
+<text>Floor blood splats bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_pool_wm">
+<text>Exempt: Blood Pools</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_pool_wm_desc">
+<text>Growing blood pools bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_bleeding">
+<text>Exempt: Bleeding</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_bleeding_desc">
+<text>Bleeding drip trails bypass budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_dead_spray">
+<text>Exempt: Dead Body Spray</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_dead_spray_desc">
+<text>Dead body hit splatter bypasses budget controls.</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_melee">
+<text>Exempt: Melee</text>
+</string>
+<string id="ui_mcm_blood_budget_exempt_melee_desc">
+<text>Melee hit blood bypasses budget controls.</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 10: PARTICLES  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_particles">
+<text>Particles</text>
+</string>
+<string id="ui_mcm_blood_particles_title">
+<text>Particle Effects</text>
+</string>
+<string id="ui_mcm_blood_particles_enable">
+<text>Enable Particles</text>
+</string>
+<string id="ui_mcm_blood_particles_enable_armor_feedback">
+<text>Enable Armor Feedback</text>
+</string>
+<string id="ui_mcm_blood_particles_hit_enable">
+<text>Hit Particles</text>
+</string>
+<string id="ui_mcm_blood_particles_hit_exclusive">
+<text>Hit Exclusive</text>
+</string>
+<string id="ui_mcm_blood_particles_headshot_enable">
+<text>Headshot Particles</text>
+</string>
+<string id="ui_mcm_blood_particles_headshot_exclusive">
+<text>Headshot Exclusive</text>
+</string>
+<string id="ui_mcm_blood_particles_fingers_enable">
+<text>Finger Particles</text>
+</string>
+<string id="ui_mcm_blood_particles_fingers_option">
+<text>Finger Option</text>
+</string>
+<string id="ui_mcm_blood_particles_fingers_size_min">
+<text>Finger Size Min</text>
+</string>
+<string id="ui_mcm_blood_particles_fingers_size_max">
+<text>Finger Size Max</text>
+</string>
+<string id="ui_mcm_blood_particles_dismemberment_enable">
+<text>Dismemberment Particles</text>
+</string>
+<string id="ui_mcm_blood_particles_limit">
+<text>Enable Buffer Limit</text>
+</string>
+<string id="ui_mcm_blood_particles_ttl">
+<text>Particle TTL (sec)</text>
+</string>
+<string id="ui_mcm_blood_particles_buffer_max_size">
+<text>Buffer Max Size</text>
+</string>
+<string id="ui_mcm_blood_particles_enable_debug">
+<text>Enable Debug</text>
+</string>
+<string id="ui_mcm_blood_particles_debug_distance">
+<text>Debug Distance</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 11: BULLET TIME  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_bullettime">
+<text>Bullet Time</text>
+</string>
+<string id="ui_mcm_blood_bullettime_title">
+<text>Bullet Time System</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable">
+<text>Enable Bullet Time</text>
+</string>
+<string id="ui_mcm_blood_bullettime_time_speed">
+<text>Time Scale</text>
+</string>
+<string id="ui_mcm_blood_bullettime_time_speed_desc">
+<text>How slow time moves. 0.2 = 20% speed.</text>
+</string>
+<string id="ui_mcm_blood_bullettime_length">
+<text>Duration (sec)</text>
+</string>
+<string id="ui_mcm_blood_bullettime_trigger_chance">
+<text>Trigger Chance</text>
+</string>
+<string id="ui_mcm_blood_bullettime_cougar_title">
+<text>Cougar Deadeye Mode</text>
+</string>
+<string id="ui_mcm_blood_bullettime_cougar_mode">
+<text>Enable Cougar Mode</text>
+</string>
+<string id="ui_mcm_blood_bullettime_cougar_radius">
+<text>Detection Radius</text>
+</string>
+<string id="ui_mcm_blood_bullettime_cougar_base_time">
+<text>Base Duration (ms)</text>
+</string>
+<string id="ui_mcm_blood_bullettime_cougar_stack_time">
+<text>Stack Time Bonus (ms)</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_sounds">
+<text>Enable Sounds</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_screenfx">
+<text>Enable Screen Effects</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_screenfx_gravi">
+<text>Gravi Effect</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_screenfx_brighten">
+<text>Brighten Effect</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_screenfx_contrast">
+<text>Contrast Effect</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_screenfx_psychic">
+<text>Psychic Effect</text>
+</string>
+<string id="ui_mcm_blood_bullettime_smooth_start">
+<text>Smooth Start</text>
+</string>
+<string id="ui_mcm_blood_bullettime_smooth_start_factor">
+<text>Start Smoothing Factor</text>
+</string>
+<string id="ui_mcm_blood_bullettime_smooth_end">
+<text>Smooth End</text>
+</string>
+<string id="ui_mcm_blood_bullettime_smooth_end_factor">
+<text>End Smoothing Factor</text>
+</string>
+<string id="ui_mcm_blood_bullettime_enable_debug">
+<text>Enable Debug</text>
+</string>
+<!--  ================================================================  -->
+<!--  TAB 12: KILL CAM  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_killcam">
+<text>Kill Cam</text>
+</string>
+<string id="ui_mcm_blood_killcam_title">
+<text>Kill Camera System</text>
+</string>
+<string id="ui_mcm_blood_killcam_enable">
+<text>Enable Kill Cam</text>
+</string>
+<string id="ui_mcm_blood_killcam_time_speed">
+<text>Time Scale</text>
+</string>
+<string id="ui_mcm_blood_killcam_length">
+<text>Duration (sec)</text>
+</string>
+<string id="ui_mcm_blood_killcam_distance">
+<text>Camera Distance</text>
+</string>
+<string id="ui_mcm_blood_killcam_trigger_range">
+<text>Trigger Range</text>
+</string>
+<string id="ui_mcm_blood_killcam_safemode_distance">
+<text>Safe Mode Distance</text>
+</string>
+<string id="ui_mcm_blood_killcam_gamify">
+<text>Gamification Level</text>
+</string>
+<string id="ui_mcm_blood_killcam_smooth_start">
+<text>Smooth Start</text>
+</string>
+<string id="ui_mcm_blood_killcam_smooth_start_factor">
+<text>Start Smoothing Factor</text>
+</string>
+<string id="ui_mcm_blood_killcam_smooth_end">
+<text>Smooth End</text>
+</string>
+<string id="ui_mcm_blood_killcam_smooth_end_factor">
+<text>End Smoothing Factor</text>
+</string>
+<!--  ================================================================  -->
+<!--  WALL DRIPS  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_walldrip">
+<text>Wall Drips</text>
+</string>
+<string id="ui_mcm_blood_walldrip_title">
+<text>Wall Drip System</text>
+</string>
+<string id="ui_mcm_blood_walldrip_enable">
+<text>Enable Wall Drips</text>
+</string>
+<string id="ui_mcm_blood_walldrip_enable_desc">
+<text>When enough blood wallmarks accumulate on the same wall area, spawns tight overlapping drip trails that crawl downward until they hit the floor or a corner.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wall_angle_threshold">
+<text>Wall Angle Threshold</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wall_angle_threshold_desc">
+<text>How vertical a surface must be to count as a wall and trigger drips. Lower degrees = stricter (only near-vertical walls). Higher degrees = shallower surfaces also drip. Default 30 degrees from horizontal.</text>
+</string>
+<!--  Trigger  -->
+<string id="ui_mcm_blood_walldrip_trigger_title">
+<text>Accumulation Trigger</text>
+</string>
+<string id="ui_mcm_blood_walldrip_accum_threshold">
+<text>Hit Threshold</text>
+</string>
+<string id="ui_mcm_blood_walldrip_accum_threshold_desc">
+<text>Number of blood wallmarks that must land in the same wall area before drips trigger. 1 = every wall hit drips. 2+ = drips only where blood is stacking up.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_splash_weight">
+<text>Splash Hit Weight</text>
+</string>
+<string id="ui_mcm_blood_walldrip_splash_weight_desc">
+<text>How many hits a splash texture counts as toward the accumulation threshold. At weight 3 and threshold 2, a single splash instantly triggers drips. Splash textures indicate heavier blood impact so drips are more likely.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_accum_decay">
+<text>Accumulation Decay (sec)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_accum_decay_desc">
+<text>If no new blood lands in a wall area for this long, its hit count resets. Prevents stale single hits from counting toward the threshold minutes later.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_cooldown">
+<text>Post-Trigger Cooldown (sec)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_cooldown_desc">
+<text>After drips fire in an area, ignore new hits for this long. Prevents rapid-fire spam from shotguns and automatic weapons.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_defer_delay">
+<text>Defer Delay (sec)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_defer_delay_desc">
+<text>Wall drips wait this long after the last hit before spawning. Resets on each new hit. Drips start once the wall stops taking fire.</text>
+</string>
+<!--  Trail Settings  -->
+<string id="ui_mcm_blood_walldrip_trails_title">
+<text>Trail Settings</text>
+</string>
+<string id="ui_mcm_blood_walldrip_trail_count_min">
+<text>Min Trail Count</text>
+</string>
+<string id="ui_mcm_blood_walldrip_trail_count_min_desc">
+<text>Minimum number of drip trails spawned per trigger.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_trail_count_max">
+<text>Max Trail Count</text>
+</string>
+<string id="ui_mcm_blood_walldrip_trail_count_max_desc">
+<text>Maximum number of drip trails spawned per trigger.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_scatter_horizontal">
+<text>Horizontal Scatter (m)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_scatter_horizontal_desc">
+<text>How far trails can randomly spawn left/right of the impact point. Each trail picks a random position within this range.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_scatter_vertical">
+<text>Vertical Scatter (m)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_scatter_vertical_desc">
+<text>How far trails can randomly spawn above/below the impact point. Gives trails different starting heights so they don't all begin from the same line.</text>
+</string>
+<!--  Overlap  -->
+<string id="ui_mcm_blood_walldrip_overlap_title">
+<text>Overlap Control</text>
+</string>
+<string id="ui_mcm_blood_walldrip_overlap">
+<text>Decal Overlap</text>
+</string>
+<string id="ui_mcm_blood_walldrip_overlap_desc">
+<text>How much each drip decal overlaps the previous one. 0.0 = edge-to-edge (no overlap). 0.5 = half overlap. 0.9+ = heavy stacking (decals nearly on top of each other). Higher values = denser, wetter-looking trails.</text>
+</string>
+<!--  Size and Taper  -->
+<string id="ui_mcm_blood_walldrip_size_title">
+<text>Drip Size and Taper</text>
+</string>
+<string id="ui_mcm_blood_walldrip_drip_size_min">
+<text>Min Drip Size</text>
+</string>
+<string id="ui_mcm_blood_walldrip_drip_size_min_desc">
+<text>Smallest wallmark size. Once a trail locks to this size it stays here all the way to the floor.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_drip_size_max">
+<text>Max Drip Size</text>
+</string>
+<string id="ui_mcm_blood_walldrip_drip_size_max_desc">
+<text>Largest wallmark size at the start of a trail. Each trail starts between min and max.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_taper_rate">
+<text>Taper Rate</text>
+</string>
+<string id="ui_mcm_blood_walldrip_taper_rate_desc">
+<text>Per-step size multiplier during the taper phase. 1.0 = no taper. 0.995 = gradual shrink. Lower = faster thinning before locking to min size.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_lock_step_min">
+<text>Size Lock Step (Min)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_lock_step_min_desc">
+<text>Earliest step a trail can lock to minimum size. Each trail picks a random lock point between min and max for varied profiles.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_lock_step_max">
+<text>Size Lock Step (Max)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_lock_step_max_desc">
+<text>Latest step a trail can lock to minimum size. Wide range between min and max = more variation between trails.</text>
+</string>
+<!--  Geometry Termination  -->
+<string id="ui_mcm_blood_walldrip_termination_title">
+<text>Trail Termination</text>
+</string>
+<string id="ui_mcm_blood_walldrip_floor_threshold">
+<text>Floor Detection Threshold</text>
+</string>
+<string id="ui_mcm_blood_walldrip_floor_threshold_desc">
+<text>Minimum angle from horizontal a surface must be to count as a floor and stop the drip. Default 45 degrees — only surfaces within 45 degrees of flat will pool. Higher = stricter (only near-flat floors pool).</text>
+</string>
+<string id="ui_mcm_blood_walldrip_angle_threshold">
+<text>Corner Detection Threshold</text>
+</string>
+<string id="ui_mcm_blood_walldrip_angle_threshold_desc">
+<text>Minimum angle between wall surfaces that terminates the drip trail. Default 66 degrees — sharp corners stop the trail. Lower = only near-perpendicular joins stop it. Higher = gentle curves also terminate.</text>
+</string>
+<!--  Floor Pooling  -->
+<string id="ui_mcm_blood_walldrip_pool_title">
+<text>Floor Pooling</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_enable">
+<text>Enable Floor Pools</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_enable_desc">
+<text>When a drip trail reaches the floor, grows a puddle from tiny to full size. Creates the appearance of blood collecting where drips land.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_size_min">
+<text>Pool Final Size (Min)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_size_min_desc">
+<text>Smallest final puddle size. Each pool picks a random final size between min and max.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_size_max">
+<text>Pool Final Size (Max)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_size_max_desc">
+<text>Largest final puddle size. Bigger pools take longer to grow to full size.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_grow_rate">
+<text>Pool Grow Rate</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_grow_rate_desc">
+<text>How much the pool size increases per tick. Lower = slower, smoother growth. Higher = pools fill in quickly.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_tick_rate">
+<text>Pool Tick Rate (sec)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_pool_tick_rate_desc">
+<text>How often the pool updates its size. Lower = smoother growth animation. 0.04 is ~25fps.</text>
+</string>
+<!--  Drip Physics  -->
+<string id="ui_mcm_blood_walldrip_physics_title">
+<text>Drip Physics</text>
+</string>
+<string id="ui_mcm_blood_walldrip_tick_rate">
+<text>Animation Tick Rate (sec)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_tick_rate_desc">
+<text>How often each drip trail updates position and checks for wallmark placement. Lower = smoother animation. 0.03 is ~33fps. Increase if you notice performance impact with many active drips.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_velocity_min">
+<text>Min Velocity (m/s)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_velocity_min_desc">
+<text>Slowest drip speed. Very low values (0.001-0.003) give a slow creeping drip. Each trail picks a random velocity between min and max.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_velocity_max">
+<text>Max Velocity (m/s)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_velocity_max_desc">
+<text>Fastest drip speed. Higher values give quicker-running drips. Set close to min for uniform speed, wide apart for varied trails.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_gravity_accel">
+<text>Gravity Acceleration (m/s per tick)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_gravity_accel_desc">
+<text>Velocity increase per tick. Drips gradually speed up as they descend. 0 = constant speed. Very small values (0.0001-0.0005) give a subtle natural acceleration.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wander">
+<text>Wander Strength (m/s)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wander_desc">
+<text>Maximum sideways velocity of the drip trail. This is a real speed — at 0.15 m/s a trail can drift roughly as fast as it falls. Higher values give dramatic cascading curves. Lower values keep trails mostly vertical.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wander_momentum_min">
+<text>Wander Momentum (Min)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wander_momentum_min_desc">
+<text>Lowest momentum a trail can have. Low momentum = jittery, erratic path. Each trail picks a random momentum between min and max.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wander_momentum_max">
+<text>Wander Momentum (Max)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_wander_momentum_max_desc">
+<text>Highest momentum a trail can have. High momentum = long smooth sweeping curves. Wide range between min and max gives varied trail personalities.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_snap_offset">
+<text>Wall Snap Distance (m)</text>
+</string>
+<string id="ui_mcm_blood_walldrip_snap_offset_desc">
+<text>How far to pull the raycast origin away from the wall before casting back. Increase if drips clip through thin walls or fail on curved surfaces.</text>
+</string>
+<string id="ui_mcm_blood_walldrip_min_spacing_mult">
+<text>Min Spacing Multiplier</text>
+</string>
+<string id="ui_mcm_blood_walldrip_min_spacing_mult_desc">
+<text>Minimum distance between placements as a fraction of wallmark size. 0.3 = wallmarks can't be closer than 30% of their size. Scales with wallmark size so small drips stay dense and large drips stay proportional. Increase if the engine is evicting wallmarks.</text>
+</string>
+<!--  ================================================================  -->
+<!--  BODY WOUND TRAILS  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_bodytrail">
+<text>Body Trails</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_title">
+<text>Body Wound Trail System</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_enable">
+<text>Enable Body Wound Trails</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_enable_desc">
+<text>Blood drips down the NPC body from the bullet wound. Fires on every dead body hit and when arterial spray triggers. Drip trails stick to the body mesh and pool on the floor when they reach the bottom.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_duration">
+<text>Duration (sec)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_duration_desc">
+<text>Maximum time in seconds a body trail can run before it stops. Trails also stop if they leave the body or hit max steps.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_max_active">
+<text>Max Active Trails Per NPC</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_max_active_desc">
+<text>Maximum number of body trails that can run simultaneously on one NPC. Prevents stacking from rapid fire. Once at cap, new trails are ignored until existing ones finish.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_defer_delay">
+<text>Defer Delay (sec)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_defer_delay_desc">
+<text>Trails wait this long after the last hit before starting. Resets on each new hit. Prevents trails from firing while the NPC is still being shot — they start once the ragdoll settles.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_trails_title">
+<text>Trail Spawning</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_trail_count_min">
+<text>Trail Count (Min)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_trail_count_min_desc">
+<text>Minimum number of drip trails spawned per hit.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_trail_count_max">
+<text>Trail Count (Max)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_trail_count_max_desc">
+<text>Maximum number of drip trails spawned per hit.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_scatter_horizontal">
+<text>Scatter Horizontal</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_scatter_horizontal_desc">
+<text>How far trails scatter sideways from the hit point on the body surface.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_scatter_vertical">
+<text>Scatter Vertical</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_scatter_vertical_desc">
+<text>How far trails scatter vertically from the hit point on the body surface.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_size_title">
+<text>Size &amp; Taper</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_drip_size_min">
+<text>Drip Size (Min)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_drip_size_min_desc">
+<text>Smallest wallmark size for body trail drips.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_drip_size_max">
+<text>Drip Size (Max)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_drip_size_max_desc">
+<text>Largest wallmark size at the start of a body trail. Tapers down over time.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_overlap">
+<text>Overlap</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_overlap_desc">
+<text>How much consecutive drip marks overlap. Higher = denser, more continuous trail. Lower = more spaced out drips.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_taper_rate">
+<text>Taper Rate</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_taper_rate_desc">
+<text>Each placement multiplies size by this value. 0.99 = gradual taper. 1.0 = no taper.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_lock_step_min">
+<text>Lock Step (Min)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_lock_step_min_desc">
+<text>Minimum placements before drip size locks to minimum. After locking, trail maintains consistent thin drip.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_lock_step_max">
+<text>Lock Step (Max)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_lock_step_max_desc">
+<text>Maximum placements before drip size locks. Each trail picks a random lock point between min and max.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_physics_title">
+<text>Physics</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_tick_rate">
+<text>Tick Rate (sec)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_tick_rate_desc">
+<text>Time between trail ticks. Lower = smoother but more expensive. 0.04 is a good balance.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_velocity_min">
+<text>Velocity (Min)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_velocity_min_desc">
+<text>Slowest drip speed. Each trail picks a random velocity between min and max.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_velocity_max">
+<text>Velocity (Max)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_velocity_max_desc">
+<text>Fastest drip speed at start.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_gravity_accel">
+<text>Gravity Acceleration</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_gravity_accel_desc">
+<text>Drip speeds up each tick by this amount, simulating gravity pulling blood down the body.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_wander">
+<text>Wander Strength</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_wander_desc">
+<text>How much drip trails wander sideways as they flow down. Creates natural irregular drip paths.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_wander_momentum_min">
+<text>Wander Momentum (Min)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_wander_momentum_min_desc">
+<text>Low momentum = jittery path. Each trail picks a random momentum between min and max.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_wander_momentum_max">
+<text>Wander Momentum (Max)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_wander_momentum_max_desc">
+<text>High momentum = smooth sweeping curves.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_snap_offset">
+<text>Body Snap Distance (m)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_snap_offset_desc">
+<text>How far to pull the raycast origin away from the body surface before casting back. Increase if drips clip through the mesh.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_min_spacing_mult">
+<text>Min Spacing Multiplier</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_min_spacing_mult_desc">
+<text>Minimum distance between placements as a fraction of wallmark size. Prevents stacking.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_max_steps">
+<text>Max Steps</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_max_steps_desc">
+<text>Maximum number of ticks per trail before it ends. Safety cap to prevent infinite trails.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_title">
+<text>Floor Pool</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_enable">
+<text>Enable Floor Pool</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_enable_desc">
+<text>When a body trail reaches the bottom of the NPC and falls off, spawn a growing blood pool on the floor below.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_size_min">
+<text>Pool Size (Min)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_size_min_desc">
+<text>Minimum final pool size.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_size_max">
+<text>Pool Size (Max)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_size_max_desc">
+<text>Maximum final pool size.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_grow_rate">
+<text>Pool Grow Rate</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_grow_rate_desc">
+<text>How fast the floor pool grows per tick.</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_tick_rate">
+<text>Pool Tick Rate (sec)</text>
+</string>
+<string id="ui_mcm_blood_bodytrail_pool_tick_rate_desc">
+<text>Time between pool growth ticks.</text>
+</string>
+<!--  ================================================================  -->
+<!--  PERFORMANCE BUDGET  -->
+<!--  ================================================================  -->
+<string id="ui_mcm_blood_budget">
+<text>Performance</text>
+</string>
+<string id="ui_mcm_blood_budget_title">
+<text>Wallmark Performance Budget</text>
+</string>
+<string id="ui_mcm_blood_budget_enable">
+<text>Enable Budget System</text>
+</string>
+<string id="ui_mcm_blood_budget_enable_desc">
+<text>Manages wallmark density to prevent FPS drops in heavy firefight areas. Combines spatial budget caps, smart lifetime culling, and distance-based LOD.</text>
+</string>
+<string id="ui_mcm_blood_budget_cell_budget">
+<text>Cell Budget (max per area)</text>
+</string>
+<string id="ui_mcm_blood_budget_cell_budget_desc">
+<text>Maximum wallmarks allowed in a 5m grid cell. When full, new placements are skipped. Lower = better FPS in carnage zones, higher = more blood visible at once. 150 is a good balance.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_title">
+<text>Distance LOD</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_close_range">
+<text>Close Range (m)</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_close_range_desc">
+<text>Within this distance, full blood effects. No reduction.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_range">
+<text>Mid Range (m)</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_mid_range_desc">
+<text>Between close and mid range, wallmarks have a reduced chance to place.</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_size_mult">
+<text>Far Size Multiplier</text>
+</string>
+<string id="ui_mcm_blood_budget_lod_far_size_mult_desc">
+<text>Wallmarks placed at far range are scaled down by this factor. Smaller marks render faster.</text>
+</string>
+</string_table>

@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+    <string id="ui_mcm_menu_pda_taskboard">
+        <text>%c[255,200,255,200]PDA Taskboard</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_banner">
+        <text>PDA Taskboard</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_scanning_range">
+        <text>Радиус поиска NPC (м)</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_scanning_range_desc">
+        <text>Радиус в метрах, в котором ищутся живые дружественные NPC, готовые дать задание. Враги и исключённые NPC не учитываются. Больше радиус - больше кандидатов и выше нагрузка на CPU.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bounty_variant_count">
+        <text>Целей на выбор в задании "Награда за голову"</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bounty_variant_count_desc">
+        <text>Сколько разных целей предлагает одно задание "Награда за голову". Дополнительные цели показываются отдельными строками в карточке - вы выбираете, какую взять.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_stash_variant_count">
+        <text>Тайников на выбор в задании</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_stash_variant_count_desc">
+        <text>Сколько разных мест тайника предлагает одно задание. Дополнительные локации показываются отдельными строками в карточке - вы выбираете, куда идти.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_manual_refresh_only">
+        <text>Обновлять доску только вручную</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_manual_refresh_only_desc">
+        <text>Если включено, доска не обновляется сама при открытии КПК - нажмите кнопку "Обновить". Задания появятся или обновятся только после ручного обновления.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_taskboard_key">
+        <text>Клавиша открытия доски</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_taskboard_key_desc">
+        <text>Клавиша, открывающая вкладку "Объявления" прямо в КПК. Работает только когда КПК находится в активном слоте.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_companions_give_tasks">
+        <text>Задания от компаньонов</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_companions_give_tasks_desc">
+        <text>Разрешить наёмным компаньонам рядом с вами тоже выдавать задания. Если выключено, учитываются только обычные NPC.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_colorize">
+        <text>Цветное оформление текстов</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_colorize_desc">
+        <text>Подсвечивает в текстах заданий названия фракций и локаций.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_perf_title">
+        <text>Производительность</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_perf_desc">
+        <text>Эти три настройки определяют, как быстро доска заполняется заданиями и как долго длится задержка при открытии доски.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_immediate_npc_threshold">
+        <text>Ближайших NPC сразу</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_immediate_npc_threshold_desc">
+        <text>Когда вы обновляете доску, ближайшие NPC проверяются сразу, остальные добавляются постепенно. Высокое значение - больше заданий видно сразу, но при открытии доски дольше длится задержка.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_npcs_per_frame">
+        <text>NPC за раз</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_npcs_per_frame_desc">
+        <text>Сколько оставшихся NPC проверяется за раз. Больше - доска заполняется быстрее, но выше нагрузка на CPU и риск просадок FPS. Меньше - просадок меньше, но доска заполняется дольше.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_frame_interval">
+        <text>Пауза между порциями NPC (сек)</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_bg_frame_interval_desc">
+        <text>Пауза перед проверкой следующей порции NPC. Меньше - доска заполняется быстрее, но выше риск просадок FPS. Больше - просадок меньше, но доска заполняется дольше.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_logging">
+        <text>Лог доски [TB]</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_logging_desc">
+        <text>Записывает в лог диагностику доски: обновления и очередь NPC. Включайте только для поиска проблем.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_banner">
+        <text>Rare Task Bonus</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_desc">
+        <text>Звёзды начисляются заданиям, которые вы долго не берёте, а также заданиям из локаций, где вы давно не брали ни одного задания. Они видны в списке заданий и дают дополнительные деньги при выполнении.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_enabled">
+        <text>Бонус за редкие задания</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_enabled_desc">
+        <text>Включает рост звёзд у заданий, которые вы долго не берёте, и у заданий из локаций, где вы давно не брали ни одного задания.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_min_per_star">
+        <text>Минимум за одну звезду</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_min_per_star_desc">
+        <text>Гарантированная сумма за каждую звезду. Даже у задания с маленькой наградой бонус будет не меньше этой суммы.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_reward_pct">
+        <text>Процент награды за звезду</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_reward_pct_desc">
+        <text>Сколько процентов награды задания даёт одна звезда. Другие бонусы задания тоже увеличивают выплату.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_hours_per_star">
+        <text>Игровых часов на звезду</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_hours_per_star_desc">
+        <text>Сколько игровых часов должно пройти между попытками повысить звёзды. Дополнительно действует 10-минутный перерыв в реальном времени - нельзя "проспать" рост.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_max_stars">
+        <text>Максимум звёзд</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_max_stars_desc">
+        <text>Сколько звёзд может накопить одно задание. Каждая звезда даёт дополнительные деньги при выполнении.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_star_chance">
+        <text>Шанс повышения звезды</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_star_chance_desc">
+        <text>Шанс получить звезду с течением игрового времени. Как часто это происходит, задаёт настройка "Игровых часов на звезду".</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_rank_affects_chance">
+        <text>Ранг влияет на шанс</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_rank_affects_chance_desc">
+        <text>Если включено, при низком ранге звёзды появляются реже. С повышением ранга штраф пропадает, но шанс никогда не становится выше заданного.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_fail_chance_bonus">
+        <text>Бонус шанса за провал</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_fail_chance_bonus_desc">
+        <text>Каждая неудачная попытка повышает шанс следующей для этого задания, пока звезда не появится. Это защита от затяжных серий неудач.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_init_stars">
+        <text>Начальные звёзды: множитель</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_init_stars_desc">
+        <text>Множитель шанса получить звёзды сразу при первом появлении задания. 0 - начальных звёзд нет. Повторные задания всегда начинаются с нуля.</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_logging">
+        <text>Лог бонуса [RB]</text>
+    </string>
+    <string id="ui_mcm_pda_taskboard_rare_bonus_logging_desc">
+        <text>Записывает в лог попытки повысить звёзды и выплаты бонуса. Включайте только для отладки редкого бонуса.</text>
+    </string>
+</string_table>

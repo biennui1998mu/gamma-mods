@@ -1,0 +1,522 @@
+-- by verdatim, tl;dr, emergency reloads for the beretta 1301 
+-- longer explanation: controls the visibility of an extra bone on the model and some stuff such as activation of the emergency reload. may lead to some issues.
+
+-- also controls the texture on the extra shell !
+
+-- ahhhhhhhhhhhhhhhhhh scripting is good scripting is good scripting is good scripting is good scripting is good scripting is good scripting is good scripting is good scripting is good
+
+-- okay so im going to track whether the shell is attached via a se_var for the object. just a simple true / false (or nil which is false)
+
+-- action plan:
+-- basically when you press r while fully loaded it'll play an animation to attach the shell if it isnt there already
+-- if you press your fire keybind while empty it'll play an animation to put the side shell in and close the chamber, adding one to the ammo count
+
+-- okay first issue. the shell in the side slot may or may not be different to the ammo type of current. 
+-- (actually... lets just ignore that, and just increase ammo count by one, save that as a future problem)
+
+-- so the whole thing launches off of an action (key_press / mouse_click)
+
+local common = animation_common
+local script_name = "kmack_beretta_emergency_reload"
+
+-- is the reloading anim playing?
+reloading = false
+
+-- is the emergency_reload anim playing?
+reloading_emer = false
+
+-- load the shell into the side saddle
+local anm_emer_add = "anm_emergency_reload_add"
+-- perform the emergency reload
+local anm_emer = "anm_emergency_reload"
+
+-- old exes means motion marks will be inaccurate
+-- okay nevermind lmao the version stated earlier, 20261011, doesnt actually have the new changes yet... will just increase the date by 1, hopefully next release has it
+local old_exes = ((get_modded_exes_version() < 99999999 and true) or false)
+
+-- main emergency reload functions --------------------------------------------------------------------------------------------------------------
+
+function actor_on_weapon_before_fire(flags)
+	
+	printf("actor_on_weapon_before_fire called")
+	
+	local wpn = db.actor and db.actor:active_item()
+	if not wpn then return end
+	if not ini_sys:r_bool_ex(wpn:section(), "emergency_reload") then return end
+	if not check_shell(wpn) then return end
+	printf("wpn:get_ammo_in_magazine() is %s", wpn:get_ammo_in_magazine())
+	if (wpn:get_ammo_in_magazine() == 0) and check_shell(wpn) and (wpn:get_state() ~= 7) and (not reloading_emer) then
+		local obj_sec = wpn and wpn:section()
+		local hud_sec = ini_sys:r_string_ex(obj_sec or "", "hud")
+		local anim_exists
+		
+		if axr_main.weapon_is_zoomed then
+			anim_exists = ini_sys:r_string_ex(hud_sec, anm_emer .. "_aim")
+		else
+			anim_exists = ini_sys:r_string_ex(hud_sec, anm_emer)
+		end
+		
+		local anm_name = (axr_main.weapon_is_zoomed and anm_emer .. "_aim") or anm_emer
+		local sound_name = (axr_main.weapon_is_zoomed and "snd_emergency_reload_aim") or "snd_emergency_reload"
+		
+		if anim_exists then
+			wpn:play_hud_motion(anm_name, true, 1, 1, true)
+			local sound = ini_sys:r_string_ex(obj_sec, sound_name)
+			-- play sound if it exists
+			if sound then
+				local snd_object = sound_object(sound)
+				snd_object:play(db.actor, 0, sound_object.s2d)
+			end
+			reloading_emer = true
+			-- if using older exes then just delay the swap by the time in the configs
+			if old_exes then
+				local delay = ini_sys:r_float_ex(obj_sec, anm_name .. "_swap_delay")
+				if delay then
+					CreateTimeEvent(script_name, "emergency_reload_swap", delay, function(obj_id)
+						local obj = get_object_by_id(obj_id)
+						if obj then
+							actor_on_hud_animation_mark(0, "emergency_reload", obj, db.actor)
+						end
+						return true
+					end, wpn:id())
+				end
+			end
+		end
+	end
+		
+end
+
+function on_key_press(key)
+	-- if key is the reload key...
+	if key == bind_to_dik(key_bindings.kWPN_RELOAD) then
+		local wpn = db.actor and db.actor:active_item()
+		local Cwpn = wpn and wpn:cast_Weapon()
+		local obj_sec = wpn and wpn:section()
+		local hud_sec = ini_sys:r_string_ex(obj_sec or "", "hud")
+		
+		-- some small checks first
+		if not wpn then return end
+		if not Cwpn then return end
+		if not obj_sec then return end
+		if not ini_sys:r_bool_ex(obj_sec, "emergency_reload") then return end
+		-- if weapon is zoomed in then dont continue 
+		if axr_main.weapon_is_zoomed then return end
+		if check_shell(wpn) then return end
+		
+		-- if weapon is full...
+		printf("ammo_in_mag is %s, mag_size is %s", wpn:get_ammo_in_magazine(), Cwpn:GetAmmoMagSize())
+		if wpn:get_ammo_in_magazine() == Cwpn:GetAmmoMagSize() and (not reloading) and (wpn:get_ammo_count_for_type() > 0) then
+			local anim_exists = ini_sys:r_string_ex(hud_sec, anm_emer_add)
+			-- this function takes anim name, bMixin, state, speed, end
+			-- end means "does it loop or not?"
+			-- reload state is 7, but swapping to this state means reloading the gun (i think) idle state is 0
+			if not anim_exists then return end
+			wpn:play_hud_motion(anm_emer_add, true, 1, 1, true)
+			local sound = ini_sys:r_string_ex(obj_sec, "snd_emergency_reload_add")
+			-- play sound if it exists
+			if sound then
+				local snd_object = sound_object(sound)
+				snd_object:play(db.actor, 0, sound_object.s2d)
+			end
+			reloading = true
+			-- if using older exes then just delay the swap by the time in the configs
+			if old_exes then
+				local delay = ini_sys:r_float_ex(obj_sec, anm_emer_add .. "_swap_delay")
+				if delay then
+					CreateTimeEvent(script_name, "emergency_reload_add_swap", delay, function(obj_id)
+						local obj = get_object_by_id(obj_id)
+						if obj then
+							actor_on_hud_animation_mark(0, "emergency_reload_add", obj, db.actor)
+						end
+						return true
+					end, wpn:id())
+				end
+			end
+		end
+	end
+end
+
+function load_shell(obj, force_ammo_type, shell_obj)
+	if not obj then return false end
+	
+	local Cwpn = obj and obj:cast_Weapon()
+	if not Cwpn then return false end
+	
+	
+	-- code to take one same ammo type shell from the inventory
+	-- this is an integer
+	local ammo_type = force_ammo_type or obj:get_ammo_type()
+	
+	if (obj:get_ammo_count_for_type() > 0) or (shell_obj) then
+		local ammo_type_sec
+		local function iter(i, f_ammo_type_sec)
+			if i == ammo_type then
+				ammo_type_sec = f_ammo_type_sec
+			end
+		end
+		Cwpn:AmmoTypeForEach(iter)
+		if not ammo_type_sec then return end
+		
+		local shell_box = shell_obj or db.actor:object(ammo_type_sec)
+		if not shell_box then return end
+		
+		local count = shell_box:ammo_get_count()
+		if count == 0 then return end
+		if count ~= 1 then
+			shell_box:ammo_set_count(count - 1)
+		else
+			-- despawn the box if the count is exactly 1
+			alife_release(shell_box)
+		end
+		
+		se_save_var(obj:id(), obj:name(), "emergency_reload_slot", ammo_type)
+	end
+end
+
+function remove_shell(obj, add_to_inventory)
+	if not obj then return false end
+	
+	local shell_type = se_load_var(obj:id(), obj:name(), "emergency_reload_slot")
+	
+	se_save_var(obj:id(), obj:name(), "emergency_reload_slot", nil)
+	
+	-- remove the shell but collect it back in inventory
+	if add_to_inventory then
+		local Cwpn = obj and obj:cast_Weapon()
+		if not Cwpn then return end
+		local ammo_type = shell_type or obj:get_ammo_type()
+		local ammo_type_sec
+		local function iter(i, f_ammo_type_sec)
+			if i == ammo_type then
+				ammo_type_sec = f_ammo_type_sec
+			end
+		end
+		Cwpn:AmmoTypeForEach(iter)
+		
+		alife_create_item(ammo_type_sec, db.actor, {ammo = 1})
+		
+		-- -- iterate through the inventory for unfilled shell boxes and add one to the count if it exists
+		-- local added = false
+		
+		-- local function inv_iter(owner, item)
+			-- if ((item and item:section()) == ammo_type_sec) and (item:ammo_get_count() ~= item:ammo_box_size()) then
+				-- item:ammo_set_count(item:ammo_get_count() + 1)
+				-- added = true
+				-- return true
+			-- end
+		-- end
+		
+		-- db.actor:iterate_inventory(inv_iter, db.actor)
+		
+		-- if not added then
+			-- -- if no unfilled shell boxes found, create one and set its ammo to 1
+			-- alife_create_item(ammo_type_sec, db.actor, {ammo = 1})
+		-- end
+	end
+end
+
+function check_shell(obj)
+	if not obj then return false end
+	return se_load_var(obj:id(), obj:name(), "emergency_reload_slot")
+end
+
+function actor_on_hud_animation_mark(state, mark, obj, owner)
+	printf("motion_mark called, mark is %s", mark)
+
+	if mark == "emergency_reload_add" then
+		-- reload the side shell now!
+		load_shell(obj)
+		reloading = false
+	end
+	
+	if mark == "emergency_reload" then
+		-- emergency_reload now!
+		-- check if shell exists on side slot. should DEFINITELY exist but just in case
+		local ammo_type = check_shell(obj)
+		if ammo_type then
+			remove_shell(obj)
+			obj:set_ammo_type(ammo_type)
+			obj:set_ammo_elapsed(obj:get_ammo_in_magazine() + 1)
+			reloading_emer = false
+		end
+	end	
+end
+
+function actor_on_hud_animation_end(obj, section, motion, state, animation_slot)
+	printf("animation ended, obj is %s, motion is %s", obj:name(), motion)
+
+	-- not sure what all these params are about but...
+	if motion == anm_emer_add then
+		-- if shell doesnt exist then reload the shell
+		if not check_shell(obj) then
+			load_shell(obj)
+		end
+		reloading = false
+	end
+	
+	if motion == anm_emer then
+		-- if shell exists then remove shell from side saddle and increment ammo count
+		local ammo_type = check_shell(obj)
+		if ammo_type then
+			remove_shell(obj)
+			obj:set_ammo_type(ammo_type)
+			obj:set_ammo_elapsed(obj:get_ammo_in_magazine() + 1)
+		end
+		reloading_emer = false
+	end
+	
+	if motion == "anm_open_empty_SideSaddleSwap" then
+		-- just in case
+		common.remove_flag("SIDE_SADDLE_SWAP")
+	end
+end
+
+function state_reset(anim_table, obj)
+	-- if ANY anim interrupts the other two anims, then set the reloading states to false
+	if (anim_table.anm_name ~= anm_emer) and (anim_table.anm_name ~= anm_emer_add) then
+		reloading = false
+		reloading_emer = false
+	end
+end
+
+common.add_anim_mutator(state_reset, 100)
+
+-- main emergency reload functions over --------------------------------------------------------------------------------------------------------------
+
+
+-- side saddle shenanigans --------------------------------------------------------------------------------------------------------------
+
+common.add_flag("SIDE_SADDLE_SWAP")
+
+-- this is a little ugly and stupid but itll work to detect ammo type changes, sort of placeholder for now
+-- revived! for a new feature of course
+local old_SwitchNextAmmo = item_weapon.UIWheelAmmo.SwitchNextAmmo
+item_weapon.UIWheelAmmo.SwitchNextAmmo = function(...)
+	-- remove_shell(db.actor:active_item(), true)
+	
+	if kmack_beretta_emergency_reload_mcm.get_config("no_side_saddle_swap") then return old_SwitchNextAmmo(...) end
+	
+	local wpn = db.actor:active_item()
+	if not ini_sys:r_string_ex(wpn:section(), "emergency_reload") then return old_SwitchNextAmmo(...) end
+	common.set_flag("SIDE_SADDLE_SWAP")
+	
+	return old_SwitchNextAmmo(...)
+end
+
+local old_OnAmmo = item_weapon.UIWheelAmmo.OnAmmo
+item_weapon.UIWheelAmmo.OnAmmo = function(self, n, ...)
+	-- remove_shell(db.actor:active_item(), true)
+	
+	if kmack_beretta_emergency_reload_mcm.get_config("no_side_saddle_swap") then return old_OnAmmo(self, n, ...) end
+	
+	local wpn = db.actor:active_item()
+	if not ini_sys:r_string_ex(wpn:section(), "emergency_reload") then return old_OnAmmo(self, n, ...) end
+	common.set_flag("SIDE_SADDLE_SWAP")
+	
+	return old_OnAmmo(self, n, ...)
+end
+
+side_shell_texture = nil
+base_side_shell_texture = nil
+
+function anm_side_saddle_swap(anm_table, obj)
+	if not ini_sys:r_string_ex(obj:section(), "emergency_reload") then return end
+	local section = obj:section()
+	if common.get_flag("SIDE_SADDLE_SWAP") and (anm_table.anm_name == "anm_open_empty") then
+		common.remove_flag("SIDE_SADDLE_SWAP")
+		common.mutate_anim(anm_table, "_SideSaddleSwap", section)
+		local swap_delay = ini_sys:r_float_ex(obj:section(), anm_table.anm_name .. "_texture_swap_delay")
+		if swap_delay and old_exes then
+			CreateTimeEvent(script_name, "side_saddle_texture_swap", swap_delay, function(obj_id)
+				local obj = get_object_by_id(obj_id)
+				if obj then
+					actor_on_hud_animation_mark_2(0, "shell_texture_swap", obj, db.actor)
+				end
+				return true
+			end, obj:id())
+		end
+	end
+	
+	-- set the texture when first raising the weapon, helps act as a reset and a starting point
+	if anm_table.anm_name == "anm_show" then
+		common.remove_flag("SIDE_SADDLE_SWAP")
+		base_side_shell_texture = ini_sys:r_string_ex(obj:section(), "base_shell_texture_side_saddle")
+		local ammo_type = obj:get_ammo_type()
+		local ammo_type_sec
+		local function iter(i, f_ammo_type_sec)
+			if i == ammo_type then
+				ammo_type_sec = f_ammo_type_sec
+			end
+		end
+		local Cwpn = obj and obj:cast_Weapon()
+		if not Cwpn then return end
+		Cwpn:AmmoTypeForEach(iter)
+		if ammo_type_sec then
+			side_shell_texture = ini_sys:r_string_ex(obj:section(), ammo_type_sec .. "_side_saddle")
+		end
+	end
+end
+
+common.add_anim_mutator(anm_side_saddle_swap, 10)
+
+
+
+function actor_on_hud_animation_mark_2(state, mark, obj, owner)
+	printf("motion_mark called, mark is %s", mark)
+
+	if mark == "shell_texture_swap" then
+		local ammo_type = obj:get_ammo_type()
+		local ammo_type_sec
+		local function iter(i, f_ammo_type_sec)
+			if i == ammo_type then
+				ammo_type_sec = f_ammo_type_sec
+			end
+		end
+		local Cwpn = obj and obj:cast_Weapon()
+		if not Cwpn then return end
+		Cwpn:AmmoTypeForEach(iter)
+		if ammo_type_sec then
+			side_shell_texture = ini_sys:r_string_ex(obj:section(), ammo_type_sec .. "_side_saddle")
+		end
+	end
+end
+
+-- side saddle shenanigans over --------------------------------------------------------------------------------
+
+local utils = ver_scripting_utils
+
+function testing()
+	-- utils.add_imgui_text("bleh", "reloading is %s, reloading_emer is %s", reloading, reloading_emer)
+	-- utils.add_imgui_text("bleh1", "check_shell is %s", check_shell(db.actor:active_item()))
+	-- utils.add_imgui_text("bleh2", )
+	-- utils.add_imgui_text("bleh3", )
+end
+
+-- inventory handling --------------------------------------------------------------------------------------------------------------
+-- from custom_functor_autoinject, thanks demo!
+local function name_condition_function(obj, bag, mode)
+	if not obj then return false end
+	if ini_sys:r_bool_ex(obj:section(), "emergency_reload") and se_load_var(obj:id(), obj:name(), "emergency_reload_slot") then
+		return true
+	end
+end
+
+local function name_function(obj, bag, mode)
+	return "st_beretta_unload_shell"
+end
+
+local function action_condition_function(obj, bag, mode)
+	if not obj then return false end
+	
+	if ini_sys:r_bool_ex(obj:section(), "emergency_reload") and se_load_var(obj:id(), obj:name(), "emergency_reload_slot")  then
+		return true
+	end
+end
+
+local function action_function(obj, bag, mode)
+	remove_shell(obj, true)
+end
+
+local add_functor = custom_functor_autoinject.add_functor
+add_functor("beretta_emergency_reload_unload", name_condition_function, name_function, action_condition_function, action_function, true)
+functor_active = true
+
+local remove_functor = custom_functor_autoinject.remove_functor
+
+function ActorMenu_on_item_drag_drop(obj_from, obj_to, no1, no2)
+	if (not obj_from) or (not obj_to) then return end 
+	
+	local obj_from_sec = obj_from:section()
+	local obj_to_sec = obj_to:section()
+	
+	if not ini_sys:r_bool_ex(obj_to:section(), "emergency_reload") then return end
+	
+	local ammo_types = ini_sys:r_string_ex(obj_to_sec, "ammo_class")
+	if se_load_var(obj_to:id(), obj_to:name(), "emergency_reload_slot") then 
+		remove_shell(obj_to, true)
+	end
+	if not ammo_types then return end
+	ammo_types = str_explode(ammo_types or "", ",")
+	for i,v in pairs(ammo_types) do
+		if v == obj_from_sec then
+			load_shell(obj_to, i-1, obj_from)
+			local snd_object = sound_object("weapons\\beretta_1301\\1301_load_side_shell")
+			if snd_object then
+				snd_object:play(db.actor, 0, sound_object.s2d)
+			end
+			break
+		end
+	end
+end
+
+-- inventory handling over --------------------------------------------------------------------------------------------------------------
+
+-- mcm function
+function on_option_change(mcm)
+	-- unregister all callbacks if option is turned off
+	if kmack_beretta_emergency_reload_mcm.get_config("no_emergency_reload") then
+		UnregisterScriptCallback("on_key_press", on_key_press)
+		UnregisterScriptCallback("actor_on_weapon_before_fire", actor_on_weapon_before_fire)
+		UnregisterScriptCallback("actor_on_hud_animation_end", actor_on_hud_animation_end)
+		UnregisterScriptCallback("ActorMenu_on_item_drag_drop", ActorMenu_on_item_drag_drop)
+		if functor_active then
+			remove_functor("beretta_emergency_reload_unload")
+			functor_active = false
+		end
+	else
+		-- Re-registering like this is okay because the pointer to our functions doesnt change, so it wont double up our callbacks
+		RegisterScriptCallback("on_key_press", on_key_press)
+		RegisterScriptCallback("actor_on_weapon_before_fire", actor_on_weapon_before_fire)
+		RegisterScriptCallback("actor_on_hud_animation_end", actor_on_hud_animation_end)
+		RegisterScriptCallback("ActorMenu_on_item_drag_drop", ActorMenu_on_item_drag_drop)
+		
+		if not functor_active then
+			add_functor("beretta_emergency_reload_unload", name_condition_function, name_function, action_condition_function, action_function, true)
+			functor_active = true
+		end
+	end
+end
+--
+
+
+function on_game_start()
+	if not old_exes then
+		RegisterScriptCallback("actor_on_hud_animation_mark", actor_on_hud_animation_mark)
+		RegisterScriptCallback("actor_on_hud_animation_mark", actor_on_hud_animation_mark_2)
+	end
+	
+	RegisterScriptCallback("actor_on_first_update", on_option_change)
+	RegisterScriptCallback("on_option_change", on_option_change)
+	RegisterScriptCallback("on_key_press", on_key_press)
+	-- okay heres the cool thing actually. i am *pretty* sure the actor_on_weapon_before_fire callback fires even if the weapon is empty, so we can use it as a definitive check.
+	-- hurray!
+	RegisterScriptCallback("actor_on_weapon_before_fire", actor_on_weapon_before_fire)
+	RegisterScriptCallback("actor_on_hud_animation_end", actor_on_hud_animation_end)
+	AddUniqueCall(testing)
+	
+	RegisterScriptCallback("ActorMenu_on_item_drag_drop", ActorMenu_on_item_drag_drop)
+end
+
+-- this part is from oleh, thanks oleh!
+
+whitelist = {
+    ["wpn_beretta_1301"] = true,
+    ["wpn_beretta_1301_tac"] = true,
+}
+
+local get_config = lower_weapon_sprint_mcm.get_config
+local reverse_blacklist = get_config and get_config("reverse_blacklist")
+if lower_weapon_sprint and lower_weapon_sprint.is_current_wpn_in_blacklist and get_config then
+    is_current_wpn_in_blacklist = lower_weapon_sprint.is_current_wpn_in_blacklist
+    lower_weapon_sprint.is_current_wpn_in_blacklist = function(...)
+
+        local item = db.actor:active_item()
+        if item and IsWeapon(item) then
+            local section = item:section()
+            section = ini_sys:r_string_ex(section, "parent_section") or section
+
+            if whitelist[section] then return reverse_blacklist and true, section or false, section end
+        end
+        return is_current_wpn_in_blacklist(...)
+    end
+end

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_inspectWeapon">
+		<text>Inspect Weapon Expanded</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_keybind">
+		<text>Perform Weapon Inspection</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_keyInputMode">
+		<text>Key Input Mode</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_inspectDoF">
+		<text>DOF During Weapon Inspection</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_inspectRemoveUI">
+		<text>Remove UI During Weapon Inspection</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_disableIdleAnimation">
+		<text>Remove Weapon Idle Animation</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_disableIdleAnimation_desc">
+		<text>When enabled, game won't automatically play weapon idle animation when player is idling for too long.</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_useAmmoCheckAnimation">
+		<text>Include Weapon Ammo Check Animation</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_useAmmoCheckAnimation_desc">
+		<text>When enabled, ammo check animations will have a chance play during weapon inspection. \nThis option doesn't require ammo check addon.</text>
+	</string>
+	<string id="ui_mcm_inspectWeapon_ammoCheckChance">
+		<text>Chance To Play Weapon Ammo Check Animation</text>
+	</string>
+</string_table>

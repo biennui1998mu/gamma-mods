@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+			<string id="st_wpn_korth_nxs">
+		<text>Korth NXS .357</text>
+	</string>
+	<string id="st_wpn_korth_nxs_descr">
+		<text>NXS - это высококачественный револьвер на 8 патронов, выпускаемый известной немецкой компанией Korth, под патронник .357 magnum. Это оружие построено на большой раме (такая же платформа используется для револьверов Remington Magnum 44-го калибра компании), а его современный внешний вид отличается вентилируемым кожухом ствола для более быстрого охлаждения и замечательной эстетикой.Прецизионный барабан, выкованный молотком, снабжен встроенными направляющими Пикатинни сверху и снизу, что позволяет использовать его в качестве дополнительного оборудования, что делает его очень универсальным. В цилиндре имеется вырез для размещения лунообразных зажимов, обеспечивающих высокую скорость перезарядки. Наконец, NXS дополнен дополнением, которое делает этот револьвер столь же прочным, сколь красивым и смертоносным.\n \n
+        %c[ui_yellow]Аддоны: \n
+		%c[d_purple] • Глушитель: %c[ui_gray_2] отсутствует. \n
+		%c[d_purple] • Прицелы: %c[ui_gray_2] Barska electro sight, Micro T1, Aimpoint Red Dot, Aimpoint COMPM4S, Docter Sight III, Deltapoint Pro Red Dot, RMR Red Dot, EOTech XPS3-0, Votatu H3L-G, Steiner Optics SBAL-PL, Feyachi RSL-18, Aimpoint COMPM4, Sightmark Wolverine, Sig Sauer Romeo 7, Vortex Strikefire II, Sig Sauer Bravo 4, Самодельный коллиматор, Импровизированный коллиматор, Osprey Global 734, NcStar VADOTP3942G, Leupold HAMR.</text>
+	</string>
+</string_table>

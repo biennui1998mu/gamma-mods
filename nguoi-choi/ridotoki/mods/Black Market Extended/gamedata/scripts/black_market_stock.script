@@ -1,0 +1,289 @@
+local SETTINGS_SECTION = "black_market_stock_settings"
+local SUPPLY_SECTION = "black_market_supply_levels"
+local PARTS_SECTION = "black_market_part_conditions"
+local DEFAULT_CHANCE = 0.15
+local DEFAULT_PART_RANGES = {
+	[1] = {60, 70},
+	[2] = {60, 80},
+	[3] = {70, 90},
+}
+local DEFAULT_PRISTINE_CHANCE = 0.10
+local DEFAULT_PRISTINE_CONDITION = 99
+
+local generated_by_trader = {}
+local original_trade_update = nil
+local hook_installed = false
+
+local function get_setting_number(key, fallback)
+	local value = ini_sys:section_exist(SETTINGS_SECTION)
+		and tonumber(ini_sys:r_string_ex(SETTINGS_SECTION, key)) or nil
+	return value or fallback
+end
+
+local function debug_enabled()
+	return ini_sys:section_exist(SETTINGS_SECTION)
+		and ini_sys:r_bool_ex(SETTINGS_SECTION, "debug") == true
+end
+
+local function get_default_chance()
+	local chance = get_setting_number("default_chance", DEFAULT_CHANCE)
+	return math.max(0, math.min(1, chance))
+end
+
+local function get_mcm_bool(key, fallback)
+	if black_market_mcm and black_market_mcm.get then
+		local value = black_market_mcm.get(key)
+		if value ~= nil then
+			return value == true
+		end
+	end
+	return fallback == true
+end
+
+local function get_parts_setting_number(key, fallback)
+	local value = ini_sys:section_exist(PARTS_SECTION)
+		and tonumber(ini_sys:r_string_ex(PARTS_SECTION, key)) or nil
+	return value or fallback
+end
+
+local function get_part_range(rank)
+	local defaults = DEFAULT_PART_RANGES[rank]
+	if not defaults then
+		return nil
+	end
+
+	local minimum = math.floor(get_parts_setting_number("rank_" .. rank .. "_min", defaults[1]))
+	local maximum = math.floor(get_parts_setting_number("rank_" .. rank .. "_max", defaults[2]))
+	minimum = math.max(1, math.min(99, minimum))
+	maximum = math.max(1, math.min(99, maximum))
+	if minimum > maximum then
+		minimum, maximum = maximum, minimum
+	end
+	return minimum, maximum
+end
+
+local function get_pristine_chance()
+	local chance = get_parts_setting_number("pristine_weapon_chance", DEFAULT_PRISTINE_CHANCE)
+	return math.max(0, math.min(1, chance))
+end
+
+local function get_pristine_condition()
+	local condition = math.floor(get_parts_setting_number(
+		"pristine_condition", DEFAULT_PRISTINE_CONDITION))
+	return math.max(1, math.min(99, condition))
+end
+
+local function get_part_sections(section)
+	if not (section and itms_manager and itms_manager.ini_parts) then
+		return nil
+	end
+
+	local base_section = ini_sys:r_string_ex(section, "parent_section") or section
+	local parts = itms_manager.ini_parts:r_string_ex("con_parts_list", base_section)
+	if not parts or parts == "" then
+		return nil
+	end
+	return base_section, str_explode(parts, ",")
+end
+
+local function set_generated_weapon_parts(entry, minimum, maximum, pristine)
+	if not (entry and item_parts and item_parts.set_parts_con) then
+		return false
+	end
+
+	local base_section, parts = get_part_sections(entry.section)
+	if not (base_section and parts and #parts > 0) then
+		return false
+	end
+
+	local part_conditions = {[base_section] = 100}
+	local pristine_condition = pristine and get_pristine_condition() or nil
+	for _, part_section in ipairs(parts) do
+		part_conditions[part_section] = pristine_condition or math.random(minimum, maximum)
+	end
+	item_parts.set_parts_con(entry.id, part_conditions)
+	return true
+end
+
+local function randomize_generated_weapon_parts(generated, trader_rank)
+	local minimum, maximum = get_part_range(trader_rank)
+	if not (minimum and maximum and #generated > 0) then
+		return 0, nil
+	end
+
+	local part_weapons = {}
+	for _, entry in ipairs(generated) do
+		if entry.item_type == "weapon" then
+			local base_section, parts = get_part_sections(entry.section)
+			if base_section and parts and #parts > 0 then
+				part_weapons[#part_weapons + 1] = entry
+			end
+		end
+	end
+
+	local pristine_entry = nil
+	if #part_weapons > 0 and math.random() <= get_pristine_chance() then
+		pristine_entry = part_weapons[math.random(#part_weapons)]
+	end
+
+	local randomized = 0
+	for _, entry in ipairs(part_weapons) do
+		if set_generated_weapon_parts(entry, minimum, maximum, entry == pristine_entry) then
+			randomized = randomized + 1
+		end
+	end
+	return randomized, pristine_entry and pristine_entry.section or nil
+end
+
+local function get_supply_level(supply_section)
+	if not supply_section then
+		return nil
+	end
+
+	local configured = ini_sys:section_exist(SUPPLY_SECTION)
+		and tonumber(ini_sys:r_string_ex(SUPPLY_SECTION, supply_section)) or nil
+	local level = configured or tonumber(string.match(supply_section, "_(%d+)$"))
+	if level and level == math.floor(level) and level >= 1 and level <= 5 then
+		return level
+	end
+	return nil
+end
+
+local function remove_previous_stock(trader_id)
+	local entries = generated_by_trader[trader_id]
+	if not entries then
+		return 0
+	end
+
+	local removed = 0
+	for _, entry in ipairs(entries) do
+		local se_obj = alife_object(entry.id)
+		if se_obj and se_obj.parent_id == trader_id
+		and se_obj:section_name() == entry.section then
+			alife_release_id(entry.id)
+			removed = removed + 1
+		end
+	end
+	generated_by_trader[trader_id] = nil
+	return removed
+end
+
+local function generate_stock(npc, policy, supply_level)
+	local trader_id = npc:id()
+	local removed = remove_previous_stock(trader_id)
+	local sections = black_market_core.get_stock_weapons(policy.family, policy.rank, supply_level)
+	local default_chance = get_default_chance()
+	local disable_weapons = get_mcm_bool("disable_weapon_stock", false)
+	local disable_outfits = get_mcm_bool("disable_outfit_stock", false)
+	local force_full_stock = get_mcm_bool("force_full_stock", false)
+	local generated = {}
+
+	for _, section in ipairs(sections) do
+		local data = black_market_core.get_weapon_data(section)
+		local item_type = data and data.item_type or "weapon"
+		local disabled = (item_type == "weapon" and disable_weapons)
+			or (item_type == "outfit" and disable_outfits)
+		local chance = force_full_stock and 1
+			or (data and data.stock_chance or default_chance)
+		if not disabled and math.random() <= chance then
+			local se_obj = alife_create_item(section, npc)
+			if se_obj then
+				generated[#generated + 1] = {
+					id = se_obj.id,
+					section = section,
+					item_type = item_type,
+				}
+			end
+		end
+	end
+
+	local randomized, pristine_section = randomize_generated_weapon_parts(generated, policy.rank)
+
+	if #generated > 0 then
+		generated_by_trader[trader_id] = generated
+	end
+
+	if debug_enabled() then
+		printf("[BLACK MARKET] Restock trader=%s profile=%s family=%s rank=%s supply=%s eligible=%s removed=%s generated=%s parts=%s pristine=%s",
+			npc:name(), policy.profile, policy.family, policy.rank, supply_level,
+			#sections, removed, #generated, randomized, tostring(pristine_section))
+	end
+end
+
+local function trade_update(npc, force_refresh)
+	local trader_id = npc and npc:id()
+	local before = trader_id and trade_manager.get_trade_profile(trader_id, "resupply_time") or nil
+	local result = original_trade_update(npc, force_refresh)
+
+	if not trader_id then
+		return result
+	end
+
+	local after = trade_manager.get_trade_profile(trader_id, "resupply_time")
+	if not after or after == before then
+		return result
+	end
+
+	local policy = black_market_trade.get_policy_for_trader(npc)
+	if not policy then
+		return result
+	end
+
+	local supply_section = trade_manager.get_trade_profile(trader_id, "current_buy_supplies")
+	local supply_level = get_supply_level(supply_section)
+	if not supply_level then
+		printe("[BLACK MARKET] Could not resolve supply level trader=%s section=%s",
+			tostring(npc:name()), tostring(supply_section))
+		return result
+	end
+
+	generate_stock(npc, policy, supply_level)
+	return result
+end
+
+local function save_state(m_data)
+	m_data.black_market_generated_stock = generated_by_trader
+end
+
+local function load_state(m_data)
+	generated_by_trader = m_data.black_market_generated_stock or {}
+end
+
+local function install_hook()
+	if hook_installed then
+		return
+	end
+
+	if not (trade_manager and trade_manager.update and trade_manager.get_trade_profile) then
+		printe("[BLACK MARKET] trade_manager stock hook unavailable.")
+		return
+	end
+
+	original_trade_update = trade_manager.update
+	trade_manager.update = trade_update
+	hook_installed = true
+end
+
+function print_active_stock_debug()
+	local trader = get_speaker and get_speaker(true, true) or nil
+	local policy = black_market_trade and black_market_trade.get_policy_for_trader(trader) or nil
+	if not (trader and policy) then
+		printf("[BLACK MARKET] No configured trader selected.")
+		return
+	end
+
+	local supply_section = trade_manager.get_trade_profile(trader:id(), "current_buy_supplies")
+	local supply_level = get_supply_level(supply_section)
+	local sections = supply_level
+		and black_market_core.get_stock_weapons(policy.family, policy.rank, supply_level) or {}
+	printf("[BLACK MARKET] trader=%s profile=%s family=%s rank=%s supply_section=%s supply_level=%s eligible=%s tracked=%s",
+		trader:name(), policy.profile, policy.family, policy.rank, tostring(supply_section),
+		tostring(supply_level), #sections,
+		generated_by_trader[trader:id()] and #generated_by_trader[trader:id()] or 0)
+end
+
+function on_game_start()
+	install_hook()
+	RegisterScriptCallback("save_state", save_state)
+	RegisterScriptCallback("load_state", load_state)
+end

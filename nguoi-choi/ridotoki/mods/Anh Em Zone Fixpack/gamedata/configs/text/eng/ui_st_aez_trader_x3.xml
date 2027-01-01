@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+	<string id="ui_mcm_menu_aez_trader_x3"><text>AEZ Trader Stock</text></string>
+	<string id="ui_mcm_aez_trader_x3_mult"><text>Trader stock multiplier</text></string>
+	<string id="ui_mcm_aez_trader_x3_mult_desc"><text>Each item a trader restocks is multiplied by this number (1 = off, 3 = x3, max 50). Decimals are a chance: 2.5 = x2, plus a third copy half the time. Applies from the next restock. Co-op: the host's value is used.</text></string>
+</string_table>

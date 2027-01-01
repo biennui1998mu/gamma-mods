@@ -1,0 +1,255 @@
+--[[
+    SHORT RANGE BLOOD DISMEMB V2.2
+    - Single set_bone_visible call per dismemberment, recursive flag hides children
+    - limb_map maps hit bone → correct bone to hide, engine handles the rest
+    - Shotgun lock integration for performance
+    - Explosion dismemberment with random 1-3 limbs
+    - Uses death_log from lookup to prevent repeat processing
+]]
+
+local hit_power_sum = {}
+local lookup = short_range_blood_lookup.lookup()
+local creatures_cls = lookup:get_creatures_cls()
+local creatures_kind = lookup:get_creatures_kind()
+local limb_map = lookup:get_limb_map()
+local bone_groups = lookup:get_bone_groups()
+
+local dismemberment_log = {}
+local DISMEMBERMENT_COOLDOWN = 500
+
+function pr(...)
+    if not lookup:setting("dismemberment/enable_debug") then return end
+    printf(...)
+end
+
+local function safe_place_skeleton(obj, section, pos, dir, size, lifetime)
+    if not obj or not section or not pos or not dir then return end
+    -- Clamp dynamic wallmark to 0.2-0.4
+    local clamped_size = math.max(0.2, math.min(size or 0.3, 0.4))
+    local offset_val = lookup:setting("dismemberment/stump_wm_offset") or 0.2
+    local body_center = vector():set(obj:position())
+    local outward = vector():set(pos):sub(body_center)
+    local mag = outward:magnitude()
+    if mag > 0.001 then
+        outward = outward:normalize()
+    else
+        outward = vector():set(dir)
+    end
+    local offset_pos = vector():set(pos):add(vector():set(outward):mul(offset_val))
+    pcall(wallmarks_manager().place_skeleton, wallmarks_manager(), obj, section, offset_pos, dir, clamped_size, lifetime)
+end
+
+function dismember(target, bone)
+    local target_obj = level.object_by_id(target:id())
+    if target_obj and target_obj:get_bone_id(bone) and target_obj:get_bone_id(bone) ~= 65535 then
+        pr("removing bone: %s", bone)
+        target_obj:set_bone_visible(bone, false, true)
+        return true
+    end
+    return false
+end
+
+function reset_hit_power(key)
+    if not hit_power_sum[key] then return true end
+    hit_power_sum[key] = 0
+    return true
+end
+
+function is_dismemberment_locked(target_id, bone_name)
+    local key = target_id .. "_" .. bone_name
+    local entry = dismemberment_log[key]
+    return entry and (time_global() - entry) < DISMEMBERMENT_COOLDOWN
+end
+
+function log_dismemberment(target_id, bone_name)
+    dismemberment_log[target_id .. "_" .. bone_name] = time_global()
+end
+
+function on_before_hit_after_calcs(s_hit, target, bone_id)
+    if not lookup:setting("dismemberment/enable") then return end
+    if not bone_id then return end
+    if not s_hit then return end
+    if not target then return end
+    local shooter = s_hit.draftsman
+    local player = db.actor
+    if not (shooter and player) then return end
+    if target:id() == player:id() then return end
+    if lookup:setting("general/enable_npc_on_npc") ~= true then
+        if shooter:id() ~= player:id() then return end
+    end
+    if target:bone_name(bone_id) == "" then return end
+    -- death_log prevents repeat processing on already-dead NPCs
+    if target and lookup:death_log(target) then return end
+
+    local hit_power = s_hit.power
+    local hit_threshold = 0.5
+
+    if IsStalker(target) then
+        if not lookup:setting("dismemberment/enable_stalker") then return end
+        hit_threshold = lookup:setting("dismemberment/threshold_stalker")
+        if grok_bo then hit_power = lookup:get_gbo_calculation("power", s_hit, target, bone_id) or hit_power end
+        if cxv_artigrok_bo then hit_power = lookup:get_gbo_calculation("power", s_hit, target, bone_id) or hit_power end
+    elseif IsMonster(target) then
+        if not lookup:setting("dismemberment/enable_mutant") then return end
+        hit_threshold = lookup:setting("dismemberment/threshold_mutant")
+    else
+        return
+    end
+
+    local key = target:id()
+    hit_power_sum[key] = (hit_power_sum[key] or 0) + hit_power
+    CreateTimeEvent("reset_hit_power_e", "reset_hit_power_" .. key, 0.5, reset_hit_power, key)
+
+    -- Killing blow check
+    local is_explosion = (s_hit.type == hit.explosion)
+    if is_explosion then
+        if target.health - hit_power > 0 then return end
+    else
+        if IsMonster(target) and target.health - hit_power > 0 then return end
+        if IsStalker(target) then
+            if (grok_bo or cxv_artigrok_bo) and target.health > 0 then return end
+            if not (grok_bo or cxv_artigrok_bo) and target.health - hit_power > 0 then return end
+        end
+        if hit_power_sum[key] < hit_threshold then return end
+    end
+
+    local hitted_bone = target:bone_name(bone_id)
+    
+    -- Explosions hit random bones (pelvis, spine etc.) that aren't in limb_map.
+    -- Pick a random explosion_N entry instead so limbs actually blow off.
+    if is_explosion then
+        hitted_bone = "explosion_" .. math.random(1, 8)
+    end
+
+    -- Pelvis/hip is the root — can't hide it without deleting the whole body.
+    -- Remap to a random thigh so the leg dismembers cleanly.
+    if hitted_bone == "bip01_pelvis" then
+        hitted_bone = math.random() < 0.5 and "bip01_l_thigh" or "bip01_r_thigh"
+    end
+    
+    local target_kind = ini_sys:r_string_ex(target:section(), "kind")
+    local target_key = (creatures_cls[target:clsid()] and creatures_cls[target:clsid()][1]) or
+                       (target_kind and creatures_kind[target_kind] and creatures_kind[target_kind][1])
+    if not target_key then return end
+    
+    local target_bone_table = limb_map[target_key]
+    if not target_bone_table then return end
+    local bone_key = target_bone_table[hitted_bone]
+    if not bone_key or not bone_key[1] then return end
+
+    local bone_to_remove = bone_key[1]
+    if is_dismemberment_locked(target:id(), bone_to_remove) then return end
+
+    local head_bones = lookup:get_head_bones()
+    if lookup:setting("dismemberment/enable_head") and not head_bones[bone_id] then return end
+
+    if not lookup:setting("dismemberment/enable_bone_removal") then
+        local wm_pos = vector():set(target:bone_position(target:bone_name(bone_id)))
+        local wm_size = lookup:setting("dismemberment/stump_wm_size") or 0.4
+        safe_place_skeleton(target, "new_wm_blood_dismemb_" .. math.random(1,5), wm_pos, s_hit.direction, wm_size, lookup:setting("wm/lifetime"))
+        return
+    end
+
+    -- Check for shotgun
+    local is_shotgun = short_range_blood_wm and short_range_blood_wm.is_shotgun_weapon and short_range_blood_wm.is_shotgun_weapon(shooter)
+
+    -- Capture bone position BEFORE hiding — this is the cut point
+    local pre_dismember_pos = vector():set(target:bone_position(bone_to_remove))
+
+    -- Single call: limb_map points to the CHILD of the hit bone.
+    -- Hit thigh → bone_to_remove is calf → recursive hides calf + foot + toe
+    -- Thigh stays visible as the stump. No vertex collapse at hip.
+    if dismember(target, bone_to_remove) then
+        log_dismemberment(target:id(), bone_to_remove)
+        
+        -- Block blood_pool footsteps during wallmark placement window
+        _G.srb_dismemberment_active = true
+        CreateTimeEvent("srb_dismemb_unlock", "unlock_" .. time_global(), 0.1, function()
+            _G.srb_dismemberment_active = false
+            return true
+        end)
+        
+        if is_shotgun and short_range_blood_wm and short_range_blood_wm.trigger_shotgun_lock then
+            short_range_blood_wm.trigger_shotgun_lock(target:id(), lookup:setting("wm/shotgun_lock_duration") or 100)
+        end
+        
+        -- Stump bone is the one that stays visible (from limb_map second parameter)
+        -- e.g. hit thigh → bone_to_remove is calf (hidden), stump_bone is thigh (visible)
+        local stump_bone = (bone_key[2] and bone_key[2][2]) or hitted_bone
+        
+        -- Stump wallmark at the cut point
+        local wm_dir_y = (bone_key[2] and bone_key[2][3]) or 1
+        local wm_size = lookup:setting("dismemberment/stump_wm_size") or 0.4
+        local picked_wm = "new_wm_blood_dismemb_" .. math.random(1, 5)
+        safe_place_skeleton(target, picked_wm, pre_dismember_pos, vector():set(0, wm_dir_y, 0), wm_size, lookup:setting("wm/lifetime"))
+        
+        if short_range_blood_wm then
+            if short_range_blood_wm.draw_arterial_spray then short_range_blood_wm.draw_arterial_spray(target, stump_bone, 10.0, true) end
+            if short_range_blood_wm.draw_fluid_arterial_spray then short_range_blood_wm.draw_fluid_arterial_spray(target, stump_bone, s_hit) end
+            if short_range_blood_wm.draw_dismemberment_wm then short_range_blood_wm.draw_dismemberment_wm(target, stump_bone, 1.0, pre_dismember_pos) end
+        end
+        
+        -- Explosions: dismember 0-2 additional random limbs
+        if is_explosion then
+            local extra_count = math.random(0, 2)
+            local bone_groups_list = bone_groups[target_key]
+            if extra_count > 0 and bone_groups_list then
+                local candidates = {}
+                for g = 1, #bone_groups_list do
+                    -- Topmost bone in each group (e.g. thigh for leg)
+                    local top_bone = bone_groups_list[g][#bone_groups_list[g]]
+                    if top_bone ~= hitted_bone and not is_dismemberment_locked(target:id(), top_bone) then
+                        -- Look up in limb_map to get the correct child bone to hide
+                        local extra_key = target_bone_table[top_bone]
+                        if extra_key and extra_key[1] then
+                            table.insert(candidates, { hide = extra_key[1], stump = top_bone })
+                        end
+                    end
+                end
+                for c = #candidates, 2, -1 do
+                    local j = math.random(1, c)
+                    candidates[c], candidates[j] = candidates[j], candidates[c]
+                end
+                for e = 1, math.min(extra_count, #candidates) do
+                    local entry = candidates[e]
+                    local extra_pre_pos = vector():set(target:bone_position(entry.hide))
+                    if dismember(target, entry.hide) then
+                        log_dismemberment(target:id(), entry.hide)
+                        if short_range_blood_wm and short_range_blood_wm.draw_dismemberment_wm then
+                            short_range_blood_wm.draw_dismemberment_wm(target, entry.stump, 1.0, extra_pre_pos)
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    if shooter:id() == db.actor:id() then
+        if lookup:setting("bullettime/enable") or (lookup:setting("killcam/enable") and head_bones[bone_id]) then
+            if short_range_blood_bullet_time then short_range_blood_bullet_time.trigger(target, bone_id) end
+        end
+    end
+    if lookup:setting("particles/dismemberment_enable") and short_range_blood_particles then
+        short_range_blood_particles.play_dismemberment_particle(s_hit, target, bone_id)
+    end
+end
+
+local clear_hit_power_sum = 0
+function save_state(m_data) if clear_hit_power_sum == 1 then m_data.hit_power_sum = {} end end
+function load_state(m_data) if m_data.hit_power_sum then clear_hit_power_sum = 1; m_data.hit_power_sum = {} end; dismemberment_log = {} end
+
+function on_game_start()
+    RegisterScriptCallback("save_state", save_state)
+    RegisterScriptCallback("load_state", load_state)
+    RegisterScriptCallback("on_before_hit_after_calcs", on_before_hit_after_calcs)
+
+    -- Block blood_pool footsteps during dismemberment/explosion to prevent
+    -- engine wallmark buffer race condition (footprint textures getting wrong size/position)
+    if blood_pool and blood_pool.placeBloodStep then
+        local orig_placeBloodStep = blood_pool.placeBloodStep
+        blood_pool.placeBloodStep = function(id)
+            if _G.srb_dismemberment_active then return end
+            return orig_placeBloodStep(id)
+        end
+    end
+end

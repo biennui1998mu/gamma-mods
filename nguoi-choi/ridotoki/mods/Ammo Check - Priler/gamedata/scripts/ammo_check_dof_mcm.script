@@ -1,0 +1,107 @@
+-- AmmoCheck: SSFX Depth of Field on ammo check
+
+local enabled = false          -- DoF on ammo check
+local enabled_inspect = false  -- DoF on the inspect action
+local active = false
+local active_since = 0
+-- failsafe: never hold DoF longer than this
+local DOF_MAX_MS = 6000
+-- ease DoF out up to this many ms BEFORE the check animation ends, so the blur is gone a touch
+-- ahead of the weapon settling back to idle.
+local DOF_LEAD_OUT_MS = 1000
+-- but always keep the blur on screen at least this long, so short anims (e.g. anm_bore) do not
+-- flash the DoF for a split second. The lead-out shrinks to protect this floor.
+local DOF_MIN_VISIBLE_MS = 600
+-- latch so the early ease-out fires once per check and does not re-trigger DoF if a follow-up
+-- motion (e.g. shotgun open then close) plays after we eased out.
+local eased_out = false
+
+local function dof_available()
+    return ssfx_weapons_dof and ssfx_weapons_dof.ssfx_far_blur
+end
+
+local function set_dof(on)
+    if dof_available() then
+        ssfx_weapons_dof.ssfx_far_blur(on and 1 or 0, 0)
+    end
+end
+
+-- predicted time_global() (ms) when the active check animation ends, from ammo_check_mcm
+-- (authoritative: it knows the exact motion played)
+local function check_ends_at()
+    if ammo_check_mcm and ammo_check_mcm.check_anim_ends_at then
+        return ammo_check_mcm.check_anim_ends_at() or 0
+    end
+    return 0
+end
+
+-- Which enabled source is animating right now, and its predicted end (time_global ms)
+local function current_anim()
+    if enabled and ammo_check_mcm and ammo_check_mcm.is_check_animating
+       and ammo_check_mcm.is_check_animating() then
+        return true, check_ends_at()
+    end
+    if enabled_inspect and ammo_check_mcm and ammo_check_mcm.is_inspect_animating
+       and ammo_check_mcm.is_inspect_animating() then
+        return true, (ammo_check_mcm.inspect_ends_at and ammo_check_mcm.inspect_ends_at() or 0)
+    end
+    return false, 0
+end
+
+function actor_on_update()
+    if not ((enabled or enabled_inspect) and dof_available()) then
+        if active then set_dof(false) ; active = false end
+        return
+    end
+    local animating, ends_at = current_anim()
+    if animating and active and (time_global() - active_since) > DOF_MAX_MS then
+        animating = false  -- failsafe: force ease-out if a flag got stuck
+    end
+
+    if animating and active then
+        if ends_at > 0 then
+            local total = ends_at - active_since
+            local lead = DOF_LEAD_OUT_MS
+            if total - lead < DOF_MIN_VISIBLE_MS then
+                lead = total - DOF_MIN_VISIBLE_MS
+            end
+            if lead < 0 then lead = 0 end
+            if time_global() >= (ends_at - lead) then
+                set_dof(false) ; active = false ; eased_out = true
+                return
+            end
+        end
+    end
+
+    if animating and not active and not eased_out then
+        set_dof(true) ; active = true ; active_since = time_global()
+    elseif (not animating) and (active or eased_out) then
+        if active then set_dof(false) ; active = false end
+        eased_out = false
+    end
+end
+
+function actor_on_net_destroy()
+    if active then set_dof(false) ; active = false end
+    eased_out = false
+end
+
+function on_option_change()
+    if not ui_mcm then return end
+    local en = ui_mcm.get("rax_ammo_check/hud_behavior/dof_on_check")
+    enabled = (en == true or en == 1)
+    local eni = ui_mcm.get("rax_ammo_check/hud_behavior/dof_on_inspect")
+    enabled_inspect = (eni == true or eni == 1)
+    if not (enabled or enabled_inspect) and active then set_dof(false) ; active = false end
+end
+
+function actor_on_first_update()
+    on_option_change()
+end
+
+function on_game_start()
+    RegisterScriptCallback("actor_on_first_update", actor_on_first_update)
+    RegisterScriptCallback("on_option_change", on_option_change)
+    RegisterScriptCallback("actor_on_update", actor_on_update)
+    RegisterScriptCallback("actor_on_net_destroy", actor_on_net_destroy)
+end

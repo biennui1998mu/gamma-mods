@@ -1,0 +1,1288 @@
+---------------------------
+-- task manager extender
+-- by Alundaio
+-- IMPORTANT 'task' is global namespace! use 'tsk' or something
+
+--      Modified by: DoctorX
+--      Last revised: November 12, 2016
+
+-- Modified by Tronex for fixing bugs with drx quests
+-- Modified by tdef with adding ability to define custom names with no need for numric order for patterns
+---------------------------
+
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+-- [LOGGING] axr_task_manager logging
+-- Delegated to z_taskboard_data.Log (managed via MCM: pda_taskboard/logging).
+-- TMLog.write(fmt,...) - suppresses consecutive duplicates, counts (xN)
+-- TMLog.flush() - flush the accumulated counter
+-- Enable/disable: z_taskboard_data.Log.enabled (via MCM)
+-- >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+local TMLog = {}
+
+-- Lazy wrapper over z_taskboard_data.Log: table access is resolved
+-- at call time, not at compile time - this is safe with any
+-- script loading order.
+-- Routes messages by prefix to the appropriate channel/level.
+function TMLog.write(fmt, ...)
+    local msg = string.format(fmt, ...)
+    local L = z_taskboard_data.Log
+    -- Route by prefix to appropriate channel/level
+    local first_word = msg:match("^(%w+):")
+    if first_word == "avail" then
+        -- Per-NPC trace: route to gen accumulator (batched dump)
+        L.gen_record(msg)
+        return
+    elseif first_word == "first_avail" or first_word == "mechanic_task"
+        or first_word == "drx_sl_random_sl" or first_word == "drx_sl_cf" then
+        L.dbg("GEN", msg)
+        return
+    elseif first_word == "drx_sl_get_finished_task"
+        or first_word == "drx_sl_get_finished_cf_task"
+        or first_word == "drx_sl_set_finished_task_complete"
+        or first_word == "drx_sl_set_finished_cf_task_complete"
+        or first_word == "get_first_finished_task"
+        or first_word == "set_finished_task_complete"
+        or first_word == "npc_give_first_available_ordered_task" then
+        L.dbg("TASK", msg)
+        return
+    elseif first_word == "bounty_kill" or first_word == "bounty_tag"
+        or first_word == "squad_death" then
+        L.info("BOUNTY", msg)
+        return
+    elseif first_word == "level_change" then
+        L.info("CLEANUP", msg)
+        return
+    elseif first_word == "generate_cache" then
+        L.info("CACHE", msg)
+        return
+    elseif first_word == "clear_skipped_tasks" then
+        L.dbg("CLEANUP", msg)
+        return
+    end
+    -- Default fallback
+    L.info("TM", msg)
+end
+
+function TMLog.flush()
+    z_taskboard_data.Log.flush()
+end
+
+-- Helper function for safe table representation (up to 10 keys)
+local function tm_dump_table(t, max_depth)
+    if type(t) ~= "table" then return tostring(t) end
+    max_depth = max_depth or 1
+    local parts = {}
+    local n = 0
+    for k, v in pairs(t) do
+        if n >= 10 then
+            parts[#parts+1] = "..."
+            break
+        end
+        local val_str
+        if type(v) == "table" and max_depth > 1 then
+            val_str = tm_dump_table(v, max_depth - 1)
+        else
+            val_str = tostring(v)
+        end
+        parts[#parts+1] = tostring(k) .. "=" .. val_str
+        n = n + 1
+    end
+    return "{" .. table.concat(parts, ", ") .. "}"
+end
+
+-- Helper function for safe retrieval of object ID
+-- In X-Ray, who/killer can be numbers (ID), not objects
+local function tm_safe_id(obj)
+    if not obj then return nil end
+    if type(obj) == "number" then return obj end
+    local ok, result = pcall(function() return obj:id() end)
+    if ok then return result end
+    return nil
+end
+
+-- Helper function for safe retrieval of NPC name/section
+local function tm_npc_info(npc)
+    if not npc then return "nil" end
+    if type(npc) == "number" then return "id=" .. tostring(npc) .. "(number)" end
+    local info = "id=" .. tostring(tm_safe_id(npc))
+    pcall(function() info = info .. " section=" .. tostring(npc:section()) end)
+    pcall(function() info = info .. " name=" .. tostring(npc:name()) end)
+    pcall(function()
+        local comm = character_community(npc)
+        info = info .. " community=" .. tostring(comm)
+    end)
+    return info
+end
+
+--actor_tagged_squad_by_id = {}
+bounties_by_id = {}
+available_tasks = {}
+ongoing_tasks = {}
+finished_tasks = {}
+hostages_by_id = {}
+
+-----------------------------------------------------------------------------
+-- FACTION QUESTLINES HONCHO
+-----------------------------------------------------------------------------
+drx_sl_main_honcho_table = {
+    ["stalker"] = "esc_m_trader",
+    ["dolg"] = "bar_dolg_general_petrenko_stalker",
+    ["freedom"] = "mil_smart_terrain_7_7_freedom_leader_stalker",
+    ["csky"] = "mar_smart_terrain_base_stalker_leader_marsh",
+    ["ecolog"] = "yan_stalker_sakharov",
+    ["killer"] = "cit_killers_merc_trader_stalker",
+    ["army"] = "agr_smart_terrain_1_6_near_2_military_colonel_kovalski",
+    ["bandit"] = "zat_b7_bandit_boss_sultan",
+    ["monolith"] = "pri_monolith_monolith_trader_stalker",
+    ["renegade"] = "zat_b7_bandit_boss_sultan",
+    ["greh"] = "red_greh_trader",
+    ["isg"] = "cit_killers_merc_trader_stalker",
+}
+
+drx_sl_honchos_table = {
+
+    -- Loner honchos:
+    {"esc_m_trader", "stalker"},  -- Cordon - Sidorovich (Loner Trader)
+    {"esc_smart_terrain_5_7_loner_mechanic_stalker", "stalker"},  -- Cordon - Xenotech (Loner Mechanic)
+    {"zat_a2_stalker_barmen", "stalker"},  -- Zaton - Beard (Loner Trader)
+    {"zat_b18_noah", "stalker"},  -- Zaton - Noah (Loner Honcho)
+
+    -- Duty honchos:
+    {"bar_dolg_general_petrenko_stalker", "dolg"},  -- Rostok - Petrenko (Duty Trader)
+    {"bar_visitors_stalker_mechanic", "dolg"},  -- Rostok - Mangun (Duty Mechanic)
+
+    -- Freedom honchos:
+    {"mil_smart_terrain_7_7_freedom_leader_stalker", "freedom"},  -- Military Warehouses - Lukash (Freedom Honcho)
+    {"jup_a6_freedom_leader", "freedom", "stalker"},  -- Jupiter - Loki (Freedom Honcho)
+
+    -- Clear Sky honchos:
+    {"mar_smart_terrain_base_stalker_leader_marsh", "csky"},  -- Great Swamp - Cold (Clear Sky Honcho)
+    {"mar_base_stalker_barmen", "csky"},  -- Great Swamp - Librarian (Clear Sky Trader)
+
+    -- Ecologist honchos:
+    {"yan_stalker_sakharov", "ecolog"},  -- Yantar - Sakharov (Ecologist Trader)
+    {"jup_b6_scientist_tech", "ecolog", "stalker"},  -- Jupiter - Tukarev (Ecologist Mechanic)
+
+    -- Mercenary honchos:
+    {"cit_killers_merc_trader_stalker", "killer"},  -- Dead City - Dushman (Mercenary Trader)
+    {"cit_killers_merc_mechanic_stalker", "killer"},  -- Dead City - Hog (Mercenary Mechanic)
+    {"cit_killers_merc_mechanic_stalker", "killer"},  -- Zaton - Vector (Mercenary Trader)
+    {"merc_pri_grifon_mlr", "killer"},  -- Outskirts - Griffith (Mercenary Operator)
+
+    -- Military honchos:
+    {"agr_smart_terrain_1_6_near_2_military_colonel_kovalski", "army"},  -- Agoroprom - Kuznetsov (Military Honcho)
+    {"agr_smart_terrain_1_6_army_mechanic_stalker", "army"},  -- Agoroprom - Kirilov (Military Mechanic)
+
+    -- Bandit honchos:
+    {"zat_b7_bandit_boss_sultan", "bandit"},  -- Dark Valley - Sultan (Bandit Honcho)
+    {"val_smart_terrain_7_4_bandit_trader_stalker", "bandit"},  -- Dark Valley - Olivius (Bandit Trader)
+    {"jup_cont_trader_bandit", "bandit"},  -- Jupiter - Klenov (Bandit Trader)
+
+    -- Monolith honchos:
+    {"pri_monolith_monolith_trader_stalker", "monolith"},  -- Pripyat - Rabbit (Monolith Trader)
+    {"pri_monolith_monolith_mechanic_stalker", "monolith"},  -- Pripyat - Cleric (Monolith Mechanic)
+    {"trader_monolith_kbo", "monolith"},  -- Outskirts - Olivar (Monolith Trader)
+
+    -- Sin honchos:
+    {"red_greh_trader", "greh"},  -- Red Forest - Stribog (Sin Trader)
+    {"red_greh_tech", "greh"},  -- Red Forest - Dazhbog (Sin Mechanic)
+}
+
+
+-----------------------------------------------------------------------------
+-- PRIVATE
+-----------------------------------------------------------------------------
+
+local function npc_on_death_callback(npc,who)
+    local id = npc:id()
+    local who_id = tm_safe_id(who)
+
+    for task_id,npc_id in pairs(bounties_by_id) do
+        if (npc_id == id) then
+            local is_actor_kill = (db.storage[id] and db.storage[id].tagged_by_actor == true) or (who and (who_id == 0 or (type(who) ~= "number" and who:has_info("npcx_is_companion"))))
+            if is_actor_kill then
+                local tm = task_manager.get_task_manager()
+                local tsk = tm.task_info[task_id]
+                if (tsk and tsk.stage == 0) then
+                    tsk.stage = 1
+                    TMLog.write("bounty_kill: task_id=%s npc_id=%d stage=0->1 (actor kill)", task_id, id)
+                end
+            else
+                local tm = task_manager.get_task_manager()
+                local tsk = tm.task_info[task_id]
+                if (tsk and tsk.stage == 0) then
+                    --tsk.stage = 3
+                    tsk.stage = 1 -- complete task anyway instead of failing
+                    TMLog.write("bounty_kill: task_id=%s npc_id=%d stage=0->1 (non-actor kill)", task_id, id)
+                end
+            end
+            return
+        end
+    end
+end
+
+local function npc_on_hit_callback(npc,amount,local_direction,who,bone_index)
+    local id = tm_safe_id(who)
+    if not (id) then
+        return
+    end
+    local is_companion_hit = false
+    if type(who) ~= "number" and who then
+        is_companion_hit = IsStalker(who) and who:has_info("npcx_is_companion")
+    end
+    if (id == AC_ID or is_companion_hit) then
+        local npc_id = npc:id()
+        if (db.storage[npc_id]) then
+            db.storage[npc_id].tagged_by_actor = true
+            TMLog.write("bounty_tag: npc_id=%d tagged_by_actor (hitter_id=%s companion=%s)", npc_id, tostring(id), tostring(is_companion_hit))
+        end
+    end
+end
+
+local function squad_on_npc_death(squad,se_npc,killer)
+    -- unregister ID as task giver or pass id onto squad leader if is_sim task
+    local task_info = task_manager.get_task_manager().task_info
+    for k,v in pairs(task_info) do
+        if (v.task_giver_id and v.task_giver_id == se_npc.id) then
+            if (squad:npc_count() > 0 and string.find(k,"simulation_task_")) then
+                task_info[k].task_giver_id = squad:commander_id()
+                TMLog.write("squad_death: task_id=%s giver_id=%d -> commander=%d", k, se_npc.id, squad:commander_id())
+            else
+                task_info[k].task_giver_id = nil
+                TMLog.write("squad_death: task_id=%s giver_id=%d cleared", k, se_npc.id)
+            end
+            return
+        end
+    end
+end
+
+local function save_state(m_data)
+    m_data.bounties_by_id = bounties_by_id
+    m_data.hostages_by_id = hostages_by_id
+end
+
+local function load_state(m_data)
+    if (m_data.bounties_by_id) then
+        bounties_by_id = m_data.bounties_by_id
+        m_data.bounties_by_id = nil
+    end
+    if (m_data.hostages_by_id) then
+        hostages_by_id = m_data.hostages_by_id
+        m_data.hostages_by_id = nil
+    end
+    generate_cache()
+end
+
+local function on_before_level_changing()
+    local actor = db.actor
+    local tm = task_manager.get_task_manager()
+    local task_info = tm.task_info
+    local cleaned_count = 0
+    local cleaned_fetch_count = 0
+    task_manager.task_ini:section_for_each(function(task_id)
+        if task_info[task_id] == nil then
+            local var = load_var(actor,task_id)
+            local var_fetch = load_var(actor,task_id .. "_fetch")
+            if var then
+                save_var(actor, task_id, nil)
+                cleaned_count = cleaned_count + 1
+                printdbg("~ axr_task_manager | cleaned unused task var [%s]", task_id)
+            elseif var_fetch then
+                save_var(actor, task_id .. "_fetch", nil)
+                save_var(actor, task_id .. "_count", nil)
+                cleaned_fetch_count = cleaned_fetch_count + 1
+                printdbg("~ axr_task_manager | cleaned unused fetch task var [%s]", task_id)
+            end
+        end
+    end)
+    if cleaned_count > 0 or cleaned_fetch_count > 0 then
+        TMLog.write("level_change: cleaned %d task vars, %d fetch vars", cleaned_count, cleaned_fetch_count)
+    end
+end
+
+
+CFG_CACHE = {}
+CFG_BY_PREFIX = {}  -- OPT-2: prefix->{task_id=true} index
+CFG_BY_COMMUNITY = {}  -- OPT-8: community->{task_id=true} index (sim tasks only)
+local EMPTY_TABLE = {}  -- constant for safe return when prefix is absent
+
+-- OPT-9: cache of has_completed_task_prerequisites results for one generation frame
+-- We use time_global() as a frame identifier
+local prereq_cache = {}
+local prereq_cache_frame = -1
+
+local function tm_time_global()
+    local ok, val = pcall(function() return device():time_global() end)
+    if ok then return val end
+    return -1
+end
+
+-- Effects from on_job_descr whose precondition functions depend on NPC.
+-- Add effects here whose precondition populates per-NPC cache.
+-- The npc_dependent flag is pre-calculated in generate_cache based on this table.
+local NPC_DEPENDENT_EFFECTS = {
+    ["setup_measure_task"] = true,
+}
+
+-- OPT-9: get has_completed_task_prerequisites result with caching
+-- For tasks with npc_dependent=true (flag in CFG_CACHE, pre-calculated in generate_cache)
+-- a composite key (task_id..npc_id) is used, because their precondition has
+-- side effects dependent on NPC (e.g. validate_measure_task populates
+-- cache[task_id][npc_id]). Other tasks are cached by task_id alone.
+local function cached_has_prerequisites(task_id, npc_id)
+    local frame = tm_time_global()
+    if frame == -1 then
+        -- fallback: if device() is unavailable, call directly
+        return xr_conditions.has_completed_task_prerequisites(nil, nil, {task_id})
+    end
+    if frame ~= prereq_cache_frame then
+        -- new frame - reset cache
+        prereq_cache = {}
+        prereq_cache_frame = frame
+    end
+    local key = (CFG_CACHE[task_id] and CFG_CACHE[task_id].npc_dependent and npc_id)
+        and (task_id .. "_" .. tostring(npc_id))
+        or task_id
+    local cached = prereq_cache[key]
+    if cached ~= nil then return cached end
+    local result = xr_conditions.has_completed_task_prerequisites(nil, nil, {task_id})
+    prereq_cache[key] = result
+    return result
+end
+
+-- OPT-10: protection against repeated calls to generate_ongoing_tasks/generate_finished_tasks in the same frame
+-- Uses tm_time_global() defined above
+local got_processed_frame = -1
+local got_processed_ids = {}
+local gft_processed_frame = -1
+local gft_processed_ids = {}
+
+function generate_cache()
+    CFG_CACHE = {}
+    CFG_BY_PREFIX = {}
+    CFG_BY_COMMUNITY = {}  -- OPT-8
+
+    function x(section)
+        CFG_CACHE[section] = {}
+        CFG_CACHE[section].stage_complete = task_manager.task_ini:r_float_ex( section, "stage_complete" )
+        CFG_CACHE[section].sim_communities = task_manager.task_ini:r_string_ex( section, "sim_communities" )
+        -- OPT-1: pre-calculate community->bool table to avoid calling parse_list in hot loops
+        local sim_comm_str = task_manager.task_ini:r_string_ex( section, "sim_communities" )
+        if sim_comm_str and sim_comm_str ~= "" then
+            CFG_CACHE[section].sim_communities_parsed = parse_list( task_manager.task_ini, section, "sim_communities", true )
+        else
+            CFG_CACHE[section].sim_communities_parsed = {}
+        end
+        CFG_CACHE[section].job_descr = task_manager.task_ini:r_string_ex( section, "job_descr" )
+        CFG_CACHE[section].fetch_descr = task_manager.task_ini:r_string_ex( section, "fetch_descr" )
+        CFG_CACHE[section].fetch_func = task_manager.task_ini:r_string_ex( section, "fetch_func" )
+        CFG_CACHE[section].task_complete_descr = task_manager.task_ini:r_string_ex( section, "task_complete_descr" )
+        CFG_CACHE[section].can_cancel = task_manager.task_ini:r_string_ex( section, "can_cancel" )
+        CFG_CACHE[section].on_job_descr = task_manager.task_ini:r_string_ex( section, "on_job_descr" )
+
+        -- OPT-9a: pre-calculate npc_dependent - if on_job_descr contains an effect
+        -- from NPC_DEPENDENT_EFFECTS, then the precondition depends on NPC (side effects)
+        -- and the prereq_cache must use a composite key.
+        local ojd = CFG_CACHE[section].on_job_descr
+        if ojd then
+            for effect_name in pairs(NPC_DEPENDENT_EFFECTS) do
+                if ojd:find(effect_name, 1, true) then
+                    CFG_CACHE[section].npc_dependent = true
+                    break
+                end
+            end
+        end
+    end
+    task_manager.task_ini:section_for_each(x)
+
+    -- OPT-2: build prefix->tasks index for direct access without starts_with
+    for task_id in pairs(CFG_CACHE) do
+        local prefix = task_id:match("^(.+_cf_task_)") or task_id:match("^(.+_task_)")
+        if prefix then
+            if not CFG_BY_PREFIX[prefix] then CFG_BY_PREFIX[prefix] = {} end
+            CFG_BY_PREFIX[prefix][task_id] = true
+        end
+    end
+
+    -- OPT-8: build community->{task_id=true} index for sim tasks
+    -- Allows iterating only tasks of the matching faction instead of all simulation_task_
+    local sim_tasks = CFG_BY_PREFIX["simulation_task_"]
+    if sim_tasks then
+        for task_id in pairs(sim_tasks) do
+            local comm_parsed = CFG_CACHE[task_id] and CFG_CACHE[task_id].sim_communities_parsed
+            if comm_parsed then
+                for comm in pairs(comm_parsed) do
+                    if not CFG_BY_COMMUNITY[comm] then CFG_BY_COMMUNITY[comm] = {} end
+                    CFG_BY_COMMUNITY[comm][task_id] = true
+                end
+            end
+        end
+    end
+
+    local cache_count = 0
+    for _ in pairs(CFG_CACHE) do cache_count = cache_count + 1 end
+    local prefix_count = 0
+    for _ in pairs(CFG_BY_PREFIX) do prefix_count = prefix_count + 1 end
+    local community_count = 0
+    for _ in pairs(CFG_BY_COMMUNITY) do community_count = community_count + 1 end
+    TMLog.write("generate_cache: %d sections, %d prefixes, %d communities", cache_count, prefix_count, community_count)
+end
+
+-- Modified by DoctorX - List of skipped tasks
+local skipped_tasks = {}
+
+
+-----------------------------------------------------------------------------
+-- ON GAME START
+-----------------------------------------------------------------------------
+function on_game_start()
+    RegisterScriptCallback("npc_on_death_callback",npc_on_death_callback)
+    RegisterScriptCallback("npc_on_hit_callback",npc_on_hit_callback)
+    RegisterScriptCallback("monster_on_hit_callback",npc_on_hit_callback)
+    RegisterScriptCallback("squad_on_npc_death",squad_on_npc_death)
+    RegisterScriptCallback("save_state",save_state)
+    RegisterScriptCallback("load_state",load_state)
+    RegisterScriptCallback("on_before_level_changing",on_before_level_changing)
+end
+
+------------------------------------------------------------------------------
+-- PUBLIC
+------------------------------------------------------------------------------
+
+-- Created by DoctorX - Returns the task ID of a random available storyline task for the current honcho
+-- Generate valid random task id for current honcho:
+function drx_sl_generate_random_sl_task( npc, skip, is_sim )
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    -- Get task section:
+    local sec
+    local st = db.storage[npc:id( )]
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = ("drx_sl_" .. sec .. "_task_")
+        end
+    end
+    if not ( sec ) then
+        sec = npc:section( ) ~= "m_trader" and ("drx_sl_" .. npc:section( ) .. "_task_") or ("drx_sl_" .. npc:name( ) .. "_task_")
+    end
+
+    -- Build list of valid tasks:
+    local honcho_task_list = {}
+    local size_t = 0
+
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        if ( skipped_tasks[task_id] ~= true and task_info[task_id] == nil and cached_has_prerequisites(task_id, npc:id()) ) then
+            if ( skip ) then
+                skipped_tasks[task_id] = true
+                TMLog.write("drx_sl_random_sl: SKIP task_id=%s", task_id)
+                return
+            else
+                size_t = size_t + 1
+                honcho_task_list[size_t] = task_id
+            end
+        end
+    end
+
+    if ( #honcho_task_list > 0 ) then
+        math.randomseed( device( ):time_global( ) )
+        local chosen = honcho_task_list[math.random( #honcho_task_list )]
+        TMLog.write("drx_sl_random_sl: npc=%d chosen=%s (from %d)", npc:id(), chosen, #honcho_task_list)
+        return chosen
+    else
+        local fallback = ("drx_sl_" .. load_var( db.actor, "drx_sl_current_honcho", "" ) .. "_default_task")
+        TMLog.write("drx_sl_random_sl: npc=%d no valid tasks, fallback=%s", npc:id(), fallback)
+        return fallback
+    end
+
+end
+
+
+-- Created by DoctorX - Returns the task ID of a random available change factions task for the current npc
+-- Generate valid change factions task id for current npc:
+function drx_sl_generate_change_factions_task( npc, skip, is_sim )
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id( )]
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = ("drx_sl_" .. sec .. "_cf_task_")
+        end
+    end
+    if not ( sec ) then
+        sec = npc:section( ) ~= "m_trader" and ("drx_sl_" .. npc:section( ) .. "_cf_task_") or ("drx_sl_" .. npc:name( ) .. "_cf_task_")
+    end
+
+    local task_list = {}
+    local size_t = 0
+
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        if ( skipped_tasks[task_id] ~= true and task_info[task_id] == nil and cached_has_prerequisites(task_id, npc:id()) ) then
+            if ( skip ) then
+                skipped_tasks[task_id] = true
+                TMLog.write("drx_sl_cf: SKIP task_id=%s", task_id)
+                return
+            else
+                size_t = size_t + 1
+                task_list[size_t] = task_id
+            end
+        end
+    end
+
+    if ( #task_list > 0 ) then
+        math.randomseed( device( ):time_global( ) )
+        local chosen = task_list[math.random( #task_list )]
+        TMLog.write("drx_sl_cf: npc=%d chosen=%s (from %d)", npc:id(), chosen, #task_list)
+        return chosen
+    else
+        TMLog.write("drx_sl_cf: npc=%d no valid tasks", npc:id())
+        return ""
+    end
+
+end
+
+
+-- Modified by DoctorX - Returns the task ID of a random available dynamic task for the current NPC
+-- Generate valid random task id for current NPC:
+function get_first_available_task( npc, skip, is_sim )
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    -- Get current stored task for current npc:
+    local npc_stored_task = load_var( db.actor, ("drx_sl_npc_stored_task_" .. npc:id( )), nil )
+    local time_last_checked = load_ctime( db.actor, ("drx_sl_npc_stored_task_time_" .. npc:id( )) )
+
+    -- Check stored task has not timed out (<3hrs):
+    if ( time_last_checked and game.get_game_time( ):diffSec( time_last_checked ) < 5400 ) then
+        -- Check if stored task is still valid and not blacklisted by target setup:
+        -- use the full task id (the original monkey patch indexed [1], i.e. first char).
+        if ( not npc_stored_task or blacklist_helper.TaskBlacklist[npc_stored_task] ) then
+            return
+        elseif ( task_info[npc_stored_task] == nil and cached_has_prerequisites(npc_stored_task, npc:id()) ) then
+            TMLog.write("first_avail: npc=%d returning stored task_id=%s", npc:id(), npc_stored_task)
+            return npc_stored_task
+        else
+            return
+        end
+    end
+
+    -- Decide if current npc should have task to give (75% chance):
+    math.randomseed( device( ):time_global( ) )
+    local rand_roll = math.random( 100 )
+    if ( rand_roll > 75 ) then
+        save_var( db.actor, ("drx_sl_npc_stored_task_" .. npc:id( )), nil )
+        save_ctime( db.actor, ("drx_sl_npc_stored_task_time_" .. npc:id( )), game.get_game_time( ) )
+        return
+    end
+
+    -- If no valid stored task then generate new task:
+    local sec
+    local st = db.storage[npc:id( )]
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = (sec .. "_task_")
+        end
+    end
+    if not ( sec ) then
+        sec = (is_sim and "simulation_task_" or npc:section( ) ~= "m_trader" and (npc:section( ) .. "_task_") or (npc:name( ) .. "_task_"))
+    end
+
+    local npc_community = character_community( npc )
+
+    local npc_task_list = {}
+    local size_t = 0
+
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        if is_sim then
+            local p = CFG_CACHE[task_id].sim_communities_parsed
+            if ( p[npc_community] ~= true ) then
+                -- community mismatch
+            elseif ( skipped_tasks[task_id] ~= true and task_info[task_id] == nil and cached_has_prerequisites(task_id, npc:id()) ) then
+                if ( skip ) then
+                    skipped_tasks[task_id] = true
+                    TMLog.write("first_avail: SKIP task_id=%s", task_id)
+                    return
+                else
+                    size_t = size_t + 1
+                    npc_task_list[size_t] = task_id
+                end
+            end
+        else
+            if ( skipped_tasks[task_id] ~= true and task_info[task_id] == nil and cached_has_prerequisites(task_id, npc:id()) ) then
+                if ( skip ) then
+                    skipped_tasks[task_id] = true
+                    TMLog.write("first_avail: SKIP task_id=%s", task_id)
+                    return
+                else
+                    size_t = size_t + 1
+                    npc_task_list[size_t] = task_id
+                end
+            end
+        end
+    end
+
+    local new_task
+    if ( #npc_task_list > 0 ) then
+        math.randomseed( device( ):time_global( ) )
+        new_task = npc_task_list[math.random( #npc_task_list )]
+    end
+
+    -- Store current available task for current npc:
+    save_var( db.actor, ("drx_sl_npc_stored_task_" .. npc:id( )), new_task )
+    save_ctime( db.actor, ("drx_sl_npc_stored_task_time_" .. npc:id( )), game.get_game_time( ) )
+    if new_task then
+        TMLog.write("first_avail: npc=%d chosen=%s (from %d)", npc:id(), new_task, #npc_task_list)
+    end
+    return new_task
+
+end
+
+
+-- Modified by DoctorX - Returns the task ID of a random available mechanic task for the current NPC
+-- Generate valid mechanic task id for current NPC:
+function drx_sl_get_mechanic_task( npc, skip, is_sim )
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id( )]
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = (sec .. "_task_")
+        end
+    end
+    if not ( sec ) then
+        sec = (is_sim and "simulation_task_" or npc:section( ) ~= "m_trader" and (npc:section( ) .. "_task_") or (npc:name( ) .. "_task_"))
+    end
+
+    local npc_community = character_community( npc )
+
+    local npc_task_list = {}
+    local size_t = 0
+
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        if is_sim then
+            local p = CFG_CACHE[task_id].sim_communities_parsed
+            if ( p[npc_community] ~= true ) then
+                -- community mismatch
+            elseif ( skipped_tasks[task_id] ~= true and task_info[task_id] == nil and cached_has_prerequisites(task_id, npc:id()) ) then
+                if ( skip ) then
+                    skipped_tasks[task_id] = true
+                    TMLog.write("mechanic_task: SKIP task_id=%s", task_id)
+                    return
+                else
+                    size_t = size_t + 1
+                    npc_task_list[size_t] = task_id
+                end
+            end
+        else
+            if ( skipped_tasks[task_id] ~= true and task_info[task_id] == nil and cached_has_prerequisites(task_id, npc:id()) ) then
+                if ( skip ) then
+                    skipped_tasks[task_id] = true
+                    TMLog.write("mechanic_task: SKIP task_id=%s", task_id)
+                    return
+                else
+                    size_t = size_t + 1
+                    npc_task_list[size_t] = task_id
+                end
+            end
+        end
+    end
+
+    local new_task
+    if ( #npc_task_list > 0 ) then
+        math.randomseed( device( ):time_global( ) )
+        new_task = npc_task_list[math.random( #npc_task_list )]
+    end
+
+    if new_task then
+        TMLog.write("mechanic_task: npc=%d chosen=%s (from %d)", npc:id(), new_task, #npc_task_list)
+    end
+    return new_task
+
+end
+
+
+-- Created by DoctorX - Determines whether or not the player has a storyline task that is finished
+-- Determine if actor has completed current storyline task:
+function drx_sl_get_finished_task( npc, is_sim )
+
+    TMLog.write("drx_sl_get_finished_task | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id( )]
+
+    -- Check if player is on end game task:
+    local endgame_task = load_var( db.actor, "drx_sl_endgame_task", "" )
+    TMLog.write("drx_sl_get_finished_task | endgame_task=%s", tostring(endgame_task))
+    if ( endgame_task ~= "" ) then
+        local has_task = db.actor:get_task( endgame_task, true ) ~= nil
+        local task_entry = task_info[endgame_task]
+        local stage = task_entry and task_entry.stage
+        local stage_complete = CFG_CACHE[endgame_task] and CFG_CACHE[endgame_task].stage_complete or 254
+        TMLog.write("drx_sl_get_finished_task | endgame check | has_task=%s, stage=%s, stage_complete=%s, status=%s",
+            tostring(has_task), tostring(stage), tostring(stage_complete), tostring(task_entry and task_entry.status))
+        if ( has_task and task_entry and stage ~= nil and stage == stage_complete ) then
+            if ( task_entry.status ~= "fail" and task_entry.status ~= "completed" ) then
+                TMLog.write("drx_sl_get_finished_task | EXIT | returning endgame_task=%s", endgame_task)
+                return endgame_task
+            end
+        end
+    end
+
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = (sec .. "_task_")
+        end
+    end
+    if not ( sec ) then
+        sec = npc:section() ~= "m_trader" and ("drx_sl_" .. npc:section( ) .. "_task_") or ("drx_sl_" .. npc:name( ) .. "_task_")
+    end
+    TMLog.write("drx_sl_get_finished_task | sec_prefix=%s", tostring(sec))
+
+
+    -- OPT-2: direct access by prefix
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        local task_entry = task_info[task_id]
+        local stage = task_entry and task_entry.stage
+        local stage_complete = CFG_CACHE[task_id] and CFG_CACHE[task_id].stage_complete or 254
+        if ( db.actor:get_task( task_id, true ) ~= nil and task_entry and stage ~= nil and stage == stage_complete ) then
+            if ( task_entry.status ~= "fail" and task_entry.status ~= "completed" ) then
+                TMLog.write("drx_sl_get_finished_task | EXIT | found finished task | task_id=%s, stage=%s, status=%s",
+                    task_id, tostring(stage), tostring(task_entry.status))
+                return task_id
+            end
+        end
+    end
+
+    TMLog.write("drx_sl_get_finished_task | EXIT | no finished task found")
+end
+
+
+-- Created by DoctorX - Determines whether or not the player has a change factions task that is finished
+-- Determine if actor has completed change factions task:
+function drx_sl_get_finished_cf_task( npc, is_sim )
+
+    TMLog.write("drx_sl_get_finished_cf_task | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id( )]
+
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = (sec .. "_cf_task_")
+        end
+    end
+    if not ( sec ) then
+        sec = npc:section() ~= "m_trader" and ("drx_sl_" .. npc:section( ) .. "_cf_task_") or ("drx_sl_" .. npc:name( ) .. "_cf_task_")
+    end
+    TMLog.write("drx_sl_get_finished_cf_task | sec_prefix=%s", tostring(sec))
+
+    -- OPT-2: direct access by prefix
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        local task_entry = task_info[task_id]
+        local stage = task_entry and task_entry.stage
+        local stage_complete = CFG_CACHE[task_id] and CFG_CACHE[task_id].stage_complete or 254
+        if ( db.actor:get_task( task_id, true ) ~= nil and task_entry and stage ~= nil and stage == stage_complete ) then
+            if ( task_entry.status ~= "fail" and task_entry.status ~= "completed" ) then
+                TMLog.write("drx_sl_get_finished_cf_task | EXIT | found finished cf task | task_id=%s, stage=%s, status=%s",
+                    task_id, tostring(stage), tostring(task_entry.status))
+                return task_id
+            end
+        end
+    end
+
+    TMLog.write("drx_sl_get_finished_cf_task | EXIT | no finished cf task found")
+end
+
+
+-- Created by DoctorX - Sets the current storyline task to complete
+-- Set current storyline task to complete:
+function drx_sl_set_finished_task_complete( npc, is_sim )
+
+    TMLog.write("drx_sl_set_finished_task_complete | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local task_id = drx_sl_get_finished_task( npc, is_sim )
+
+    if not ( task_id ) then
+        TMLog.write("drx_sl_set_finished_task_complete | WARNING | no finished task found | task_id=%s", tostring(task_id))
+        printf( "WARNING: axr_task_manager.drx_sl_set_finished_task_complete: no task %s", task_id )
+        return
+    end
+
+    TMLog.write("drx_sl_set_finished_task_complete | completing | task_id=%s", task_id)
+    task_manager.get_task_manager():set_task_completed(task_id)
+    TMLog.write("drx_sl_set_finished_task_complete | EXIT | task_id=%s marked completed", task_id)
+
+end
+
+
+-- Created by DoctorX - Sets the current change faction task to complete
+-- Set current change faction task to complete:
+function drx_sl_set_finished_cf_task_complete( npc, is_sim )
+
+    TMLog.write("drx_sl_set_finished_cf_task_complete | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local task_id = drx_sl_get_finished_cf_task( npc, is_sim )
+
+    if not ( task_id ) then
+        TMLog.write("drx_sl_set_finished_cf_task_complete | WARNING | no finished cf task found | task_id=%s", tostring(task_id))
+        printf( "WARNING: axr_task_manager.drx_sl_set_finished_cf_task_complete: no task %s", task_id )
+        return
+    end
+
+    TMLog.write("drx_sl_set_finished_cf_task_complete | completing | task_id=%s", task_id)
+    task_manager.get_task_manager( ):set_task_completed( task_id )
+    TMLog.write("drx_sl_set_finished_cf_task_complete | EXIT | task_id=%s marked completed", task_id)
+
+end
+
+
+-- Modified by DoctorX - Gets the first finished task id
+-- Get first finished task:
+function get_first_finished_task( npc, is_sim )
+
+    TMLog.write("get_first_finished_task | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local tm = task_manager.get_task_manager( )
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id( )]
+    if ( st and st.ini and st.section_logic ) then
+        sec = st.ini:r_string_ex( st.section_logic, "task_section" )
+        if ( sec ) then
+            sec = (sec .. "_task_")
+        end
+    end
+
+    if not ( sec ) then
+        sec = is_sim and "simulation_task_" or npc:section( ) ~= "m_trader" and (npc:section( ) .. "_task_") or (npc:name( ) .. "_task_")
+    end
+    TMLog.write("get_first_finished_task | sec_prefix=%s", tostring(sec))
+
+    -- OPT-2: direct access by prefix
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+        local task_entry = task_info[task_id]
+        local stage = task_entry and task_entry.stage
+        local stage_complete = CFG_CACHE[task_id] and CFG_CACHE[task_id].stage_complete or 255
+        if ( db.actor:get_task( task_id, true ) ~= nil and task_entry and stage ~= nil and stage == stage_complete ) then
+            if ( task_entry.status ~= "fail" and task_entry.status ~= "completed" ) then
+                if ( is_sim and task_entry.task_giver_id ) then
+                    local npc_id = npc:id()
+                    TMLog.write("get_first_finished_task | sim task giver check | task_id=%s, npc_id=%d, task_giver_id=%s",
+                        task_id, npc_id, tostring(task_entry.task_giver_id))
+                    if ( npc_id == task_entry.task_giver_id ) then
+                        TMLog.write("get_first_finished_task | EXIT | sim match by npc_id | task_id=%s", task_id)
+                        return task_id
+                    end
+                    local se_obj = alife( ):object( npc_id )
+                    TMLog.write("get_first_finished_task | sim group_id check | se_obj=%s, group_id=%s, task_giver_id=%s",
+                        tostring(se_obj ~= nil), se_obj and tostring(se_obj.group_id) or "nil", tostring(task_entry.task_giver_id))
+                    if ( se_obj and se_obj.group_id ~= 65535 and se_obj.group_id == task_entry.task_giver_id ) then
+                        TMLog.write("get_first_finished_task | EXIT | sim match by group_id | task_id=%s", task_id)
+                        return task_id
+                    end
+                else
+                    TMLog.write("get_first_finished_task | EXIT | non-sim finished task | task_id=%s, stage=%s", task_id, tostring(stage))
+                    return task_id
+                end
+            end
+        end
+    end
+
+    TMLog.write("get_first_finished_task | EXIT | no finished task found")
+end
+
+
+-- Modified by DoctorX - Sets the current task to complete
+-- Set current task to complete:
+function set_finished_task_complete( npc, is_sim )
+
+    TMLog.write("set_finished_task_complete | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local task_id = get_first_finished_task( npc, is_sim )
+    if not ( task_id ) then
+        TMLog.write("set_finished_task_complete | WARNING | no task found | task_id=%s", tostring(task_id))
+        printf( "WARNING: axr_task_manager.set_finished_task_complete: no task %s", task_id )
+        return
+    end
+    TMLog.write("set_finished_task_complete | completing | task_id=%s", task_id)
+    task_manager.get_task_manager( ):set_task_completed( task_id )
+    TMLog.write("set_finished_task_complete | EXIT | task_id=%s marked completed", task_id)
+
+end
+
+
+-- Modified by DoctorX - Gives the player the current task
+-- Give the player the current task:
+function npc_give_first_available_ordered_task( npc, is_sim )
+
+    TMLog.write("npc_give_first_available_ordered_task | ENTER | npc=[%s], is_sim=%s", tm_npc_info(npc), tostring(is_sim))
+
+    local new_task = get_first_available_task( npc, nil, is_sim )
+    TMLog.write("npc_give_first_available_ordered_task | get_first_available_task returned | task_id=%s", tostring(new_task))
+
+    if ( not new_task ) then
+        TMLog.write("npc_give_first_available_ordered_task | EXIT | no task available")
+        return
+    end
+
+    local se_obj = npc and alife( ):object( npc:id( ) )
+    local giver_id = se_obj and (se_obj.group_id ~= 65535 and se_obj.group_id or se_obj.id)
+    TMLog.write("npc_give_first_available_ordered_task | giving task | task_id=%s, giver_id=%s (group_id=%s, se_obj.id=%s)",
+        new_task, tostring(giver_id), tostring(se_obj and se_obj.group_id), tostring(se_obj and se_obj.id))
+    task_manager.get_task_manager( ):give_task( new_task, giver_id )
+    TMLog.write("npc_give_first_available_ordered_task | EXIT | task given | task_id=%s, giver_id=%s", new_task, tostring(giver_id))
+    return new_task
+
+end
+
+
+-- Modified by DoctorX - Gets the job description for a task
+-- Get the job description of the task:
+function get_task_job_description( task_id )
+
+    local result = CFG_CACHE[task_id] and CFG_CACHE[task_id].job_descr and game.translate_string(CFG_CACHE[task_id].job_descr)
+    return result
+
+end
+
+
+-- Modified by DoctorX - Gets the description for a fetch task
+-- Get the description of the fetch task:
+function get_fetch_task_description( task_id )
+
+    local result = CFG_CACHE[task_id] and CFG_CACHE[task_id].fetch_descr and game.translate_string(CFG_CACHE[task_id].fetch_descr)
+    return result
+
+end
+
+
+-- Modified by DoctorX - Gets the text for a completed task
+-- Get the text for a completed task:
+function get_task_complete_text( task_id )
+
+    local result = CFG_CACHE[task_id] and CFG_CACHE[task_id].task_complete_descr and game.translate_string(CFG_CACHE[task_id].task_complete_descr)
+    return result
+
+end
+
+
+-- Modified by DoctorX - Clears skipped task list
+-- Clear skipped task list:
+function clear_skipped_tasks( )
+    local count = 0
+    for k in pairs(skipped_tasks) do count = count + 1 end
+    empty_table( skipped_tasks )
+    if count > 0 then
+        TMLog.write("clear_skipped_tasks: cleared %d entries", count)
+    end
+end
+
+-- automated ordered tasks
+-- tasks must be named <section>_task_<number>
+-- m_trader (ie. Sidorovich) use npc:name() instead
+function generate_available_tasks(npc,is_sim)
+    local id = npc:id()
+
+    if not (available_tasks[id]) then
+        available_tasks[id] = {}
+    else
+        empty_table(available_tasks[id])
+    end
+
+    local tm = task_manager.get_task_manager()
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id()]
+
+    -- Track outcome for single summary log
+    local cached_task = nil
+
+    -- Randomly not offer any quests at all for sim npcs
+    if (is_sim and st.dyn_quest_rand == nil) then
+        local rand_roll = math.random(1,100)/100
+        if ( rand_roll < 0.3) then
+            st.dyn_quest_rand = "nil"
+            TMLog.write("avail: npc=%d sim rolled=%.2f skip count=0", id, rand_roll)
+            return
+        end
+    end
+
+    if (st and st.ini and st.section_logic) then
+        sec = st.ini:r_string_ex(st.section_logic,"task_section")
+        if (sec) then
+            sec = sec .. "_task_"
+        end
+    end
+
+    if not (sec) then
+        sec = is_sim and "simulation_task_" or npc:section() ~= "m_trader" and npc:section().."_task_" or npc:name().."_task_"
+    end
+
+    local t
+    local size_t = 0
+
+    -- OPT-3: cache community once before the loop
+    local npc_community = character_community(npc)
+
+    -- OPT-7+OPT-8: for sim-NPCs use CFG_BY_COMMUNITY - iterate only tasks
+    -- of the matching faction instead of all ~205 simulation_task_. Community check (cheap)
+    -- is now BEFORE has_completed_task_prerequisites (expensive) - eliminates ~86% of calls.
+    -- For non-sim NPCs use CFG_BY_PREFIX as before.
+    if is_sim and sec == "simulation_task_" then
+        -- OPT-8: iterate only tasks of the matching faction
+        for task_id in pairs(CFG_BY_COMMUNITY[npc_community] or EMPTY_TABLE) do
+            if (task_info[task_id] == nil and cached_has_prerequisites(task_id, id)) then
+                if not (t) then
+                    t = {}
+                end
+                if (st.dyn_quest_rand == task_id) then
+                    size_t = size_t + 1
+                    available_tasks[id][size_t] = task_id
+                    cached_task = task_id
+                    break
+                elseif (st.dyn_quest_rand == nil) then
+                    t[#t+1] = task_id
+                end
+            end
+        end
+    else
+        -- Non-sim NPC: standard path via CFG_BY_PREFIX
+        for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+            if (task_info[task_id] == nil and cached_has_prerequisites(task_id, id)) then
+                if (is_sim) then
+                    -- For sim-NPC with non-simulation_task_ prefix (rare case)
+                    local p = CFG_CACHE[task_id].sim_communities_parsed
+                    if (p[npc_community] == true) then
+                        if not (t) then
+                            t = {}
+                        end
+                        if (st.dyn_quest_rand == task_id) then
+                            size_t = size_t + 1
+                            available_tasks[id][size_t] = task_id
+                            cached_task = task_id
+                            break
+                        elseif (st.dyn_quest_rand == nil) then
+                            t[#t+1] = task_id
+                        end
+                    end
+                else
+                    size_t = size_t + 1
+                    available_tasks[id][size_t] = task_id
+                end
+            end
+        end
+    end
+
+    local picked_task = nil
+    -- randomize available tasks from sim npcs and only offer 1 job; remembing this job until NPC go offline
+    if not cached_task and (t and #t > 0) then
+        st.dyn_quest_rand = t[math.random(#t)]
+        size_t = size_t + 1
+        available_tasks[id][size_t] = st.dyn_quest_rand
+        picked_task = st.dyn_quest_rand
+    end
+
+    -- Single summary log (skip count=0 to reduce noise;
+    -- actor npc=0 never has tasks, and most non-sim NPCs have no tasks either)
+    if size_t > 0 then
+        if cached_task then
+            TMLog.write("avail: npc=%d %s sim cached=%s count=%d", id, tostring(sec), tostring(cached_task), size_t)
+        elseif is_sim and picked_task then
+            TMLog.write("avail: npc=%d %s sim pick=%s count=%d", id, tostring(sec), tostring(picked_task), size_t)
+        else
+            TMLog.write("avail: npc=%d %s count=%d", id, tostring(sec), size_t)
+        end
+    end
+end
+
+function generate_ongoing_tasks(npc,is_sim)
+    local id = npc:id()
+
+    -- OPT-10: protection against repeated calls in the same frame
+    local frame = tm_time_global()
+    if frame ~= got_processed_frame then
+        got_processed_frame = frame
+        got_processed_ids = {}
+    end
+    if got_processed_ids[id] then
+        return
+    end
+    got_processed_ids[id] = true
+
+    if not (ongoing_tasks[id]) then
+        ongoing_tasks[id] = {}
+    else
+        empty_table(ongoing_tasks[id])
+    end
+
+    local tm = task_manager.get_task_manager()
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id()]
+    if (st and st.ini and st.section_logic) then
+        sec = st.ini:r_string_ex(st.section_logic,"task_section")
+        if (sec) then
+            sec = sec .. "_task_"
+        end
+    end
+
+    if not (sec) then
+        sec = is_sim and "simulation_task_" or npc:section() ~= "m_trader" and npc:section().."_task_" or npc:name().."_task_"
+    end
+
+    local size_t = 0
+
+    -- OPT-2: direct access by prefix
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+		local task_can_be_cancelled = CFG_CACHE[task_id].can_cancel
+		if (task_can_be_cancelled == nil or task_can_be_cancelled == true) then
+			local task_entry = task_info[task_id]
+			local stage = task_entry and task_entry.stage
+			local stage_complete = CFG_CACHE[task_id] and CFG_CACHE[task_id].stage_complete or 255
+			if (db.actor:get_task(task_id,true) and task_entry and stage and stage < stage_complete) then
+				if (task_entry.status ~= "fail" and task_entry.status ~= "completed") then
+					if is_sim or (_G.WARFARE and warfare.is_warfare_trader(npc)) then -- xQd, make each warfare trader have their own separate tasks like sim npcs
+						if (task_entry.task_giver_id) then
+							if (npc:id() == task_entry.task_giver_id) then
+								size_t = size_t + 1
+								ongoing_tasks[id][size_t] = task_id
+							end
+						end
+					else
+						size_t = size_t + 1
+						ongoing_tasks[id][size_t] = task_id
+					end
+				end
+			end
+		end
+    end
+end
+
+function generate_finished_tasks(npc,is_sim)
+    local id = npc:id()
+
+    -- OPT-10: protection against repeated calls in the same frame
+    local frame = tm_time_global()
+    if frame ~= gft_processed_frame then
+        gft_processed_frame = frame
+        gft_processed_ids = {}
+    end
+    if gft_processed_ids[id] then
+        return
+    end
+    gft_processed_ids[id] = true
+
+    if not (finished_tasks[id]) then
+        finished_tasks[id] = {}
+    else
+        empty_table(finished_tasks[id])
+    end
+
+    local tm = task_manager.get_task_manager()
+    local task_info = tm.task_info
+
+    local sec
+    local st = db.storage[npc:id()]
+    if (st and st.ini and st.section_logic) then
+        sec = st.ini:r_string_ex(st.section_logic,"task_section")
+        if (sec) then
+            sec = sec .. "_task_"
+        end
+    end
+
+    if not (sec) then
+        sec = is_sim and "simulation_task_" or npc:section() ~= "m_trader" and npc:section().."_task_" or npc:name().."_task_"
+    end
+
+    local size_t = 0
+
+    -- OPT-2: direct access by prefix
+    for task_id in pairs(CFG_BY_PREFIX[sec] or EMPTY_TABLE) do
+		local task_entry = task_info[task_id]
+		local stage = task_entry and task_entry.stage
+		local stage_complete = CFG_CACHE[task_id] and CFG_CACHE[task_id].stage_complete or 255
+		if (db.actor:get_task(task_id, true) ~= nil and task_entry and stage ~= nil and stage == stage_complete) then
+			if (task_entry.status ~= "fail" and task_entry.status ~= "completed") then
+				if (is_sim or (_G.WARFARE and warfare.is_warfare_trader(npc))) then -- xQd, make each warfare trader have their own separate tasks like sim npcs
+					if (task_entry.task_giver_id) then
+						if (npc:id() == task_entry.task_giver_id) then
+							size_t = size_t + 1
+							finished_tasks[id][size_t] = task_id
+						end
+					end
+				else
+					size_t = size_t + 1
+					finished_tasks[id][size_t] = task_id
+				end
+			end
+		end
+    end
+end
+
+function trigger_fetch_func(task_id)
+    local fetch_func = CFG_CACHE[task_id].fetch_func and xr_logic.parse_condlist(db.actor, "task_manager", "condlist", CFG_CACHE[task_id].fetch_func or "")
+    if (fetch_func) then
+        xr_logic.pick_section_from_condlist(db.actor,db.actor,fetch_func)
+    end
+end
+
+function trigger_job_func(task_id) -- Tronex, fix for DRX
+    local job_func = CFG_CACHE[task_id].on_job_descr and xr_logic.parse_condlist(db.actor, "task_manager", "condlist", CFG_CACHE[task_id].on_job_descr or "")
+    if (job_func) then
+        xr_logic.pick_section_from_condlist(db.actor,db.actor,job_func)
+    end
+end
+
+function is_task_on_complete_stage(tsk)
+    local task_id = type(tsk) == "table" and tsk.id or tsk
+    local tm = task_manager.get_task_manager()
+    local task_info = tm.task_info
+    if not (task_id and task_info[task_id]) then
+        return false
+    end
+    return task_info[task_id].stage ~= nil
+        and task_info[task_id].stage == (CFG_CACHE[task_id] and CFG_CACHE[task_id].stage_complete or 255)
+end
+
+function is_task_giver_valid(tsk)
+    local id = tsk.task_giver_id
+    local se_obj = id and alife_object(id)
+    if not (se_obj) then
+        return false
+    end
+
+    if (se_obj:clsid() == clsid.online_offline_group_s or se_obj:clsid() == clsid.script_trader) then
+        return true
+    end
+
+    if not (IsStalker(nil,se_obj:clsid()) and se_obj:alive()) then
+        printf("is_task_giver_valid giver not alive %s",tsk.id)
+        return false
+    end
+
+    return true
+end

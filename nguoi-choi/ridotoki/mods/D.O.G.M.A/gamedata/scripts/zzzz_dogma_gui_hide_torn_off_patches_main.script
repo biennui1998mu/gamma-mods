@@ -1,0 +1,234 @@
+--[[
+	Hide Torn Off Patches
+
+	Utjan paints the faction badge via rax_icon_layers functors.
+	Add_Layers calls a local add_icon_layer - wrapping the module field
+	does nothing. Wrap the functors instead.
+
+	Torn (`unpatched`): grey via *_inactive texture, or hide the badge.
+	Attached: no change. Cells only draw while an inventory is open.
+]]
+
+local CONFIG = _G.dogma_gui_hide_torn_off_patches_conf
+
+local HOOK_STATE = _G.__dogma_gui_hide_torn_off_patches or {}
+_G.__dogma_gui_hide_torn_off_patches = HOOK_STATE
+HOOK_STATE.wrapped = HOOK_STATE.wrapped or {}
+
+local function log(msg)
+	dogma.log.log(CONFIG.MOD_ID, tostring(msg))
+end
+
+-- Main-menu / faction-select cells pass a section table, not a live item.
+local function is_unpatched(obj)
+	if not (obj and obj.id and se_load_var) then
+		return false
+	end
+	local ok, id = pcall(obj.id, obj)
+	if not (ok and id) then
+		return false
+	end
+	local name = obj.name and obj:name()
+	return se_load_var(id, name, "unpatched") or se_load_var(id, nil, "unpatched")
+end
+
+local function section_community(sec)
+	if not sec then
+		return nil
+	end
+	if ini_sys and ini_sys.r_string_ex then
+		return ini_sys:r_string_ex(sec, "community")
+	end
+	return SYS_GetParam and SYS_GetParam(0, sec, "community")
+end
+
+local function is_badge(tbl, sec)
+	if not tbl then
+		return false
+	end
+	local layer = tbl.icon_layer
+	if layer and string.sub(layer, -6) == "_patch" then
+		return true
+	end
+	local tex = tbl.texture
+	if not tex then
+		return false
+	end
+	if string.find(tex, "ui_mm_faction_", 1, true) then
+		return true
+	end
+	local comm = section_community(sec)
+	return comm and comm ~= "" and tex == ("ui_dyn_eq_" .. comm)
+end
+
+local function torn_badge(tbl)
+	local tex = tbl.texture
+	if tex and string.find(tex, "ui_mm_faction_", 1, true) and not string.find(tex, "_inactive", 1, true) then
+		tbl.texture = tex .. "_inactive"
+		return tbl
+	end
+	return nil
+end
+
+local function wrap_functor(fn)
+	if type(fn) ~= "function" or HOOK_STATE.wrapped[fn] then
+		return fn
+	end
+	local wrapped = function(cell, obj, sec)
+		local tbl = fn(cell, obj, sec)
+		if not tbl then
+			return
+		end
+		if is_unpatched(obj) and is_badge(tbl, sec) and dogma.mcm.bool(CONFIG.MOD_ID, "enabled", true) then
+			local grey = torn_badge(tbl)
+			if grey then
+				return grey
+			end
+			-- Returning nil leaves the old badge up. A 0-size layer replaces it.
+			tbl.w = 0
+			tbl.h = 0
+		end
+		return tbl
+	end
+	HOOK_STATE.wrapped[fn] = true
+	HOOK_STATE.wrapped[wrapped] = true
+	return wrapped
+end
+
+local function find_upvalue_deep(fn, name, depth, seen)
+	depth = depth or 0
+	seen = seen or {}
+	if type(fn) ~= "function" or not debug or not debug.getupvalue or depth > 8 or seen[fn] then
+		return nil, nil, nil
+	end
+	seen[fn] = true
+	local i = 1
+	while true do
+		local n, v = debug.getupvalue(fn, i)
+		if not n then
+			break
+		end
+		if n == name then
+			return fn, i, v
+		end
+		if type(v) == "function" then
+			local of, oi, ov = find_upvalue_deep(v, name, depth + 1, seen)
+			if of then
+				return of, oi, ov
+			end
+		end
+		i = i + 1
+	end
+end
+
+local function wrap_icon_layers(icon_layers)
+	if type(icon_layers) ~= "table" then
+		return 0
+	end
+	local n = 0
+	for _, list in pairs(icon_layers) do
+		if type(list) == "table" then
+			for i, fn in pairs(list) do
+				if type(fn) == "function" and not HOOK_STATE.wrapped[fn] then
+					list[i] = wrap_functor(fn)
+					n = n + 1
+				end
+			end
+		end
+	end
+	return n
+end
+
+local function wrap_register()
+	local layers = rawget(_G, "rax_icon_layers")
+	if not (layers and type(layers.register) == "function") then
+		log("rax_icon_layers.register missing")
+		return
+	end
+	-- rawget: a missing field on these modules falls through to _G.
+	if rawget(layers, "_dogma_hide_torn") then
+		return
+	end
+	local orig = layers.register
+	layers.register = function(name, functor)
+		return orig(name, wrap_functor(functor))
+	end
+	rawset(layers, "_dogma_hide_torn", true)
+end
+
+local function do_refresh()
+	local inv = GetActorMenu()
+	if not inv then
+		return
+	end
+	if inv.UpdateItems then
+		inv:UpdateItems()
+	end
+	-- Equipped paper-doll is not in UpdateItems' bag list.
+	local cc = inv.CC and inv.CC["actor_equ"]
+	if not (cc and cc.cell) then
+		return
+	end
+	for _, ci in pairs(cc.cell) do
+		if ci and ci.IsShown and ci:IsShown() and ci.Update then
+			ci:Update()
+		end
+	end
+end
+
+local function refresh_icons()
+	if dogma.status and dogma.status.is_inv_open and not dogma.status.is_inv_open() then
+		return
+	end
+	local ok, err = pcall(do_refresh)
+	if not ok then
+		log("refresh failed " .. tostring(err))
+	end
+end
+
+local function wrap_patch_action()
+	local gd = rawget(_G, "gameplay_disguise")
+	if not (gd and type(gd.menu_patch_action) == "function") then
+		log("menu_patch_action missing")
+		return
+	end
+	if rawget(gd, "_dogma_hide_torn") then
+		return
+	end
+	local orig = gd.menu_patch_action
+	-- Sew animation calls the function it captured at load, after the anim,
+	-- not the live menu_patch_action. Refresh from that call too.
+	local owner, idx, captured = find_upvalue_deep(orig, "originalMPA")
+	if owner and debug and debug.setupvalue and type(captured) == "function" and not HOOK_STATE.wrapped[captured] then
+		local wrapped_cap = function(obj)
+			captured(obj)
+			refresh_icons()
+		end
+		debug.setupvalue(owner, idx, wrapped_cap)
+		HOOK_STATE.wrapped[captured] = true
+		HOOK_STATE.wrapped[wrapped_cap] = true
+	end
+	gd.menu_patch_action = function(obj)
+		orig(obj)
+		refresh_icons()
+	end
+	rawset(gd, "_dogma_hide_torn", true)
+	log("wrapped patch action captured=" .. tostring(type(captured) == "function"))
+end
+
+local function hook()
+	wrap_register()
+	local add_layers = utils_ui and utils_ui.UICellItem and utils_ui.UICellItem.Add_Layers
+	local _, _, icon_layers = find_upvalue_deep(add_layers, "icon_layers")
+	local n = wrap_icon_layers(icon_layers)
+	if n > 0 then
+		log("hook functors=" .. tostring(n))
+	end
+	wrap_patch_action()
+end
+
+function on_game_start()
+	dogma.load(CONFIG.MOD_ID)
+	hook()
+	RegisterScriptCallback("on_game_load", hook)
+end

@@ -1,0 +1,375 @@
+--[[
+================================================================================
+CYCLIC SEQUENTIAL BLOCKS  (v5 — no seq_tail; tail baked into the audio)
+================================================================================
+Event-driven automatic-fire sound system. Slice your true-cyclic snd_shoot_loop
+into per-shot core blocks and play them IN ORDER, one per shot, driven by the
+actual fire event:
+      shot 1         -> seq_first  (full single-shot sound, own tail baked in; random; immediate)
+      shots 2,3,4,... -> block 1, 2, 3, ... (wraps to 1 after the last)
+
+There is no separate "burst end" sound. If a weapon needs an audible decay/ring-out
+at the end of a burst, bake it directly into the LAST block(s) / seq_first audio
+(a bit of overlap with the next shot's attack is fine and usually inaudible under
+full-auto). This avoids the inherent latency of a reactive end-of-burst trigger
+(see seq_reset_ms below) and keeps the whole system stateless between shots.
+
+The blocks reuse the engine's native layered-sound format you already know:
+      snd_1_layer  = <path>, <volume>, <delay_seconds>
+so each block carries its own VOLUME and its own DELAY (e.g. 0.045 = 45 ms prefire),
+exactly like a vanilla layered weapon sound — but the SCRIPT plays them SEQUENTIALLY
+instead of the engine picking one at random.
+
+WHY THIS DESIGN
+  * Each block fires on the REAL shot -> no drift, no "extra treble", no calibration.
+  * Pure event-driven -> NO actor_on_update, NO background timer; per-frame cost ~ zero.
+  * A frame hitch can't reset a burst; a jam/reload/holster is just "no next shot".
+  * The per-block delay reproduces machine-gun prefire (40-60 ms) and stays aligned.
+  Trade-off vs true-cyclic: discrete attacks + fire-rate jitter.
+
+================================================================================
+WEAPON CONFIG (.ltx)  —  opt-in per weapon
+================================================================================
+[wpn_ak74]
+seq_blocks_enabled = true
+seq_blocks_section = wpn_ak74_blocks     ; section holding the ordered blocks
+                                         ; (+ _s / _i / _si for suppressed/indoor/both)
+seq_first          = weapons\ak74\semi_00, weapons\ak74\semi_01   ; full single shots (random)
+                                         ; -> ALSO what a single tap plays (give it its own tail!)
+seq_reset_ms       = 150                 ; ms of silence after the last shot before the NEXT
+                                         ; shot is treated as a new burst (restarts at seq_first
+                                         ; and block_pos=1). Purely a "did the player let go of
+                                         ; the trigger" detector — has nothing to do with any
+                                         ; audio tail/fade; nothing plays because of this timeout,
+                                         ; it just resets internal state. Checked lazily on the
+                                         ; NEXT shot, so there is no background timer. Set it to
+                                         ; ~1.5x the cycle time (60000/RPM) to absorb RPM jitter
+                                         ; without misreading a continuous burst as two bursts.
+; per-env first (optional): seq_first_s / seq_first_i / seq_first_si
+
+; --- the ordered blocks, in the native layered format: path, volume, delay(seconds) ---
+[wpn_ak74_blocks]
+snd_1_layer  = weapons\ak74\block01, 1.0, 0.045
+snd_1_layer1 = weapons\ak74\block02, 1.0, 0.045
+snd_1_layer2 = weapons\ak74\block03, 1.0, 0.045
+snd_1_layer3 = weapons\ak74\block04, 1.0, 0.045
+; ... as many as you like; the script reads them in order and WRAPS back to the first.
+
+AUTHORING NOTES
+  * Block duration ~= 60000 / RPM; slice at zero-crossings; keep the WRAP clean
+    (block01 should follow the last block, like a loop point).
+  * seq_first is a COMPLETE single shot (attack + its own tail) so a single tap sounds
+    finished. If you want an audible ring-out at the end of a burst, bake it into the
+    block(s) audio themselves — it will simply not be "continued" if another shot
+    follows, which is inaudible in practice under sustained full-auto.
+================================================================================
+]]
+
+local LOG_TAG = "[cyclic_seq]"
+local DEBUG   = false
+local function log(fmt, ...) if DEBUG then printf(LOG_TAG .. " " .. fmt, ...) end end
+
+----------------------------------------------------------------------
+-- Constants / state
+----------------------------------------------------------------------
+
+local DEFAULT_RESET_MS    = 150   -- ms
+local KEEPALIVE_MS         = 4000
+local LAYER_PREFIX         = "snd_1_layer"   -- native layered-sound key prefix
+
+local cfg_cache    = {}
+local play_counter = 0
+
+local st = {
+    weapon_id      = nil,
+    active         = false,
+    shot_count     = 0,
+    block_pos      = 1,
+    last_shot_time = 0,
+    last_suf       = "",
+}
+
+local keepalive = {}
+
+local FALLBACK = {
+    [""]    = { "" },
+    ["_s"]  = { "_s", "" },
+    ["_i"]  = { "_i", "" },
+    ["_si"] = { "_si", "_s", "_i", "" },
+}
+local SUFFIXES = { "", "_s", "_i", "_si" }
+
+local SHOT_ALIASES = {
+    sndShot = true, sndShotActor = true, sndShotFirst = true, sndShotActorFirst = true,
+    sndShotIndoor = true, sndShotActorIndoor = true, sndShotFirstIndoor = true, sndShotActorFirstIndoor = true,
+    sndSilencerShot = true, sndSilencerShotActor = true, sndSilencerShotFirst = true, sndSilencerShotActorFirst = true,
+    sndSilencerShotIndoor = true, sndSilencerShotActorIndoor = true, sndSilencerShotFirstIndoor = true, sndSilencerShotActorFirstIndoor = true,
+}
+
+----------------------------------------------------------------------
+-- ini / parsing helpers
+----------------------------------------------------------------------
+
+local function trim(s)
+    if not s then return nil end
+    return tostring(s):gsub("^%s+", ""):gsub("%s+$", "")
+end
+
+local function r_string_or_nil(sec, key)
+    if ini_sys:line_exist(sec, key) then
+        local v = ini_sys:r_string_ex(sec, key)
+        if v and v ~= "" then return v end
+    end
+    return nil
+end
+
+local function r_number_or_nil(sec, key)
+    local s = r_string_or_nil(sec, key)
+    if s then return tonumber(s) end
+    return nil
+end
+
+local function r_bool_or_nil(sec, key)
+    if ini_sys:line_exist(sec, key) then return ini_sys:r_bool_ex(sec, key) end
+    return nil
+end
+
+local function is_no_sound(p)
+    p = (p and p:lower()) or ""
+    return p == "" or p == "$no_sound" or p == "%no_sound" or p == "no_sound"
+        or p == "$no_sound.ogg" or p == "%no_sound.ogg"
+end
+
+local function parse_variants(raw)
+    if not raw or trim(raw) == "" then return nil end
+    local t = {}
+    for tok in string.gmatch(raw, "[^,]+") do
+        local p = trim(tok)
+        if p and p ~= "" and not is_no_sound(p) then t[#t + 1] = p end
+    end
+    if #t == 0 then return nil end
+    return t
+end
+
+-- Read an ordered list of blocks from a layered section: snd_1_layer, snd_1_layer1, ...
+-- Each value: "path, volume, delay_seconds". Stops at the first missing index.
+local function read_layers(section)
+    if not section then return nil end
+    local list = {}
+    local i = 0
+    while true do
+        local key = (i == 0) and LAYER_PREFIX or (LAYER_PREFIX .. i)
+        if not ini_sys:line_exist(section, key) then break end
+        local raw = ini_sys:r_string_ex(section, key)
+        if raw and raw ~= "" then
+            local p = {}
+            for tok in string.gmatch(raw, "[^,]+") do p[#p + 1] = trim(tok) end
+            local path = p[1]
+            if path and path ~= "" then
+                list[#list + 1] = {
+                    path  = path,
+                    vol   = tonumber(p[2]) or 1.0,
+                    delay = tonumber(p[3]) or 0,   -- SECONDS (like the native format)
+                }
+            end
+        end
+        i = i + 1
+    end
+    if #list == 0 then return nil end
+    return list
+end
+
+local function pick(t)
+    if not t or #t == 0 then return nil end
+    if #t == 1 then return t[1] end
+    return t[math.random(#t)]
+end
+
+----------------------------------------------------------------------
+-- Mode detection
+----------------------------------------------------------------------
+
+local function is_suppressed(wpn)
+    if not wpn then return false end
+    local ok, r = pcall(function() return wpn:weapon_is_silencer() end)
+    if ok and r == true then return true end
+    local ok2, r2 = pcall(function()
+        local cw = wpn:cast_Weapon()
+        return cw and cw:IsSilencerAttached()
+    end)
+    return ok2 and r2 == true
+end
+
+local function is_indoor()
+    if _G_isIndoor then return _G_isIndoor() == true end
+    if sar_main and sar_main.current_score and sar_main.mcm_settings then
+        local upper = (sar_main.mcm_settings.upper_threshold and sar_main.mcm_settings.upper_threshold[1]) or 0.75
+        return sar_main.current_score > upper
+    end
+    return false
+end
+
+----------------------------------------------------------------------
+-- Config (cached per section)
+----------------------------------------------------------------------
+
+local function load_cfg(sec)
+    local cached = cfg_cache[sec]
+    if cached ~= nil then return cached end
+
+    if r_bool_or_nil(sec, "seq_blocks_enabled") ~= true then
+        cfg_cache[sec] = false
+        return false
+    end
+
+    local cfg = {
+        reset_ms = r_number_or_nil(sec, "seq_reset_ms") or DEFAULT_RESET_MS,
+        blocks = {},   -- [suffix] = { {path,vol,delay}, ... }
+        first  = {},   -- [suffix] = { paths }
+    }
+
+    for i = 1, #SUFFIXES do
+        local suf      = SUFFIXES[i]
+        local blk_sec  = r_string_or_nil(sec, "seq_blocks_section" .. suf)
+        cfg.blocks[suf] = blk_sec and read_layers(blk_sec) or nil
+        cfg.first[suf]  = parse_variants(r_string_or_nil(sec, "seq_first" .. suf))
+    end
+
+    if not cfg.blocks[""] then
+        log("config error sec=%s: no outdoor blocks (seq_blocks_section -> snd_1_layer...)", tostring(sec))
+        cfg_cache[sec] = false
+        return false
+    end
+
+    cfg_cache[sec] = cfg
+    return cfg
+end
+
+local function resolve_blocks_suffix(cfg, supp, indoor)
+    local desired = (supp and indoor) and "_si" or (supp and "_s") or (indoor and "_i") or ""
+    local chain = FALLBACK[desired] or { "" }
+    for i = 1, #chain do
+        if cfg.blocks[chain[i]] then return chain[i] end
+    end
+    return ""
+end
+
+local function resolve_value(map, suf)
+    local chain = FALLBACK[suf] or { "" }
+    for i = 1, #chain do
+        if map[chain[i]] ~= nil then return map[chain[i]] end
+    end
+    return nil
+end
+
+----------------------------------------------------------------------
+-- Playback
+----------------------------------------------------------------------
+
+local function prune_keepalive(tg)
+    local i = 1
+    while i <= #keepalive do
+        if tg >= keepalive[i].expire then table.remove(keepalive, i) else i = i + 1 end
+    end
+end
+
+local function play_sound(path, vol)
+    if not path or path == "" or not db.actor then return end
+    local ok, snd = pcall(sound_object, path)
+    if not ok or not snd then return end
+    local ok2 = pcall(function() snd:play(db.actor, 0, sound_object.s2d) end)
+    if ok2 then
+        if vol and vol ~= 1.0 then pcall(function() snd.volume = vol end) end
+        keepalive[#keepalive + 1] = { snd = snd, expire = time_global() + KEEPALIVE_MS }
+    end
+end
+
+-- Time-event target for a DELAYED block (per-block prefire delay).
+function cyclic_seq_play_delayed(path, vol)
+    play_sound(path, vol)
+    return true
+end
+
+----------------------------------------------------------------------
+-- Callbacks
+----------------------------------------------------------------------
+
+function actor_on_weapon_fired(actor, weapon, ammo_elapsed, grenade_elapsed, ammo_type, grenade_type)
+    if not weapon or not db.actor then return end
+    local ok_pid, pid = pcall(function() return actor and actor:id() end)
+    if ok_pid and pid and pid ~= db.actor:id() then return end
+
+    local sec = weapon:section()
+    if not sec then return end
+    local cfg = load_cfg(sec)
+    if not cfg then return end
+
+    local id = weapon:id()
+    local tg = time_global()
+    prune_keepalive(tg)
+
+    if st.weapon_id ~= id or not st.active or (tg - st.last_shot_time) > cfg.reset_ms then
+        st.weapon_id  = id     -- new burst
+        st.active     = true
+        st.shot_count = 0
+        st.block_pos  = 1
+    end
+    st.shot_count     = st.shot_count + 1
+    st.last_shot_time = tg
+
+    local suf = resolve_blocks_suffix(cfg, is_suppressed(weapon), is_indoor())
+    st.last_suf = suf
+
+    if st.shot_count == 1 and resolve_value(cfg.first, suf) then
+        -- first/semi: complete single shot, random variant, immediate (no delay)
+        play_sound(pick(resolve_value(cfg.first, suf)), 1.0)
+    else
+        -- core block: sequential, with its own per-block volume + delay
+        local blocks = cfg.blocks[suf] or cfg.blocks[""]
+        local n      = #blocks
+        local idx    = ((st.block_pos - 1) % n) + 1
+        local b      = blocks[idx]
+        st.block_pos = st.block_pos + 1
+
+        if b.delay and b.delay > 0 then
+            play_counter = play_counter + 1
+            CreateTimeEvent("cyclic_seq_blk", "blk_" .. play_counter, b.delay,
+                cyclic_seq_play_delayed, b.path, b.vol)
+        else
+            play_sound(b.path, b.vol)
+        end
+    end
+end
+
+function on_before_play_hud_sound(alias, parent, result)
+    if not SHOT_ALIASES[alias] then return end
+    if not db.actor then return end
+    local ok, pid = pcall(function() return parent and parent:id() end)
+    if not ok or pid ~= db.actor:id() then return end
+    local wpn = db.actor:active_item()
+    if not wpn then return end
+    local sec = wpn:section()
+    if not sec then return end
+    if r_bool_or_nil(sec, "seq_blocks_enabled") ~= true then return end
+    result.volume_mult = 0
+    return result
+end
+
+function actor_on_item_drop(item)
+    if not item then return end
+    local ok, id = pcall(function() return item:id() end)
+    if ok and id == st.weapon_id then
+        st.active    = false
+        st.weapon_id = nil
+    end
+end
+
+----------------------------------------------------------------------
+-- Boot
+----------------------------------------------------------------------
+
+function on_game_start()
+    RegisterScriptCallback("actor_on_weapon_fired", actor_on_weapon_fired)
+    RegisterScriptCallback("on_before_play_hud_sound", on_before_play_hud_sound)
+    RegisterScriptCallback("actor_on_item_drop", actor_on_item_drop)
+end

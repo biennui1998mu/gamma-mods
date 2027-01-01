@@ -1,0 +1,153 @@
+--[[
+
+NOTE: KEEP THIS TEXT FOR OTHERS AND TO CREDIT THE ORIGINAL AUTHOR.
+This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported License
+
+	RavenAscendant
+	2025/1/16
+	
+	This script is made to hide bones through a script.
+	Can be useful to hide a muzzle when a silencer is used, to hide a shorter barrel when a longer one is used, to hide the foregrip when the Grenade Launcher is used...And so on.
+	
+	INSTRUCTIONS:
+	1. Make sure you have a "script_binding" parameter in your Weapon LTX config, it can be added anywhere in the item section of the weapon's config.
+	For example, at the end of "wpn_X", add "script_binding = kmack_beretta_script_binding.bind" without the quotation marks.
+	2. Name your script however you want, it's recommended you use the same as you would with the .bind though, for example, "kmack_beretta_script_binding.script"
+	3. In the script, use what is provided, and...
+		* Change the binder, which is on top named class "CHANGER111", for example, "kmack_beretta_script_binding". MAKE SURE TO CHANGE ALL OTHER "CHANGER111" TO THE NEW ONE TOO.
+		* Make sure to change the bone you want the script to remove. For example, if you have a muzzle called "wpn_muzzle", change it to that.
+		X If you are hiding the Grenade Launcher instead, change "silencer_state" to "gl_state".
+	
+
+--]]
+
+-- thank you raven! - ver
+
+class "kmack_beretta_script_binding" ( object_binder )
+function kmack_beretta_script_binding:__init(obj) super(obj)
+	self.shell_type = false
+end
+
+function bind(obj)
+    obj:bind_object(kmack_beretta_script_binding(obj))
+end
+
+-- local add_imgui_text = ver_scripting_utils.add_imgui_text
+
+function kmack_beretta_script_binding:update(delta)
+    object_binder.update(self, delta)
+	
+	-- add_imgui_text("script_binding", "shell_type is %s, force is %s, ammo_type is %s, shell_type is %s, bone visible is %s", self.shell_type, self.force, self.ammo_type, se_load_var(self.object:id(), self.object:name(), "emergency_reload_slot"), self.object:bone_visible("tag_shell_model", true))
+	
+	local shell_type = se_load_var(self.object:id(), self.object:name(), "emergency_reload_slot")
+    if shell_type ~= self.shell_type then
+        self.shell_type = shell_type
+		
+		-- shell type is a number or nil, but i want to make it a boolean, doing this is similar to the !! trick in cpp
+        self.object:set_bone_visible("tag_shell_model", not (not shell_type), true, true)
+        --self.object:set_bone_visible("tag_shell_model", not (not shell_type), true, false)
+		
+		printf("set object to visibility %s, visibility is now %s", not (not shell_type), self.object:bone_visible("tag_shell_model", true))
+		
+    end
+	
+	local shell_visible = self.object:bone_visible("tag_shell_model", true)
+	if not shell_visible then
+		-- if in the process of reloading the side slot then show the shell for the animation or if in the middle of an emergency reload then show it
+		local force = kmack_beretta_emergency_reload.reloading or kmack_beretta_emergency_reload.reloading_emer
+		if force ~= self.force then
+			self.force = force
+			
+			self.object:set_bone_visible("tag_shell_model", not not force, true, true)
+			printf("set object to visibility %s, visibility is now %s", not not force, self.object:bone_visible("tag_shell_model", true))
+			--self.object:set_bone_visible("tag_shell_model", true, true, false)
+		end
+	end
+	
+	local obj_base_textures = self.object:get_default_shaders(true)
+	
+	-- texture changing
+	local ammo_type = shell_type or self.object:get_ammo_type()
+	if ammo_type ~= self.ammo_type then
+		printf("self.ammo_type has changed")
+		self.ammo_type = ammo_type
+		local obj = self.object
+		
+		local ammo_type_sec
+		local function iter(i, f_ammo_type_sec)
+			if i == ammo_type then
+				ammo_type_sec = f_ammo_type_sec
+			end
+		end
+		local Cwpn = obj and obj:cast_Weapon()
+		if not Cwpn then return end
+		Cwpn:AmmoTypeForEach(iter)
+		if ammo_type_sec then 
+			local base_texture = ini_sys:r_string_ex(obj:section(), "base_shell_texture")
+			if base_texture ~= "" then
+				for i,t in pairs(obj_base_textures) do
+					printf("textures below")
+					print_r(t)
+					if (t.texture == base_texture) then
+						printf("ammo_type_sec is %s", ammo_type_sec)
+						local new_texture = ini_sys:r_string_ex(obj:section(), ammo_type_sec)
+						if new_texture then
+							obj:set_shader(i, nil, new_texture, true)
+						end
+					end
+				end
+			end
+		end
+	end
+	
+	-- god i love scripting i love scripting i love scripting i love scripting i love scripting
+	-- texture swapping huh?
+	-- yo this stuff below and above is crazily unoptimized i need to refactor this sometime
+	local side_shell_texture = kmack_beretta_emergency_reload.side_shell_texture
+	if side_shell_texture ~= self.side_shell_texture then
+		local obj = self.object
+		self.side_shell_texture = side_shell_texture
+		local base_side_shell_texture = kmack_beretta_emergency_reload.base_side_shell_texture
+		for i,t in pairs(obj_base_textures) do
+			printf("textures below")
+			print_r(t)
+			if (t.texture == base_side_shell_texture) then
+				obj:set_shader(i, nil, side_shell_texture, true)
+			end
+		end
+	end
+	
+	local current_ammo = self.object:get_ammo_type()
+	if current_ammo ~= self.current_ammo then
+		self.current_ammo = current_ammo
+		local obj = self.object
+		local ammo_type_sec
+		local function iter(i, f_ammo_type_sec)
+			if i == current_ammo then
+				ammo_type_sec = f_ammo_type_sec
+			end
+		end
+		local Cwpn = obj and obj:cast_Weapon()
+		if not Cwpn then return end
+		Cwpn:AmmoTypeForEach(iter)
+		
+		ammo_type_sec = ammo_type_sec or ""
+		
+		local base_shell_eject_texture = ini_sys:r_string_ex(obj:section(), "base_shell_eject_texture")
+		local base_shell_load_texture = ini_sys:r_string_ex(obj:section(), "base_shell_load_texture")
+		for i,t in pairs(obj_base_textures) do
+			printf("textures below")
+			print_r(t)
+			if (t.texture == base_shell_eject_texture) then
+				local new_texture = ini_sys:r_string_ex(obj:section(), ammo_type_sec .. "_shell_eject")
+				obj:set_shader(i, nil, new_texture, true)
+				printf("changed texture to %s!", new_texture)
+			end
+			if (t.texture == base_shell_load_texture) then
+				local new_texture = ini_sys:r_string_ex(obj:section(), ammo_type_sec .. "_shell_load")
+				obj:set_shader(i, nil, new_texture, true)
+			end
+		end
+	end
+		
+end

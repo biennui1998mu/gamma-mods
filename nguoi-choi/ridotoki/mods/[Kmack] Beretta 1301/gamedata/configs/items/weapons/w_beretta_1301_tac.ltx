@@ -1,0 +1,481 @@
+[wpn_beretta_1301_tac]:identity_immunities,weapon_probability,default_weapon_params,wpn_mp153_sounds
+        GroupControlSection         = spawn_group
+        $npc                        = on
+        $prefetch                   = 8
+        $spawn                      = "weapons\beretta_1301_tac"
+        scheduled                   = off
+        cform                       = skeleton
+	parent_section		    = wpn_beretta_1301_tac
+
+        class                       = WP_ASHTG
+        slot                        = 2
+        animation_slot              = 9
+        ef_main_weapon_type         = 1
+        ef_weapon_type              = 9
+        hand_dependence             = 1
+        single_handed               = 0
+
+        icons_texture		        = ui\beretta1301_kmack_icons
+        inv_grid_width              = 6
+        inv_grid_height             = 2
+        inv_grid_x                  = 0
+        inv_grid_y                  = 2
+
+        upgr_icon_path              = ui\beretta1301_kmack_icons
+        upgr_icon_x                 = 300
+        upgr_icon_y                 = 100
+        upgr_icon_width             = 350
+        upgr_icon_height            = 100
+	
+        inv_name                    = st_wpn_b1301
+        inv_name_short              = st_wpn_b1301
+        description                 = st_wpn_b1301_descr
+
+	    scopes                      = ac10632, aim_acro, aim_low, eot, e0t2, rmr, d0cter, he510
+
+        kind                        = w_shotgun
+        inv_weight                  = 3.82
+        cost                        = 33569
+        repair_type                 = shotgun
+        weapon_class                = shotgun
+        
+        hud                         = wpn_beretta_1301_tac_hud
+        visual                      = dynamics\weapons\wpn_beretta_1301\wpn_beretta_1301_tac_world
+        fire_point                       = 0, 0.133, 0.77
+        fire_point2                      = 0, 0.133, 0.67
+        fire_point_silencer               = 0, 0.133, 0.92
+        orientation                      = 1.741228, -4.057906, 0
+        position                         = -0.015309, -0.026881, -0.028293
+        shell_point                      = 0, 0.138, 0.07
+        strap_orientation                = -16, -9, 110
+        strap_position                   = -0.27693, -0.130633, 0.13535
+        strap_bone0                 = bip01_spine2
+        strap_bone1                 = bip01_spine1
+        ph_mass                     = 3
+
+        silencer_name                            = wpn_sil_salvo
+        silencer_status                          = 2
+        silencer_x                               = 275
+        silencer_y                               = 10
+        silencer_light_color                     = 0.6, 0.5, 0.3
+        silencer_light_range                     = 0.01
+        silencer_light_time                      = 0.2
+        silencer_light_var_color                 = 0.05
+        silencer_light_var_range                 = 0.5
+
+        ;silencer_flame_particles                 = weapons\generic_weapon03
+        silencer_smoke_particles = ghost_particles\weapons\generic_smoke_eft_sil
+
+        flame_particles                          = weapons\generic_weapon05
+        smoke_particles                          = amik\weapons\smoke_particles\smoke_particles_pump_01
+        
+	    shell_point                     = 0.04, 0.11, 0.16
+	    shell_particles			= 
+        aimpos                      = false
+
+        light_color                 = 0.6, 0.5, 0.3
+        light_range                 = 6.0
+        light_time                  = 0.2
+        light_var_color             = 0.05
+        light_var_range             = 0.5
+        
+        upgrades                    = up_gr_firstab_spas12, up_gr_seconab_spas12, up_gr_thirdab_spas12, up_gr_fourtab_spas12
+        installed_upgrades          =
+        upgrade_scheme              = upgrade_scheme_spas12
+        
+        tri_state_reload            = on
+        fire_modes                  = 1
+        ammo_class                  = ammo_12x70_buck, ammo_12x70_buck_bad, ammo_12x70_buck_verybad, ammo_12x76_zhekan, ammo_12x76_zhekan_bad, ammo_12x76_zhekan_verybad, ammo_12x76_dart, ammo_12x76_dart_bad, ammo_12x76_dart_verybad, ammo_12x70_buck_self
+        ammo_elapsed                = 9
+        ammo_mag_size               = 9
+        startup_ammo                = 18
+        
+        scope_status                = 0
+        scope_zoom_factor           = 0
+        use_alt_aim_hud	            = true
+        scope_zoom_factor_alt       = 0
+                
+        grenade_launcher_status     = 0
+        
+        hit_impulse                 = 40
+        hit_power                   = 0.8, 0.8, 0.8, 0.8
+        hit_type                    = fire_wound
+        fire_distance               = 1000
+        bullet_speed                = 340
+        rpm                         = 300
+        rpm_empty_click             = 200
+        
+        zoom_dof                    = 0.5, 1.0, 180
+        zoom_enabled                = true
+        zoom_rotate_time            = 0.2
+        control_inertion_factor = 1.0f
+        crosshair_inertion          = 6.9
+        fire_dispersion_base        = 0.425
+        fire_dispersion_condition_factor = 0.001
+        
+        misfire_probability         = 0.006
+        misfire_start_condition     = 0.8
+        misfire_start_prob          = 0.007
+        misfire_end_condition       = 0.1
+        misfire_end_prob            = 0.11
+        
+        condition_queue_shot_dec    = 0.00095
+        condition_shot_dec          = 0.00095
+        
+        cam_return                  = 0
+        cam_relax_speed             = 20
+        cam_dispersion              = 6.69
+        cam_dispersion_frac         = 0.95
+        cam_dispersion_inc          = 4.8
+        cam_max_angle               = 50.0
+        cam_max_angle_horz          = 50.0
+        cam_step_angle_horz         = 2.77
+        zoom_cam_relax_speed        = 16
+        zoom_cam_dispersion         = 5.8
+        zoom_cam_dispersion_frac    = 0.7
+        zoom_cam_dispersion_inc     = 0.0
+        zoom_cam_max_angle          = 50.0
+        zoom_cam_max_angle_horz     = 50.0
+        zoom_cam_step_angle_horz    = 2.61
+        
+        PDM_disp_accel_factor       = 1.755
+        PDM_disp_base               = 1.45
+        PDM_disp_crouch             = 1.0
+        PDM_disp_crouch_no_acc      = 1.0
+        PDM_disp_vel_factor         = 1.75
+        
+        cam_relax_speed_ai          = 360
+        zoom_cam_relax_speed_ai     = 120.75
+        holder_fov_modifier         = 1.0
+        holder_range_modifier       = 1.0
+        min_radius                  = 0
+        max_radius                  = 500
+        hit_probability_gd_novice   = 1.00
+        hit_probability_gd_stalker  = 1.00
+        hit_probability_gd_veteran  = 1.00
+        hit_probability_gd_master   = 1.00
+        
+        kill_msg_x                  = 91
+        kill_msg_y                  = 104
+        kill_msg_width              = 80
+        kill_msg_height             = 20
+
+        snd_draw                    = weapons\beretta_1301\1301_draw
+        snd_holster                 = weapons\beretta_1301\1301_holster
+        snd_bore		    = $no_sound
+        scripted_snd_bore           = weapons\beretta_1301\1301_inspect
+        scripted_snd_ammo_check     = weapons\beretta_1301\1301_inspect
+        scripted_snd_bore_empty     = weapons\beretta_1301\1301_inspect_empty
+
+        snd_open_weapon             = $no_sound
+        snd_close_weapon            = $no_sound
+		
+        ; scripted_snd_open           = weapons\beretta_1301\1301_open, true
+        ; scripted_snd_open_empty     = weapons\beretta_1301\1301_reload_empty, true
+		
+		scripted_snd_reload_start           = weapons\beretta_1301\1301_open, true
+        scripted_snd_reload_start_empty     = weapons\beretta_1301\1301_reload_empty, true
+		
+		
+        scripted_snd_close          = weapons\beretta_1301\1301_reload_end, true
+
+        snd_reload_misfire          = weapons\beretta_1301\1301_unjam
+        snd_reload                  = $no_sound
+        snd_add_cartridge           = $no_sound
+        snd_add_cartridge1          = $no_sound
+        snd_add_cartridge2          = $no_sound
+        snd_add_cartridge3          = $no_sound
+        snd_add_cartridge4          = $no_sound
+        scripted_snd_add_cartridge_empty        = weapons\beretta_1301\1301_open_empty, true
+        scripted_snd_add_cartridge              = weapons\beretta_1301\1301_load1
+        scripted_snd_add_cartridge_variant1     = weapons\beretta_1301\1301_load2
+        scripted_snd_add_cartridge_variant2     = weapons\beretta_1301\1301_load3
+	; scripted_snd_add_cartridge_empty        = weapons\handling\1301_load3
+	
+		; script binding for the cool side shell
+		script_binding = kmack_beretta_script_binding.bind
+		; textures for the extra shell!
+		base_shell_texture = wpn\wpn_1301_kmack\12g_red
+		ammo_12x70_buck = wpn\wpn_1301_kmack\12g_green
+		ammo_12x76_zhekan = wpn\wpn_1301_kmack\12g_red
+		ammo_12x76_dart = wpn\wpn_1301_kmack\12g_black
+		
+		snd_emergency_reload_add = weapons\beretta_1301\1301_emergency_reload_add
+		snd_emergency_reload = weapons\beretta_1301\1301_emergency_reload
+		snd_emergency_reload_aim = weapons\beretta_1301\1301_emergency_reload
+		
+		emergency_reload = true
+		
+		
+		
+		; side saddle configs, mostly not done yet
+		motion_mark_reload = reload
+		scripted_snd_open_empty_SideSaddleSwap     = weapons\beretta_1301\1301_swap_saddle
+		base_shell_texture_side_saddle = wpn\wpn_1301_kmack\12g
+		ammo_12x70_buck_side_saddle = wpn\wpn_1301_kmack\12g_green
+		ammo_12x76_zhekan_side_saddle = wpn\wpn_1301_kmack\12g_red
+		ammo_12x76_dart_side_saddle = wpn\wpn_1301_kmack\12g_black
+		 
+		; eject shell
+		base_shell_eject_texture = wpn\cartridges\12ga_plastic_green
+		ammo_12x70_buck_shell_eject = wpn\cartridges\12ga_plastic_green
+		ammo_12x76_zhekan_shell_eject = wpn\cartridges\12ga_plastic_red
+		ammo_12x76_dart_shell_eject = wpn\cartridges\12ga_plastic_black
+		
+		; loaded shell
+		base_shell_load_texture = wpn\wpn_1301_kmack\12g_green
+		ammo_12x70_buck_shell_load = wpn\wpn_1301_kmack\12g_green
+		ammo_12x76_zhekan_shell_load = wpn\wpn_1301_kmack\12g_red
+		ammo_12x76_dart_shell_load = wpn\wpn_1301_kmack\12g_black
+		
+		; BACKUP OPTION, NO NEED TO UNCOMMENT WITHOUT GOOD REASON
+		; OKAY ITS NEEDED NOW FOR BACKWARDS COMPATIBILITY WITH OLD EXES OLDER THAN 2026.10.11
+		anm_open_empty_SideSaddleSwap_texture_swap_delay = 1.5
+		anm_emergency_reload_swap_delay = 0.9
+		anm_emergency_reload_aim_swap_delay = 0.9
+		anm_emergency_reload_add_swap_delay = 1.166667
+		
+[wpn_beretta_1301_tac_hud]:hud_base
+        item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_hud.ogf
+        attach_place_idx                         = 0
+        zoom_hide_crosshair                      = true
+
+        item_position               = 0, 0, 0
+        item_orientation            = 0, 0, 0
+
+        base_hud_offset_pos              = 0.001117, -0.003976, 0
+        base_hud_offset_pos_16x9         = 0.001117, -0.003976, 0
+        base_hud_offset_rot              = -0.025036, -0.0111, 0
+        base_hud_offset_rot_16x9         = -0.025036, -0.0111, 0
+		
+        hands_orientation                = -0.442455, -0.175221, -3.494108
+        hands_orientation_16x9           = -0.442455, -0.175221, -3.494108
+        hands_position                   = 0.001828, -0.015358, 0.03165
+        hands_position_16x9              = 0.001828, -0.015358, 0.03165
+		
+        aim_hud_offset_alt_pos           = -0.031571, -0.025743, 0.001778
+        aim_hud_offset_alt_pos_16x9      = -0.031571, -0.025743, 0.001778
+        aim_hud_offset_alt_rot           = -0.018401, 0.003337, 0.744888
+        aim_hud_offset_alt_rot_16x9      = -0.018401, 0.003337, 0.744888
+		
+        aim_hud_offset_pos               = -0.000694, 0.008673, 0
+        aim_hud_offset_pos_16x9          = -0.000694, 0.008673, 0
+        aim_hud_offset_rot               = -0.00392, -0.00827, -0.057287
+        aim_hud_offset_rot_16x9          = -0.00392, -0.00827, -0.057287
+		
+        lowered_hud_offset_pos           = 0.027462, -0.015638, 0.010325
+        lowered_hud_offset_pos_16x9      = 0.027462, -0.015638, 0.010325
+        lowered_hud_offset_rot           = 0.05007, -0.459304, 0.239003
+        lowered_hud_offset_rot_16x9      = 0.05007, -0.459304, 0.239003
+
+        shell_bone                  = shell_tube
+        shell_dir                   = 0, 0, 0
+        shell_point                 = 0, 0, 0
+        fire_bone                   = wpn_silencer
+        fire_bone2                  = wpn_silencer
+        fire_point                  = 0, 0.025, -0.025
+        fire_point2                 = 0, 0, 0
+
+        ; --- Draw / holster ----------------------------------------------------------------------
+        anm_show                    = 1301_raise, idle
+        anm_show_empty              = 1301_raise, idle_empty
+        anm_show_first              = 1301_first_raise, raise_first         
+        anm_show_first_optic        = 1301_raise_first_optic, raise_first   
+        anm_hide                    = 1301_drop, drop
+        anm_hide_empty              = 1301_drop, idle_empty
+
+        ; --- Idle / movement ---------------------------------------------------------------------
+        anm_idle                    = 1301_idle, idle, .5
+        anm_idle_empty              = 1301_idle, idle_empt, .5
+        anm_idle_moving             = 1301_jog, idle, 1.13
+        anm_idle_moving_empty       = 1301_jog, idle_empty, 1.13
+        anm_idle_moving_crouch      = 1301_jog, idle, 1.13
+        anm_idle_moving_crouch_empty = 1301_jog, idle_empty, 1.13
+        anm_idle_sprint             = 1301_idle, idle
+        anm_idle_sprint_empty       = 1301_idle, idle
+
+        ; --- ADS-----------------------------------------------------------------------------------
+        anm_idle_aim                = 1301_idle_aim, idle
+        anm_idle_aim_empty          = 1301_idle_aim, idle_empty
+        anm_idle_aim_moving         = 1301_idle_aim, idle       
+        anm_idle_aim_moving_empty   = 1301_idle_aim, idle_empty
+        anm_idle_aim_start          = 1301_ads_up, idle
+        anm_idle_aim_start_empty    = 1301_ads_up, idle_empty
+        anm_idle_aim_end            = 1301_ads_down, idle
+        anm_idle_aim_end_empty      = 1301_ads_down, idle_empty
+
+        ; --- Sprint transitions--------------------------------------------------------------------
+        ;anm_walk2sprint             = 1301_jog_to_sprint, idle
+        ;anm_walk2sprint_empty       = 1301_jog_to_sprint, idle_empty
+        ;anm_sprint2walk             = 1301_sprint_to_jog, idle
+        ;anm_sprint2walk_empty       = 1301_sprint_to_jog, idle_empty
+        ;ts_pattern_a_walk2sprint    = .+, anm_idle_sprint, anm_walk2sprint
+        ;ts_pattern_b_sprint2walk    = anm_idle_sprint, ^anm_idle, anm_sprint2walk
+
+        ; --- Shooting ----------------------------------------------------------------------------
+        anm_shots                   = 1301_shoot, shoot
+        anm_shot_l                  = 1301_shoot, shoot_last          
+	    anm_shots_aim		        = 1301_aim_shoot, shoot
+	    anm_shots_aim_l		        = 1301_aim_shoot, shoot_last
+
+        ; --- Inspect -----------------------------------------------------------------------------
+        anm_bore                    = 1301_inspect, inspect
+        anm_bore_empty              = 1301_inspect_empty, inspect_empty
+
+        ; --- Reload------------------------------------------------------
+        ; anm_open                    = 1301_reload_start, reload_start
+        ; anm_open_empty              = 1301_reload_chamber_start, reload_chamber_start   
+		
+        anm_open                    = 1301_empty, idle
+        anm_open_empty              = 1301_empty, idle_empty   
+		
+        anm_add_cartridge_empty     = 1301_reload_chamber_end, reload_chamber_end       
+        anm_add_cartridge           = 1301_reload_loop, reload_loop, 1.1
+        anm_add_cartridge_variant1  = 1301_reload_loop, reload_loop, 1.1
+        anm_add_cartridge_variant2  = 1301_reload_loop, reload_loop, 1.1
+        anm_close                   = 1301_reload_end, reload_end
+        anm_reload_misfire          = 1301_unjam, unjam
+
+        ; --- Ammo Check------------------------------------------------------
+        anm_ammo_check							= 1301_inspect, inspect	
+		
+		; --- emergency reload
+		anm_emergency_reload = 1301_emergency_reload, emergency_reload
+		anm_emergency_reload_aim = 1301_emergency_reload_aim, emergency_reload_aim
+		anm_emergency_reload_add = 1301_emergency_reload_add, emergency_reload_add
+		
+		; --- reload patterns
+		
+		anm_reload_start = 1301_reload_start, reload_start
+		anm_reload_start_empty = 1301_reload_chamber_start, reload_chamber_start
+		
+		ts_pattern_open_to_reload_start = anm_open, anm_add_cartridge, anm_reload_start, 1
+		
+		ts_pattern_empty_open_to_reload_start = anm_open_empty.*, anm_add_cartridge_empty, anm_reload_start_empty, 1
+		ts_pattern_empty_reload_start_to_add_empty = anm_reload_start_empty, anm_add_cartridge, anm_add_cartridge_empty, 1
+		
+		ts_pattern_add_first_to_close = anm_reload_start, anm_idle, anm_close, 1
+		ts_pattern_add_to_close = anm_add_cartridge.*, anm_idle, anm_close, 1
+
+		; --- side saddle swap
+		anm_open_empty_SideSaddleSwap = 1301_emergency_reload_side_saddle, side_saddle_swap
+-------------------------SIGHTS------------------------------------------------
+;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_ac10632]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_ac10632_hud
+
+1icon_layer                              = ac10632_x
+1icon_layer_x                            = 112
+1icon_layer_y                            = -10
+
+[wpn_beretta_1301_tac_ac10632_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_ac10632_hud.ogf
+        aim_hud_offset_pos               = -0.00085, -0.013266, 0.010036
+        aim_hud_offset_pos_16x9          = -0.00085, -0.013266, 0.010036
+        aim_hud_offset_rot               = -0.003076, -0.008604, -0.057287
+        aim_hud_offset_rot_16x9          = -0.003076, -0.008604, -0.057287
+		;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_aim_acro]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_aim_acro_hud
+
+1icon_layer                              = aim_acro_x
+1icon_layer_x                            = 117
+1icon_layer_y                            = -13
+
+
+[wpn_beretta_1301_tac_aim_acro_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_aim_acro_hud.ogf
+        aim_hud_offset_pos               = -0.000482, 0.004555, 0
+        aim_hud_offset_pos_16x9          = -0.000482, 0.004555, 0
+        aim_hud_offset_rot               = -0.003565, -0.008869, -0.057287
+        aim_hud_offset_rot_16x9          = -0.003565, -0.008869, -0.057287
+		;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_aim_low]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_aim_low_hud
+
+1icon_layer                              = aim_low_x
+1icon_layer_x                            = 116
+1icon_layer_y                            = -5
+
+
+[wpn_beretta_1301_tac_aim_low_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_aimpoint_hud.ogf
+        aim_hud_offset_pos               = -0.000694, -0.003823, 0
+        aim_hud_offset_pos_16x9          = -0.000694, -0.003823, 0
+        aim_hud_offset_rot               = -0.00392, -0.00827, -0.057287
+        aim_hud_offset_rot_16x9          = -0.00392, -0.00827, -0.057287
+;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_eot]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_eot_hud
+
+1icon_layer                              = eot_x
+1icon_layer_x                            = 116
+1icon_layer_y                            = -6
+
+
+[wpn_beretta_1301_tac_eot_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_eot_hud.ogf
+        aim_hud_offset_pos               = -0.000426, -0.017952, 0.010036
+        aim_hud_offset_pos_16x9          = -0.000426, -0.017952, 0.010036
+        aim_hud_offset_rot               = -0.003715, -0.008335, -0.057287
+        aim_hud_offset_rot_16x9          = -0.003715, -0.008335, -0.057287
+;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_e0t2]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_e0t2_hud
+
+1icon_layer                              = e0t2_x
+1icon_layer_x                            = 118
+1icon_layer_y                            = -10
+
+
+[wpn_beretta_1301_tac_e0t2_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_e0t2_hud.ogf
+        aim_hud_offset_pos               = -0.000479, -0.017741, 0
+        aim_hud_offset_pos_16x9          = -0.000479, -0.017741, 0
+        aim_hud_offset_rot               = -0.003352, -0.008641, -0.056791
+        aim_hud_offset_rot_16x9          = -0.003352, -0.008641, -0.056791
+;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_rmr]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_rmr_hud
+
+1icon_layer                              = rmr_x
+1icon_layer_x                            = 114
+1icon_layer_y                            = -4
+
+
+[wpn_beretta_1301_tac_rmr_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_rmr_hud.ogf
+        aim_hud_offset_pos               = -0.000482, -0.001977, 0
+        aim_hud_offset_pos_16x9          = -0.000482, -0.001977, 0
+        aim_hud_offset_rot               = -0.00392, -0.00827, -0.057287
+        aim_hud_offset_rot_16x9          = -0.00392, -0.00827, -0.057287
+;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_d0cter]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_d0cter_hud
+
+1icon_layer                              = d0cter_x
+1icon_layer_x                            = 115
+1icon_layer_y                            = -8
+
+
+[wpn_beretta_1301_tac_d0cter_hud]:wpn_beretta_1301_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_sro_hud.ogf
+        aim_hud_offset_pos               = -0.000747, -0.003752, 0
+        aim_hud_offset_pos_16x9          = -0.000747, -0.003752, 0
+        aim_hud_offset_rot               = -0.003565, -0.008641, -0.057287
+        aim_hud_offset_rot_16x9          = -0.003565, -0.008641, -0.057287
+;------------------------------------------------------------------------------------------------
+[wpn_beretta_1301_tac_he510]:wpn_beretta_1301_tac
+hud                                      = wpn_beretta_1301_tac_he510_hud
+
+1icon_layer                              = he510_x
+1icon_layer_x                            = 114
+1icon_layer_y                            = -10
+
+
+[wpn_beretta_1301_tac_he510_hud]:wpn_beretta_1301_tac_hud
+item_visual                              = anomaly_weapons\wpn_beretta_1301_tac\wpn_beretta_1301_tac_he510_hud.ogf
+        aim_hud_offset_pos               = -0.000535, -0.010639, 0
+        aim_hud_offset_pos_16x9          = -0.000535, -0.010639, 0
+        aim_hud_offset_rot               = -0.003494, -0.008482, -0.057287
+        aim_hud_offset_rot_16x9          = -0.003494, -0.008482, -0.057287

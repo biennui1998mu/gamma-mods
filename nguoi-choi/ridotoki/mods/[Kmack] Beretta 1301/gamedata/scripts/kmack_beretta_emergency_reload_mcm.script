@@ -1,0 +1,22 @@
+-- verdatim
+-- mcm stuff
+
+-- If you don't use MCM, change your defaults from here.
+local defaults = {
+no_side_saddle_swap = false,
+no_emergency_reload = false,
+}
+
+function get_config(key)
+    if ui_mcm then return ui_mcm.get("kmack_beretta/"..key) else return defaults[key] end
+end
+
+function on_mcm_load()
+    op = { id= "kmack_beretta",sh=true ,gr={
+			{id= "title",type= "slide",link= "ui_options_slider_player",text="kmack_beretta_mcm_title",size= {512,50},spacing= 20 },
+			{id = "no_side_saddle_swap", type = "check", val = 1, def = false},
+			{id = "no_emergency_reload", type = "check", val = 1, def = false},
+        }
+    }
+    return op
+end
