@@ -1,0 +1,98 @@
+[wpn_eft_rsh12]
+camo_name 			= st_camo_base
+camo_icon 			= white
+
+texture_1 = wpn\wpn_requiem\set01
+texture_2 = wpn\wpn_requiem\set02
+texture_3 = wpn\wpn_requiem\set03
+texture_4 = wpn\wpn_requiem\SL
+
+;-----------------------------------------------
+[wpn_eft_rsh12_vecto]
+camo_name 			= st_camo_gryf_vecto
+camo_icon 			= vecto
+
+camo_drop           	= true
+camo_unlock_required 	= true
+camo_unlock_id 			= vecto
+camo_drop_factions		= csky, dolg, army, killer
+camo_rarity				= rare
+
+texture_1 = wpn\wpn_requiem\camos\vecto\set01
+texture_2 = wpn\wpn_requiem\camos\vecto\set02
+texture_3 = wpn\wpn_requiem\camos\vecto\set03
+
+;-----------------------------------------------
+[wpn_eft_rsh12_black]
+camo_name 			= st_camo_black
+camo_icon 			= black
+
+camo_drop           	= true
+camo_unlock_id 			= black
+
+texture_1 = wpn\wpn_requiem\camos\black\set01
+texture_2 = wpn\wpn_requiem\camos\black\set02
+texture_3 = wpn\wpn_requiem\camos\black\set03
+texture_4 = wpn\wpn_requiem\camos\black\SL
+
+;-----------------------------------------------
+[wpn_eft_rsh12_tiger]
+camo_name 			= st_camo_rsh_tiger
+camo_icon 			= tiger
+
+camo_drop           	= true
+camo_unlock_required 	= true
+camo_unlock_id 			= tiger
+camo_drop_factions		= csky, ecolog, freedom, killer
+camo_rarity				= rare
+
+texture_1 = wpn\wpn_requiem\camos\tiger\set01
+texture_2 = wpn\wpn_requiem\camos\tiger\set02
+texture_3 = wpn\wpn_requiem\camos\tiger\set03
+
+;-----------------------------------------------
+[wpn_eft_rsh12_winter]
+camo_name 			= st_camo_rsh_winter
+camo_icon 			= winter
+
+camo_drop           	= true
+camo_unlock_required 	= true
+camo_unlock_id 			= winter
+camo_drop_factions		= csky, ecolog, stalker, monolith
+camo_rarity				= rare
+
+texture_1 = wpn\wpn_requiem\camos\winter\set01
+texture_2 = wpn\wpn_requiem\camos\winter\set02
+texture_3 = wpn\wpn_requiem\camos\winter\set03
+
+;-----------------------------------------------
+[wpn_eft_rsh12_red]
+camo_name 			= st_camo_rsh_red
+camo_icon 			= red_tiger
+
+camo_drop           	= true
+camo_unlock_required 	= true
+camo_unlock_id 			= red
+camo_drop_factions		= renegade, greh, isg, killer
+camo_rarity				= rare
+
+texture_1 = wpn\wpn_requiem\camos\red\set01
+texture_2 = wpn\wpn_requiem\camos\red\set02
+texture_3 = wpn\wpn_requiem\camos\red\set03
+
+;-----------------------------------------------
+[wpn_eft_rsh12_wood]
+camo_name 			= st_camo_rsh_wood
+camo_icon 			= wooden
+
+camo_drop           	= true
+camo_unlock_required 	= true
+camo_unlock_id 			= wood
+camo_drop_factions		= csky, ecolog, freedom, killer
+camo_rarity				= rare
+
+texture_1 = wpn\wpn_requiem\camos\wood\set01
+texture_2 = wpn\wpn_requiem\camos\wood\set02
+texture_3 = wpn\wpn_requiem\camos\wood\set03
+
+;-----------------------------------------------

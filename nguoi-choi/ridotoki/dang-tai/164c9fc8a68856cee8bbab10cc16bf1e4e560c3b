@@ -1,0 +1,5 @@
+@[wpn_eft_rsh12]:base_recoil, 12.7x55_slow
+    cam_recoil  = 10, 20:0
+    gun_shake_k = -0.7
+    max_shots = 2
+    cam_anim = 5

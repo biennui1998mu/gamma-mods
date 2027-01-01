@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+
+	<string id="st_camo_gryf_vecto">
+		<text>Vecto</text>
+	</string>
+	<string id="st_camo_black">
+		<text>Black Metal</text>
+	</string>
+	<string id="st_camo_rsh_tiger">
+		<text>Tiger</text>
+	</string>
+	<string id="st_camo_rsh_winter">
+		<text>Winter</text>
+	</string>
+	<string id="st_camo_rsh_red">
+		<text>Red Tiger</text>
+	</string>
+	<string id="st_camo_rsh_wood">
+		<text>Wood</text>
+	</string>
+</string_table>

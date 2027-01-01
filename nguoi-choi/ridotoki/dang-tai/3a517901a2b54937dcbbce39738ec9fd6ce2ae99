@@ -1,0 +1,11 @@
+<string_table>
+			<string id="st_wpn_requiem">
+		<text>KBP RSh-12</text>
+	</string>
+	<string id="st_wpn_requiem_descr">
+		<text>The RSh-12 (meaning in Russian "12.7mm Assault Revolver") is a massive and somewhat mysterious 5 shot Russian large-caliber revolver whose development started somewhere in the early 2000s. It is often described as an anti-materiel revolver, and its was speculated to have been designed for destroying locks and other obstacles in anticrime and antiterrorist operations, as well as provide the ability to kill any opponent with a single shot, even if they are protected by body armor. For this purpose, it is chambered in 12.7x55mm, which is also used on the VSSK Vykhlop sniper rifle and the ShAK-12 battle rifle (previously known as the ASh-12.7). While not comparable to a .50 BMG, on a handgun scale, such an overkill round could be used either for anti-materiel use or big game hunting. In addition to its enormous caliber, the RSh-12 shows more unconventional features. It fires from the bottom cylinder instead of the top (in a manner similar to the Mateba Autorevolver) and has integrated Picatinny rails, both on top and below the barrel, allowing a wide suite of attachments to be mounted. It is also has been described as capable of mounting a suppressor, although the details of the gas containment system, if any, to accompany the suppressor are unknown. One can imagine it draws parallels to the Nagant M1895. 
+\n \n
+A few reports and photos have given credence of its use by special units of the army in The Zone, mainly used as emergency weapons against mutants, the same way other factions use large caliber revolvers\n \n
+		%c[d_cyan] +5 Penetration</text>
+	</string>
+</string_table>

@@ -1,0 +1,34 @@
+-- Extension script for weapon_cover_tilt_positions.script file
+-- Open weapon_cover_tilt_positions.script file for instructions
+
+if weapon_cover_tilt_positions then
+
+	if not weapon_cover_tilt_positions.weapon_offsets then
+		weapon_cover_tilt_positions.weapon_offsets = {}
+	end
+	
+	local o = weapon_cover_tilt_positions.weapon_offsets
+
+o["wpn_vintorez_isg_pedritos_kit"] = {
+    x = 0.029999999329448,
+    y = 0.27000001072884,
+    z = -0.03999999910593,
+}
+
+
+o["wpn_vintorez_isg_pedritos_dos_kit"] = {
+    x = 0.029999999329448,
+    y = 0.27000001072884,
+    z = -0.03999999910593,
+}
+
+
+
+
+
+
+
+	
+
+end
+

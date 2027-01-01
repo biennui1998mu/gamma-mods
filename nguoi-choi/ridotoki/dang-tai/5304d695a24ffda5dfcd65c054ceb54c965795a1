@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+    <string id="ui_mcm_menu_rd939_pedritos_kit">
+        <text>RD 939 KIT</text>
+    </string>
+    <string id="ui_mcm_menu_rd939_pedritos_kit">
+        <text>RD 939 KIT</text>
+    </string>
+    <string id="ui_mcm_utlf_rd939_pedritos_kit_title">
+        <text>RD 939 KIT</text>
+    </string>
+    <string id="ui_mcm_utlf_rd939_pedritos_kit_description">
+        <text>Configure the tactical light profile used by the RD 939 KIT compatibility patch.</text>
+    </string>
+    <string id="ui_mcm_utlf_rd939_pedritos_kit_range">
+        <text>Light range</text>
+    </string>
+    <string id="ui_mcm_utlf_rd939_pedritos_kit_range_desc">
+        <text>Maximum distance of the scripted weapon light. Higher values reach farther but can be brighter and more expensive.</text>
+    </string>
+    <string id="ui_mcm_utlf_rd939_pedritos_kit_cone_deg">
+        <text>Cone angle</text>
+    </string>
+    <string id="ui_mcm_utlf_rd939_pedritos_kit_cone_deg_desc">
+        <text>Spotlight cone angle in degrees. Lower values make a tighter beam; higher values make a wider beam.</text>
+    </string>
+</string_table>

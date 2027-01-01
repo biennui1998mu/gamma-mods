@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+
+	<string id="st_addon_rd_939_pedritos_dos_kit">
+		<text> RD 939 Pedritos Dos Kit </text>
+	</string>
+	<string id="st_addon_rd_939_pedritos_dos_kit_descr">
+		<text>Pedritos the gunsmith bring his tactikewl flavor to the legendary RD 939 with this kit.</text>
+	</string>
+</string_table>

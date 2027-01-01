@@ -1,0 +1,6 @@
+; Anh Em Zone: the kit names two _off_hud models it does not ship, use its own existing models
+![wpn_vintorez_isg_pedritos_kit_off_hud]
+item_visual = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_pedritos_kit_hud.ogf
+
+![wpn_vintorez_isg_pedritos_dos_kit_off_hud]
+item_visual = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_pedritos_dos_kit_hud.ogf

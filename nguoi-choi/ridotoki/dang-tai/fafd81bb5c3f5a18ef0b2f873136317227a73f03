@@ -1,0 +1,42 @@
+local PACK_NAME = "RD 939 KIT"
+
+local PROFILE = {
+    -- The RD 939 already has a built-in light model/bone. Do not allow external
+    -- modular flashlight items; use the framework's invisible carrier path.
+    mode = "built_in",
+    light_bone = light,
+    shadow = true,
+    texture = "utlf\\lights\\spot_flood",
+    color = { 1.00, 0.96, 0.88, 0.55 },
+    sections = {
+        "wpn_vintorez_isg_pedritos_kit",
+        "wpn_vintorez_isg_pedritos_kit_hud",
+        "wpn_vintorez_isg_pedritos_kit_off",
+    },
+}
+
+local CONFIG = {
+    page = "rd939_pedritos_kit",
+    rebuild_reason = "RD 939 KIT settings changed",
+    numbers = {
+        range = { def = 80, min = 5, max = 100 },
+        cone_deg = { def = 60, min = 8, max = 80 },
+        color = { a },
+    },
+}
+
+function get_default_range()
+    return CONFIG.numbers.range.def
+end
+
+function get_default_cone_deg()
+    return CONFIG.numbers.cone_deg.def
+end
+
+function on_game_start()
+    if utlf and utlf.setup_configured_pack then
+        utlf.setup_configured_pack(PACK_NAME, PROFILE, CONFIG)
+    else
+        -- printf("[utlf_wpn_rd939_pedritos_kit] compatible framework script not available")
+    end
+end

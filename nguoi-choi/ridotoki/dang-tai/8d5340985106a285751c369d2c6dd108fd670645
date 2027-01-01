@@ -1,0 +1,258 @@
+![wpn_vintorez_isg]
+>scopes					= pedritos_kit, pedritos_dos_kit
+
+;-------------------------------------------------------------------------Particles---------------------------------------------------------------------
+smoke_particles				  = ghost_particles\weapons\flame_eft_ak
+silencer_smoke_particles   		  = ghost_particles\weapons\generic_smoke_eft_sil	
+;silencer_flame_particles   		  = ghost_particles\weapons\flame_eft_silencer
+flame_particles                          = weapons\generic_weapon05
+grenade_flame_particles                  = weapons\generic_weapon01
+;-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+![wpn_vintorez_isg_hud]
+; here it comes
+
+hands_orientation                = 0, 0, 0
+hands_orientation_16x9           = 0, 0, 0
+hands_position                   = 0, 0, 0.02063
+hands_position_16x9              = 0, 0, 0.02063
+
+item_position			= 0, 0, 0
+item_orientation		= 0, 0, 0
+
+        aim_hud_offset_alt_rot           = 0.009129, 0.00189, 0.695243
+        aim_hud_offset_alt_rot_16x9      = 0.009129, 0.00189, 0.695243
+        aim_hud_offset_pos               = -0.096055, 0.010617, -0.05
+        aim_hud_offset_pos_16x9          = -0.096055, 0.010617, -0.05
+        aim_hud_offset_rot               = -0.009337, -0.0002, -0.036685
+        aim_hud_offset_rot_16x9          = -0.009337, -0.0002, -0.036685
+		gl_hud_offset_pos                = -0.060992, 0.004051, -0.1
+        gl_hud_offset_pos_16x9           = -0.060992, 0.004051, -0.1
+        gl_hud_offset_rot                = -0.055254, -0.012429, 0.069357
+        gl_hud_offset_rot_16x9           = -0.055254, -0.012429, 0.069357
+
+base_hud_offset_pos              = 0, 0, 0
+base_hud_offset_pos_16x9         = 0, 0, 0
+base_hud_offset_rot              = 0, 0, 0
+base_hud_offset_rot_16x9         = 0, 0, 0
+
+
+
+;------------------------------------------------------- KIT --------------------------------------------------------------------
+
+[wpn_vintorez_isg_pedritos_kit]:wpn_vintorez_isg, specter_s
+
+;parent_section 		= wpn_vintorez_isg_pedritos_kit
+
+hud						= wpn_vintorez_isg_pedritos_kit_hud
+
+visual                                   = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_world.ogf
+
+icons_texture                            = ui\ui_icon_pedritos_kit
+inv_grid_height                          = 2
+inv_grid_width                           = 5
+inv_grid_x                               = 0
+inv_grid_y                               = 0
+
+inv_weight                       = 3.5
+
+grenade_launcher_status                  = 0
+laser_status = 1
+scope_status                             = 1
+scope_zoom_factor                        = 30
+scope_dynamic_zoom                       = on
+zoom_rotate_time                         = 0.25
+
+        thermal = true
+	s3ds_image_type         = 2
+	s3ds_reticle_size 	= 4
+	s3ds_eye_relief 	= 2.1875
+	s3ds_exit_pupil		= 0.48
+	s3ds_chroma_power	= 0.04	
+        s3ds_reticle_type 	= 4
+	magnifications 		= 1,4
+        ms_count 		= 3
+        ms_colors		= scope_black, scope_red_dim, scope_red
+
+	custom_ui_func 			= magnifier_switch.on_hud_attach
+	lens_hide_mag_off_restore 	= true	
+	magnifier_inherit_zoom 		= true
+
+
+[wpn_vintorez_isg_pedritos_kit_hud]:wpn_vintorez_isg_hud
+
+item_visual			 = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_pedritos_kit_hud.ogf
+
+        base_hud_offset_pos              = -0.0296, -0.017343, 0.002497
+        base_hud_offset_pos_16x9         = -0.0296, -0.017343, 0.002497
+        lowered_hud_offset_pos           = 0.093042, -0.015417, 0.015294
+        lowered_hud_offset_pos_16x9      = 0.093042, -0.015417, 0.015294
+
+        aim_hud_offset_alt_pos           = -0.038553, 0.052299, -0.055585
+        aim_hud_offset_alt_pos_16x9      = -0.038553, 0.052299, -0.055585
+        aim_hud_offset_alt_rot           = 0.008949, -0.000245, -0.505092
+        aim_hud_offset_alt_rot_16x9      = 0.008949, -0.000245, -0.505092
+        aim_hud_offset_pos               = -0.096479, 0.006286, -0.074693
+        aim_hud_offset_pos_16x9          = -0.096479, 0.006286, -0.074693
+        aim_hud_offset_rot               = 0.009833, 0.00081, -0.036685
+        aim_hud_offset_rot_16x9          = 0.009833, 0.00081, -0.036685
+
+
+;---------------------------------------------------------------------------------------------------------------------------
+
+[wpn_vintorez_isg_pedritos_kit_off]:wpn_vintorez_isg, specter_s
+
+hud						= wpn_vintorez_isg_pedritos_kit_off_hud
+
+icons_texture                            = ui\ui_icon_pedritos_kit
+inv_grid_height                          = 2
+inv_grid_width                           = 5
+inv_grid_x                               = 0
+inv_grid_y                               = 0
+
+inv_weight                       = 3.5
+
+grenade_launcher_status                  = 0
+scope_status                             = 1
+scope_zoom_factor                        = 30
+scope_dynamic_zoom                       = on
+zoom_rotate_time                         = 0.25
+
+	s3ds_image_type         = 0
+	s3ds_reticle_size 	= 4
+	s3ds_eye_relief 	= 2.1875
+	s3ds_exit_pupil		= 0.48
+	s3ds_chroma_power	= 0.04	
+        s3ds_reticle_type 	= 4
+	magnifications 		= 1,4
+        ms_count 		= 3
+        ms_colors		= scope_black, scope_red_dim, scope_red
+
+
+lewd_lens_hide_enabled       = false
+
+[wpn_vintorez_isg_pedritos_kit_off_hud]:wpn_vintorez_isg_hud
+
+item_visual			 = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_pedritos_kit_off_hud.ogf
+
+        aim_hud_offset_alt_pos           = -0.038553, 0.052299, -0.055585
+        aim_hud_offset_alt_pos_16x9      = -0.038553, 0.052299, -0.055585
+        aim_hud_offset_alt_rot           = 0.008949, -0.000245, -0.505092
+        aim_hud_offset_alt_rot_16x9      = 0.008949, -0.000245, -0.505092
+        aim_hud_offset_pos               = -0.096479, 0.006286, -0.074693
+        aim_hud_offset_pos_16x9          = -0.096479, 0.006286, -0.074693
+        aim_hud_offset_rot               = 0.009833, 0.00081, -0.036685
+        aim_hud_offset_rot_16x9          = 0.009833, 0.00081, -0.036685
+
+        base_hud_offset_pos              = -0.0296, -0.017343, 0.002497
+        base_hud_offset_pos_16x9         = -0.0296, -0.017343, 0.002497
+        lowered_hud_offset_pos           = 0.093042, -0.015417, 0.015294
+        lowered_hud_offset_pos_16x9      = 0.093042, -0.015417, 0.015294
+
+;------------------------------------------------------- KIT --------------------------------------------------------------------
+
+[wpn_vintorez_isg_pedritos_dos_kit]:wpn_vintorez_isg, uh1_voodoo_s
+
+;parent_section 		= wpn_vintorez_isg_pedritos_dos_kit
+
+hud						= wpn_vintorez_isg_pedritos_dos_kit_hud
+
+
+visual                                   = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_world.ogf
+
+icons_texture                            = ui\ui_icon_pedritos_dos_kit
+inv_grid_height                          = 2
+inv_grid_width                           = 5
+inv_grid_x                               = 0
+inv_grid_y                               = 0
+
+inv_weight                       = 3.5
+
+grenade_launcher_status                  = 0
+laser_status				= true
+scope_status                             = 1
+scope_zoom_factor                        = 42.86
+scope_dynamic_zoom                       = off
+zoom_rotate_time                         = 0.25
+
+	s3ds_image_type     = 2
+	s3ds_reticle_size 	= 4.2
+	s3ds_eye_relief 	= 2
+	s3ds_exit_pupil		= 0.56
+	s3ds_chroma_power	= 0.02	
+	magnifications 		= 2.8
+	ms_count = 2
+
+custom_ui_func = magnifier_switch.on_hud_attach
+lens_hide_mag_off_restore 	= true
+magnifier_inherit_zoom 		= true
+
+
+[wpn_vintorez_isg_pedritos_dos_kit_hud]:wpn_vintorez_isg_hud
+
+item_visual			 = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_pedritos_dos_kit_hud.ogf
+
+        aim_hud_offset_alt_pos           = -0.056461, 0.030525, -0.058984
+        aim_hud_offset_alt_pos_16x9      = -0.056461, 0.030525, -0.058984
+        aim_hud_offset_alt_rot           = 0.009129, 0.00189, -0.318783
+        aim_hud_offset_alt_rot_16x9      = 0.009129, 0.00189, -0.318783
+        aim_hud_offset_pos               = -0.096324, 0.007698, -0.097757
+        aim_hud_offset_pos_16x9          = -0.096324, 0.007698, -0.097757
+        aim_hud_offset_rot               = 0.007774, 0.000649, -0.036685
+        aim_hud_offset_rot_16x9          = 0.007774, 0.000649, -0.036685
+        base_hud_offset_pos              = -0.0296, -0.017343, 0.002497
+        base_hud_offset_pos_16x9         = -0.0296, -0.017343, 0.002497
+        lowered_hud_offset_pos           = 0.093042, -0.015417, 0.015294
+        lowered_hud_offset_pos_16x9      = 0.093042, -0.015417, 0.015294
+
+;---------------------------------------------------------------------------------------------------------------------------
+
+[wpn_vintorez_isg_pedritos_dos_kit_off]:wpn_vintorez_isg, uh1_voodoo_s
+
+
+hud						= wpn_vintorez_isg_pedritos_dos_kit_off_hud
+
+icons_texture                            = ui\ui_icon_pedritos_kit
+inv_grid_height                          = 2
+inv_grid_width                           = 5
+inv_grid_x                               = 0
+inv_grid_y                               = 0
+
+inv_weight                       = 3.5
+
+grenade_launcher_status                  = 0
+laser_status				= true
+scope_status                             = 1
+scope_zoom_factor                        = 42.86
+scope_dynamic_zoom                       = off
+zoom_rotate_time                         = 0.25
+
+	s3ds_image_type     = 0
+	s3ds_reticle_size 	= 4.2
+	s3ds_eye_relief 	= 2
+	s3ds_exit_pupil		= 0.56
+	s3ds_chroma_power	= 0.02
+	magnifications 		= 2.8
+        ms_count = 2
+
+lewd_lens_hide_enabled       = false
+
+[wpn_vintorez_isg_pedritos_dos_kit_off_hud]:wpn_vintorez_isg_hud
+
+item_visual			 = dynamics\weapons\wpn_vintorez_isg\wpn_vintorez_isg_pedritos_dos_kit_off_hud.ogf
+
+
+
+        aim_hud_offset_alt_pos           = -0.056461, 0.030525, -0.058984
+        aim_hud_offset_alt_pos_16x9      = -0.056461, 0.030525, -0.058984
+        aim_hud_offset_alt_rot           = 0.009129, 0.00189, -0.318783
+        aim_hud_offset_alt_rot_16x9      = 0.009129, 0.00189, -0.318783
+        aim_hud_offset_pos               = -0.096324, 0.007698, -0.097757
+        aim_hud_offset_pos_16x9          = -0.096324, 0.007698, -0.097757
+        aim_hud_offset_rot               = 0.007774, 0.000649, -0.036685
+        aim_hud_offset_rot_16x9          = 0.007774, 0.000649, -0.036685
+        base_hud_offset_pos              = -0.0296, -0.017343, 0.002497
+        base_hud_offset_pos_16x9         = -0.0296, -0.017343, 0.002497
+        lowered_hud_offset_pos           = 0.093042, -0.015417, 0.015294
+        lowered_hud_offset_pos_16x9      = 0.093042, -0.015417, 0.015294

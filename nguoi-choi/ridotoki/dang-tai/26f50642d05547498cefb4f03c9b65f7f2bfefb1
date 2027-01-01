@@ -1,0 +1,1059 @@
+;------------------------------------------------------------------------------------------------
+@[wpn_eft_rsh12]:identity_immunities,weapon_probability,default_weapon_params
+GroupControlSection                      = spawn_group
+discovery_dependency                     =
+$npc                                     = on
+$prefetch                                = 8
+$spawn                                   = "weapons\Desert Eagle"
+scheduled                                = off
+cform                                    = skeleton
+parent_section              			 = wpn_eft_rsh12
+
+class                                    = WP_PM
+slot                                     = 1
+animation_slot                           = 1
+ef_weapon_type                           = 5
+hand_dependence                          = 1
+single_handed                            = 1
+fire_bone                                = muzzle
+default_to_ruck                          = false
+sprint_allowed                           = true
+
+icons_texture      						 = ui\ui_icon_requiem
+inv_grid_height                          = 1
+inv_grid_width                           = 2
+inv_grid_x                               = 0
+inv_grid_y                               = 0
+inv_name                                 = st_wpn_requiem
+inv_name_short                           = st_wpn_requiem
+description                              = st_wpn_requiem_descr
+
+kind                                     = w_pistol
+inv_weight                               = 1.2
+cost                                     = 20000
+repair_type                              = pistol
+
+hud                                      = wpn_eft_rsh12_hud
+visual                  				 = dynamics\weapons\wpn_eft_rsh12\wpn_eft_rsh12_world.ogf
+position                                 = -0.021, -0.085, 0.0
+orientation                              = 0, 0, 0
+fire_point                               = 0.0 ,0.0 ,0.0
+ph_mass                                  = 1
+
+flame_particles                          = weapons\generic_weapon03
+smoke_particles                          = weapons\generic_shoot_00
+
+
+light_color                              = 0.6, 0.5, 0.3
+light_range                              = 3.0
+light_time                               = 0.2
+light_var_color                          = 0.05
+light_var_range                          = 0.5
+
+upgrades                                 = up_gr_firstab_mp412, up_gr_seconab_mp412
+upgr_icon_path                           = ui\ui_icon_requiem
+installed_upgrades                       =
+upgrade_scheme                           = upgrade_scheme_mp412
+upgr_icon_x                              = 0
+upgr_icon_y                              = 300
+upgr_icon_width                          = 350
+upgr_icon_height                         = 150
+
+fire_modes                               = 1
+ammo_class                               = ammo_12.7x55_fmj, ammo_12.7x55_fmj_bad, ammo_12.7x55_fmj_verybad, ammo_12.7x55_ap, ammo_12.7x55_ap_bad, ammo_12.7x55_ap_verybad
+ammo_current                             = 90
+ammo_elapsed                             = 10
+ammo_limit                               = 10
+ammo_mag_size                            = 5
+aimpos=false
+scopes 					    			 = aim_low, aimpoint, ac10632, acog, c-more, compm4s, deltapoint, d0cter, e0t2, kemper, leupold, marchf, mepro, rmr, specter, bossxe, trihawk, romeo4, vulcan
+scope_status                             = 0
+scope_zoom_factor                        = 0
+
+silencer_status                          = 2
+silencer_name = wpn_sil_ash12
+silencer_x                               = 91
+silencer_y                               = -11
+silencer_light_color                     = 0.6, 0.5, 0.3
+silencer_light_range                     = 0.01
+silencer_light_time                      = 0.2
+silencer_light_var_color                 = 0.05
+silencer_light_var_range                 = 0.5
+silencer_smoke_particles                 = weapons\generic_shoot_00
+
+grenade_launcher_status                  = 0
+
+hit_impulse                              = 45
+hit_power                                = 1.15, 1.15, 1.15, 1.15
+hit_type                                 = fire_wound
+fire_distance                            = 500
+bullet_speed                             = 500
+rpm                                      = 130
+rpm_empty_click                          = 150
+
+use_aim_bullet                           = true
+time_to_aim                              = 0.0 ;  1.0             
+zoom_dof                                 = -1000, 1.0, 1000
+zoom_enabled                             = true
+zoom_rotate_time                         = 0.25
+reload_dof                               = 0.0, 0.5, 5, 1.7
+control_inertion_factor                  = 1.0f
+crosshair_inertion                       = 4.3
+fire_dispersion_base                     = 0.54
+fire_dispersion_condition_factor         = 0.001
+
+misfire_start_condition                  = 0.7 ;  0.85            
+misfire_start_prob                       = 0.007
+misfire_end_condition                    = 0.12
+misfire_end_prob                         = 0.11
+
+condition_queue_shot_dec                 = 0.0024
+condition_shot_dec                       = 0.0024
+
+cam_return                               = 0
+cam_relax_speed                          = 6
+cam_dispersion                           = 6
+cam_dispersion_frac                      = 1.5
+cam_dispersion_inc                       = 0.0
+cam_max_angle                            = 50.0
+cam_max_angle_horz                       = 180
+cam_step_angle_horz                      = 25
+zoom_cam_dispersion                      = 3.0
+zoom_cam_dispersion_frac                 = 0.8
+zoom_cam_step_angle_horz                 = 180
+zoom_cam_max_angle_horz					 = 3.5
+
+PDM_disp_accel_factor                    = 1.055
+PDM_disp_base                            = 0.85
+PDM_disp_crouch                          = 1.0
+PDM_disp_crouch_no_acc                   = 1.0
+PDM_disp_vel_factor                      = 1.05
+
+cam_relax_speed_ai                       = 120.75
+holder_fov_modifier                      = 1.0
+holder_range_modifier                    = 1.0
+min_radius                               = 0
+max_radius                               = 500
+hit_probability_gd_novice                = 1.00
+hit_probability_gd_stalker               = 1.00
+hit_probability_gd_veteran               = 1.00
+hit_probability_gd_master                = 1.00
+
+kill_msg_x                               = 194
+kill_msg_y                               = 123
+kill_msg_width                           = 46
+kill_msg_height                          = 27
+weapon_lower_speed                       = 0.2
+
+use_alt_aim_hud                   		 = true
+
+
+lens_hide_enabled       = true
+lens_hide_bone          = lens
+lens_hide_delays        = 0.1,0
+lens_hide_aim_mode      = true, false, false
+;======================================================================================================================================================;
+;																																					   ;
+;															     SOUNDS BY TheTazDJ																	   ;
+;																																				       ;
+;======================================================================================================================================================;
+;MISC SOUNDS
+snd_draw											= weapons\requiem\handling\357_deploy_tcwp
+snd_holster											= weapons\requiem\handling\357_holster_tcwp
+snd_bore											= weapons\requiem\handling\357_inspect_spin_tcwp
+snd_empty											= weapons\requiem\handling\357_trigger_hammer_tcwp
+scripted_snd_sprint_end								= weapons\requiem\handling\357_end_sprint_tcwp1
+
+;RELOAD SOUNDS
+snd_reload_empty									= weapons\requiem\handling\357_reload_empty_tcwp1
+snd_reload_empty1									= weapons\requiem\handling\357_reload_empty_tcwp2
+snd_reload_empty2									= weapons\requiem\handling\357_reload_empty_tcwp3
+
+snd_reload_misfire									= weapons\requiem\handling\357_unjam_tcwp
+
+;_AMMO_1_;
+scripted_snd_reload_ammo1							= weapons\requiem\handling\357_reload_ammo1_tcwp1
+scripted_snd_reload_ammo1_variant1					= weapons\requiem\handling\357_reload_ammo1_tcwp2
+scripted_snd_reload_ammo1_variant2					= weapons\requiem\handling\357_reload_ammo1_tcwp3
+scripted_snd_reload_ammo1_variant3					= weapons\requiem\handling\357_reload_ammo1_tcwp4
+scripted_snd_reload_ammo1_variant4					= weapons\requiem\handling\357_reload_ammo1_tcwp5
+scripted_snd_reload_ammo1_variant5					= weapons\requiem\handling\357_reload_ammo1_tcwp6
+
+;_AMMO_2_;
+scripted_snd_reload_ammo2							= weapons\requiem\handling\357_reload_ammo2_tcwp1
+scripted_snd_reload_ammo2_variant1					= weapons\requiem\handling\357_reload_ammo2_tcwp2
+scripted_snd_reload_ammo2_variant2					= weapons\requiem\handling\357_reload_ammo2_tcwp3
+scripted_snd_reload_ammo2_variant3					= weapons\requiem\handling\357_reload_ammo2_tcwp4
+
+;_AMMO_3_;
+scripted_snd_reload_ammo3							= weapons\requiem\handling\357_reload_ammo4_tcwp4
+scripted_snd_reload_ammo3_variant1					= weapons\requiem\handling\357_reload_ammo4_tcwp4
+scripted_snd_reload_ammo3_variant2					=weapons\requiem\handling\357_reload_ammo4_tcwp4
+
+;_AMMO_4_;
+scripted_snd_reload_ammo4							= weapons\requiem\handling\357_reload_ammo4_tcwp1
+scripted_snd_reload_ammo4_variant1					= weapons\requiem\handling\357_reload_ammo4_tcwp2
+scripted_snd_reload_ammo4_variant2					= weapons\requiem\handling\357_reload_ammo4_tcwp3
+scripted_snd_reload_ammo4_variant3					= weapons\requiem\handling\357_reload_ammo4_tcwp4
+
+;_AMMO_5_;
+scripted_snd_reload_ammo5							= weapons\requiem\handling\357_reload_ammo5_tcwp1
+scripted_snd_reload_ammo5_variant1					= weapons\requiem\handling\357_reload_ammo5_tcwp2
+scripted_snd_reload_ammo5_variant2					= weapons\requiem\handling\357_reload_ammo5_tcwp3
+scripted_snd_reload_ammo5_variant3					= weapons\requiem\handling\357_reload_ammo5_tcwp4
+scripted_snd_reload_ammo5_variant4					= weapons\requiem\handling\357_reload_ammo5_tcwp5
+scripted_snd_reload_ammo5_variant5					= weapons\requiem\handling\357_reload_ammo5_tcwp6
+
+;SHOOT SOUNDS
+snd_shoot						 					= wpn_eft_rsh12_tcwp_snd_shoot
+snd_shoot_actor										= wpn_eft_rsh12_tcwp_snd_shoot_actor
+snd_silncer_shot       = wpn_eft_rsh12_tcwp_snd_sil_shoot
+snd_silncer_shot_actor = wpn_eft_rsh12_tcwp_snd_shoot_sil_actor
+!scripted_snd_shots                 
+!scripted_snd_shots_jammed         
+!scripted_snd_shots_aim         
+!scripted_snd_shots_aim_jammed 
+;======================================================================================================================================================;
+;																																					   ;
+;															     	  LAYERS																		   ;
+;																																				       ;
+;======================================================================================================================================================;
+
+@[wpn_eft_rsh12_tcwp_snd_shoot]
+snd_1_layer			                                          	  = weapons\requiem\mono\distance\357_close_distance1
+snd_1_layer1			                                          = weapons\requiem\mono\distance\357_close_distance1
+snd_1_layer2			                                       	  = weapons\requiem\mono\distance\357_close_distance1
+snd_2_layer			                                          	  = weapons\_gunfire\mono\mp412\Close_Distance
+snd_3_layer			                                          	  = weapons\_gunfire\mono\mp412\Medium_Distance
+snd_4_layer 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_1, 0.5
+snd_4_layer1 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_2, 0.5
+snd_4_layer2 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_3, 0.5
+snd_4_layer3 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_4, 0.5
+snd_5_layer			                                          	  = weapons\_cracks\mono\Crack_far\Crack_1
+snd_5_layer1			                                          = weapons\_cracks\mono\Crack_far\Crack_6
+snd_5_layer2			                                          = weapons\_cracks\mono\Crack_far\Crack_9
+snd_6_layer			                                          	  = weapons\_shared\mono\357\Far_1
+snd_6_layer1			                                          = weapons\_shared\mono\357\Far_2
+snd_7_layer			                                        	  = weapons\_shared\mono\357\tail_1, 0.5
+snd_7_layer1			                                       	  = weapons\_shared\mono\357\tail_2, 0.5
+snd_8_layer			                                          	  = weapons\_shared\mono\357\mid_357
+snd_9_layer														  = weapons\requiem\mono\357_mono_close1
+snd_9_layer1													  = weapons\requiem\mono\357_mono_close2
+snd_9_layer2													  = weapons\requiem\mono\357_mono_close3
+snd_9_layer3													  = weapons\requiem\mono\357_mono_close2
+
+
+@[wpn_eft_rsh12_tcwp_snd_shoot_actor]
+snd_1_layer			                                          = weapons\requiem\rsh12\sts130_shot_player_01
+snd_1_layer1			                                          = weapons\requiem\rsh12\sts130_shot_player_02
+snd_1_layer2			                                          = weapons\requiem\rsh12\sts130_shot_player_03
+snd_1_layer3			                                          = weapons\requiem\rsh12\sts130_shot_player_04
+snd_2_layer 			                                       	  = weapons\requiem\rsh12\sts130_reflection_01
+snd_2_layer1 			                                       	  = weapons\requiem\rsh12\sts130_reflection_02
+snd_2_layer5 			                                       	  = weapons\requiem\rsh12\sts130_reflection_03
+snd_2_layer3 			                                       	  = weapons\requiem\rsh12\sts130_reflection_04
+snd_2_layer4 			                                       	  = weapons\requiem\rsh12\sts130_reflection_05
+snd_2_layer5 			                                       	  = weapons\requiem\rsh12\sts130_reflection_06
+snd_2_layer6 			                                       	  = weapons\requiem\rsh12\sts130_reflection_07
+snd_3_layer			                                          = weapons\_shared\stereo\echo_3, 0.25
+snd_3_layer1			                                          = weapons\_shared\stereo\echo_4, 0.25
+snd_4_layer			                                       	  = weapons\requiem\rsh12\sts130_bass_01
+snd_5_layer			                                       	  = weapons\requiem\rsh12\sts130_bang_player_01
+snd_5_layer1			                                       	  = weapons\requiem\rsh12\sts130_bang_player_02
+snd_5_layer1			                                       	  = weapons\requiem\rsh12\sts130_bang_player_03
+![wpn_rsh12_sa_snd_shoot_actor]
+!snd_3_layer
+
+@[wpn_eft_rsh12_tcwp_snd_sil_shoot]
+snd_1_layer			                                          = weapons\requiem\kzrzp_rsh12\357_sil_dis
+snd_2_layer			                                          	  = weapons\_gunfire\mono\mp412\Close_Distance
+snd_3_layer			                                          	  = weapons\_gunfire\mono\mp412\Medium_Distance
+snd_4_layer 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_1, 0.5
+snd_4_layer1 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_2, 0.5
+snd_4_layer2 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_3, 0.5
+snd_4_layer3 			                                       	  = weapons\_shared\mono\Reflectors\45\Reflector_4, 0.5
+snd_5_layer			                                          	  = weapons\_cracks\mono\Crack_far\Crack_1
+snd_5_layer1			                                          = weapons\_cracks\mono\Crack_far\Crack_6
+snd_5_layer2			                                          = weapons\_cracks\mono\Crack_far\Crack_9
+snd_6_layer			                                          	  = weapons\_shared\mono\357\Far_1
+snd_6_layer1			                                          = weapons\_shared\mono\357\Far_2
+snd_7_layer			                                        	  = weapons\_shared\mono\357\tail_1, 0.5
+snd_7_layer1			                                       	  = weapons\_shared\mono\357\tail_2, 0.5
+snd_8_layer			                                          	  = weapons\_shared\mono\357\mid_357
+snd_9_layer									= weapons\requiem\mtx570\357_sil_dis
+snd_9_layer1									= weapons\requiem\mtx570\357_sil_dis
+snd_9_layer2									= weapons\requiem\mtx570\357_sil_dis
+snd_9_layer3									= weapons\requiem\mtx570\357_sil_dis
+
+@[wpn_eft_rsh12_tcwp_snd_shoot_sil_actor]
+snd_1_layer			                                          	  = weapons\requiem\kzrzp_rsh12\sts130_shot_player_01
+snd_1_layer1			                                         = weapons\requiem\kzrzp_rsh12\sts130_shot_player_02
+snd_1_layer2			                                         = weapons\requiem\kzrzp_rsh12\sts130_shot_player_03
+snd_2_layer 			                                       	  = weapons\_shared\stereo\reflectors\45\Reflector_1, 0.5
+snd_2_layer1			                                       	  = weapons\_shared\stereo\reflectors\45\Reflector_2, 0.5
+snd_2_layer2 			                                       	  = weapons\_shared\stereo\reflectors\45\Reflector_3, 0.5
+snd_2_layer3			                                       	  = weapons\_shared\stereo\reflectors\45\Reflector_4, 0.5
+snd_3_layer			                                          	  = weapons\_shared\stereo\echo_1, 0.25
+snd_3_layer1			                                          = weapons\_shared\stereo\echo_2, 0.25
+snd_4_layer			                                       	 	  = weapons\_bass\bass_large
+
+;====================================================================== HUD ===========================================================================;
+@[wpn_eft_rsh12_hud]:hud_base
+item_visual                              = anomaly_weapons\wpn_requiem\wpn_requiem_hud.ogf
+attach_place_idx                         = 0
+zoom_hide_crosshair                      = true
+
+item_position                            = 0, 0, 0
+item_orientation                         = 0, 0, 0
+
+        hands_orientation                = -0.771876, -0.90885, 0.584002
+        hands_orientation_16x9           = -0.771876, -0.90885, 0.584002
+        hands_position                   = -0.002991, -0.005005, -0.035943
+        hands_position_16x9              = -0.002991, -0.005005, -0.035943
+
+        aim_hud_offset_pos               = -0.045849, 0.021709, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045849, 0.021709, -0.047908
+        aim_hud_offset_rot               = -0.014108, -0.005684, -0.04431
+        aim_hud_offset_rot_16x9          = -0.014108, -0.005684, -0.04431
+
+        aim_hud_offset_alt_pos           = -0.066113, -0.035885, -0.047908
+        aim_hud_offset_alt_pos_16x9      = -0.066113, -0.035885, -0.047908
+        aim_hud_offset_alt_rot           = -0.002181, 0.007303, 0.469125
+        aim_hud_offset_alt_rot_16x9      = -0.002181, 0.007303, 0.469125
+
+gl_hud_offset_pos                        = 0, 0, 0
+gl_hud_offset_pos_16x9                   = 0, 0, 0
+gl_hud_offset_rot                        = 0, 0, 0
+gl_hud_offset_rot_16x9                   = 0, 0, 0
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+lean_hud_offset_pos                      = 0, 0, 0
+lean_hud_offset_rot                      = 0, 0, 0
+
+anm_hide                                 = requiem_new_holster, holster
+anm_idle                                 = requiem_new_idle, idle
+anm_idle_aim                             = requiem_new_aim, idle
+anm_idle_aim_moving                      = requiem_new_walk, walk, 0.75
+anm_idle_aim_moving_crouch               = requiem_new_walk, walk, 0.7
+anm_idle_moving                          = requiem_new_walk, walk
+anm_idle_moving_crouch                   = requiem_new_walk, walk, 0.7
+anm_idle_sprint                          = requiem_new_sprint, sprint
+anm_reload_ammo5                         = requiem_new_reload_5, reload_5
+anm_reload_ammo5_variant1                = requiem_new_reload_5, reload_5
+anm_reload_ammo5_variant2                = requiem_new_reload_5, reload_5
+anm_reload_ammo5_variant3                = requiem_new_reload_5, reload_5
+anm_reload_ammo5_variant4                = requiem_new_reload_5, reload_5
+anm_reload_ammo5_variant5                = requiem_new_reload_5, reload_5
+anm_reload_ammo4                         = requiem_new_reload_5, reload_5
+anm_reload_ammo4_variant1                = requiem_new_reload_5, reload_5
+anm_reload_ammo4_variant2                = requiem_new_reload_5, reload_5
+anm_reload_ammo4_variant3                = requiem_new_reload_5, reload_5
+anm_reload_ammo3                         = requiem_new_reload_4, reload_4
+anm_reload_ammo3_variant1                = requiem_new_reload_4, reload_4
+anm_reload_ammo3_variant2                = requiem_new_reload_4, reload_4
+anm_reload_ammo2                         = requiem_new_reload_3, reload_3
+anm_reload_ammo2_variant1                = requiem_new_reload_3, reload_3
+anm_reload_ammo2_variant2                = requiem_new_reload_3, reload_3
+anm_reload_ammo2_variant3                = requiem_new_reload_3, reload_3
+anm_reload_ammo1                         = requiem_new_reload_2, reload_2
+anm_reload_ammo1_variant1                = requiem_new_reload_2, reload_2
+anm_reload_ammo1_variant2                = requiem_new_reload_2, reload_2
+anm_reload_ammo1_variant3                = requiem_new_reload_2, reload_2
+anm_reload_ammo1_variant4                = requiem_new_reload_2, reload_2
+anm_reload_ammo1_variant5                = requiem_new_reload_2, reload_2
+anm_reload_empty                         = requiem_new_reload_empty, reload_empty
+anm_reload_misfire                       = requiem_new_unjam, unjam
+anm_shots                                = requiem_new_shoot, shoot
+anm_show                                 = requiem_new_draw, draw
+anm_bore                                 = requiem_new_inspect, inspect
+
+!anm_ammo_check
+!anm_idle_aim_start                 =
+!anm_idle_aim_end                 =
+anm_sprint_start                     = requiem_new_sprint, sprint
+!anm_shots_aim =
+fire_bone                                = muzzle
+fire_point                               = 0.0, 0.0, 0.0
+
+freelook_z_offset_mul                    = 0.1
+
+;--- Переходы спринта---
+anm_sprint_end                           = requiem_new_sprint_end, sprint_end
+
+;--- Паттерны спринта---
+ts_pattern_sprint_end                    = anm_idle_sprint, ^anm_idle.*, anm_sprint_end
+
+;======================================================================================================================================================;
+;																																					   ;
+;															     	  ADDONS																		   ;
+;																																				       ;
+;======================================================================================================================================================;
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_aim_low]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.3
+
+hud						= wpn_eft_rsh12_aim_low_hud
+
+1icon_layer			    = aim_low_x
+1icon_layer_x                      = 31
+1icon_layer_y                      = -26
+
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_aim_low_hud]:wpn_eft_rsh12_hud
+        aim_hud_offset_pos               = -0.046325, 0.016162, -0.097128
+        aim_hud_offset_pos_16x9          = -0.046325, 0.016162, -0.097128
+        aim_hud_offset_rot               = -0.002803, -0.006373, -0.04431
+        aim_hud_offset_rot_16x9          = -0.002803, -0.006373, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_aim_low_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_aimpoint]:wpn_eft_rsh12
+
+
+inv_weight              = 1.33
+        ms_count                         = 2
+hud						= wpn_eft_rsh12_aimpoint_hud
+
+1icon_layer			    = aimpoint_x
+1icon_layer_x                      = 30
+1icon_layer_y                      = -37
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_aimpoint_hud]:wpn_eft_rsh12_hud
+        aim_hud_offset_pos               = -0.045266, 0.005848, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045266, 0.005848, -0.047908
+        aim_hud_offset_rot               = -0.002923, -0.006586, -0.04431
+        aim_hud_offset_rot_16x9          = -0.002923, -0.006586, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_aimpoint_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_ac10632]:wpn_eft_rsh12
+
+
+inv_weight              = 1.315
+
+hud						= wpn_eft_rsh12_ac10632_hud
+
+1icon_layer			    = ac10632_x
+1icon_layer_x                      = 28
+1icon_layer_y                      = -30
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_ac10632_hud]:wpn_eft_rsh12_hud
+        aim_hud_offset_pos               = -0.045481, 0.003926, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045481, 0.003926, -0.047908
+        aim_hud_offset_rot               = -0.003396, -0.006159, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003396, -0.006159, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_ac10632_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_acog]:wpn_eft_rsh12
+
+
+inv_weight              = 1.55
+
+hud						= wpn_eft_rsh12_acog_hud
+
+1icon_layer			    = acog_x
+1icon_layer_x                      = 24
+1icon_layer_y                      = -30
+
+
+
+ 
+scope_status                            = 1
+scope_zoom_factor                       = 25
+zoom_rotate_time                        = 0.25
+scope_dynamic_zoom                      = off
+        s3ds_exit_pupil                  = 0.85
+time_to_aim                              = 0.2 ;  1.0  
+cam_return                               = 0
+cam_relax_speed                          = 6
+cam_dispersion                           = 5
+cam_dispersion_frac                      = 1.5
+cam_dispersion_inc                       = 0.0
+cam_max_angle                            = 50.0
+cam_max_angle_horz                       = 180
+cam_step_angle_horz                      = 17
+zoom_cam_dispersion                      = 1.2
+zoom_cam_dispersion_frac                 = 0.78
+zoom_cam_step_angle_horz                 = 180
+zoom_cam_max_angle_horz					 = 2.3
+control_inertion_factor                  = 3.0f
+crosshair_inertion                       = 9.3
+
+@[wpn_eft_rsh12_acog_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045685, 0.000121, -0.165056
+        aim_hud_offset_pos_16x9          = -0.045685, 0.000121, -0.165056
+        aim_hud_offset_rot               = -0.00648, -0.006308, -0.04431
+        aim_hud_offset_rot_16x9          = -0.00648, -0.006308, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_acog_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_c-more]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.38
+
+hud						= wpn_eft_rsh12_c-more_hud
+
+1icon_layer			    = c-more_x
+1icon_layer_x                      = 37
+1icon_layer_y                      = -28
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_c-more_hud]:wpn_eft_rsh12_hud
+        aim_hud_offset_pos               = -0.045372, 0.003084, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045372, 0.003084, -0.047908
+        aim_hud_offset_rot               = -0.003317, -0.005997, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003317, -0.005997, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_c-more_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_compm4s]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.58
+
+hud						= wpn_eft_rsh12_compm4s_hud
+
+1icon_layer			    = compm4s_x
+1icon_layer_x                      = 35
+1icon_layer_y                      = -37
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_compm4s_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045367, 0.004412, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045367, 0.004412, -0.047908
+        aim_hud_offset_rot               = -0.003601, -0.006055, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003601, -0.006055, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_compm4s_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_deltapoint]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.24
+
+hud						= wpn_eft_rsh12_deltapoint_hud
+
+1icon_layer			    = deltapoint_x
+1icon_layer_x                      = 29
+1icon_layer_y                      = -27
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_deltapoint_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045363, 0.012062, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045363, 0.012062, -0.047908
+        aim_hud_offset_rot               = -0.003218, -0.006488, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003218, -0.006488, -0.04431
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_deltapoint_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_d0cter]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.23
+
+hud						= wpn_eft_rsh12_d0cter_hud
+
+1icon_layer			    = d0cter_x
+1icon_layer_x                      = 32
+1icon_layer_y                      = -30
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_d0cter_hud]:wpn_eft_rsh12_hud
+        aim_hud_offset_pos               = -0.0459, 0.017121, -0.047908
+        aim_hud_offset_pos_16x9          = -0.0459, 0.017121, -0.047908
+        aim_hud_offset_rot               = -0.003385, -0.006109, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003385, -0.006109, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_d0cter_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_e0t2]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.47
+
+hud						= wpn_eft_rsh12_e0t2_hud
+
+1icon_layer			    = e0t2_x
+1icon_layer_x                      = 35
+1icon_layer_y                      = -33
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_e0t2_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.046324, 0.00776, -0.047908
+        aim_hud_offset_pos_16x9          = -0.046324, 0.00776, -0.047908
+        aim_hud_offset_rot               = -0.003033, -0.006214, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003033, -0.006214, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_e0t2_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_kemper]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.47
+
+hud						= wpn_eft_rsh12_kemper_hud
+
+1icon_layer			    = kemper_x
+1icon_layer_x                      = 32
+1icon_layer_y                      = -34
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_kemper_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045733, 0.005755, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045733, 0.005755, -0.047908
+        aim_hud_offset_rot               = -0.003592, -0.006054, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003592, -0.006054, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_kemper_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_leupold]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.857
+
+hud						= wpn_eft_rsh12_leupold_hud
+
+1icon_layer			    = leupold_x
+1icon_layer_x                      = 16
+1icon_layer_y                      = -32
+
+ 
+
+scope_status            = 1
+scope_zoom_factor       = 7
+scope_dynamic_zoom      = on
+
+ 
+
+time_to_aim                              = 0.2 ;  1.0  
+cam_return                               = 0
+cam_relax_speed                          = 6
+cam_dispersion                           = 5
+cam_dispersion_frac                      = 1.5
+cam_dispersion_inc                       = 0.0
+cam_max_angle                            = 50.0
+cam_max_angle_horz                       = 180
+cam_step_angle_horz                      = 17
+zoom_cam_dispersion                      = 1.2
+zoom_cam_dispersion_frac                 = 0.78
+zoom_cam_step_angle_horz                 = 180
+zoom_cam_max_angle_horz					 = 2.3
+control_inertion_factor                  = 3.0f
+crosshair_inertion                       = 9.3
+        s3ds_exit_pupil                  = 0.65
+@[wpn_eft_rsh12_leupold_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.046008, 0.001061, -0.078579
+        aim_hud_offset_pos_16x9          = -0.046008, 0.001061, -0.078579
+        aim_hud_offset_rot               = -0.002089, -0.005728, -0.04431
+        aim_hud_offset_rot_16x9          = -0.002089, -0.005728, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_leupold_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_marchf]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.957
+
+hud						= wpn_eft_rsh12_marchf_hud
+
+1icon_layer			    = marchf_x
+1icon_layer_x                      = 12
+1icon_layer_y                      = -28
+
+ 
+
+scope_status            = 1
+scope_zoom_factor       = 6
+scope_dynamic_zoom      = on
+
+time_to_aim                              = 0.2 ;  1.0  
+cam_return                               = 0
+cam_relax_speed                          = 6
+cam_dispersion                           = 4
+cam_dispersion_frac                      = 1.5
+cam_dispersion_inc                       = 0.0
+cam_max_angle                            = 50.0
+cam_max_angle_horz                       = 180
+cam_step_angle_horz                      = 15
+zoom_cam_dispersion                      = 1.2
+zoom_cam_dispersion_frac                 = 0.7
+zoom_cam_step_angle_horz                 = 180
+zoom_cam_max_angle_horz					 = 2
+control_inertion_factor                  = 3.0f
+crosshair_inertion                       = 9.3
+s3ds_exit_pupil                  = 0.67
+@[wpn_eft_rsh12_marchf_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045848, 0.006609, -0.117932
+        aim_hud_offset_pos_16x9          = -0.045848, 0.006609, -0.117932
+        aim_hud_offset_rot               = -0.003999, -0.006901, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003999, -0.006901, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_marchf_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_mepro]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.57
+
+hud						= wpn_eft_rsh12_mepro_hud
+
+1icon_layer			    = mepro_x
+1icon_layer_x                      = 34
+1icon_layer_y                      = -27
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_mepro_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045688, 0.002229, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045688, 0.002229, -0.047908
+        aim_hud_offset_rot               = -0.003003, -0.006373, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003003, -0.006373, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_mepro_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_rmr]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.23
+
+hud						= wpn_eft_rsh12_rmr_hud
+
+1icon_layer			    = rmr_x
+1icon_layer_x                      = 30
+1icon_layer_y                      = -26
+
+ 
+
+scope_status			= 0
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_rmr_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045636, 0.015878, -0.047908
+        aim_hud_offset_pos_16x9          = -0.045636, 0.015878, -0.047908
+        aim_hud_offset_rot               = -0.003488, -0.006215, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003488, -0.006215, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_rmr_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_specter]:wpn_eft_rsh12
+
+parent_section          = wpn_eft_rsh12
+
+inv_weight              = 1.87
+
+hud						= wpn_eft_rsh12_specter_hud
+
+1icon_layer			    = specter_x
+1icon_layer_x                      = 4
+1icon_layer_y                      = -35
+
+ 
+
+scope_status                                       = 1
+scope_zoom_factor                                  = 25
+zoom_rotate_time                                   = 0.25
+scope_dynamic_zoom                                 = off
+        s3ds_exit_pupil                  = 0.89
+time_to_aim                              = 0.2 ;  1.0  
+cam_return                               = 0
+cam_relax_speed                          = 6
+cam_dispersion                           = 5
+cam_dispersion_frac                      = 1.5
+cam_dispersion_inc                       = 0.0
+cam_max_angle                            = 50.0
+cam_max_angle_horz                       = 180
+cam_step_angle_horz                      = 17
+zoom_cam_dispersion                      = 1.2
+zoom_cam_dispersion_frac                 = 0.78
+zoom_cam_step_angle_horz                 = 180
+zoom_cam_max_angle_horz					 = 2.3
+control_inertion_factor                  = 3.0f
+crosshair_inertion                       = 9.3
+
+use_alt_aim_hud                   				   = true
+scope_zoom_factor_alt             				   = 0
+
+@[wpn_eft_rsh12_specter_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045287, 0.000199, -0.112616
+        aim_hud_offset_pos_16x9          = -0.045287, 0.000199, -0.112616
+        aim_hud_offset_rot               = -0.002642, -0.006547, -0.04431
+        aim_hud_offset_rot_16x9          = -0.002642, -0.006547, -0.04431
+
+
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_specter_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_bossxe]:wpn_eft_rsh12
+
+
+inv_weight              = 1.57
+
+hud						= wpn_eft_rsh12_bossxe_hud
+
+1icon_layer			    = bossxe_x
+1icon_layer_x                      = 35
+1icon_layer_y                      = -34
+laser_status                      = true
+ 
+use_alt_aim_hud                   = true 
+scope_status = 1
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_bossxe_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045049, -0.000457, -0.098464
+        aim_hud_offset_pos_16x9          = -0.045049, -0.000457, -0.098464
+        aim_hud_offset_rot               = -0.003003, -0.006373, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003003, -0.006373, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_bossxe_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_trihawk]:wpn_eft_rsh12, trihawk_s
+
+inv_weight              = 1.23
+
+hud						= wpn_eft_rsh12_trihawk_hud
+
+1icon_layer			    = trihawk_x
+1icon_layer_x                      = 25
+1icon_layer_y                      = -36
+
+ 
+        s3ds_eye_relief                  = 4.31
+scope_status = 1
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_trihawk_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045365, -0.002555, -0.133149
+        aim_hud_offset_pos_16x9          = -0.045365, -0.002555, -0.133149
+        aim_hud_offset_rot               = -0.003488, -0.006215, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003488, -0.006215, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_trihawk_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_vulcan]:wpn_eft_rsh12, vulcan_s
+
+inv_weight              = 1.23
+
+hud						= wpn_eft_rsh12_vulcan_hud
+
+1icon_layer			    = vulcan_x
+1icon_layer_x                      = 9
+1icon_layer_y                      = -33
+        s3ds_exit_pupil                  = 0.51
+        s3ds_eye_relief                  = 4.2
+ 
+scope_status = 1
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_vulcan_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045852, 0.007933, -0.186633
+        aim_hud_offset_pos_16x9          = -0.045852, 0.007933, -0.186633
+        aim_hud_offset_rot               = 0.003996, -0.005208, -0.04431
+        aim_hud_offset_rot_16x9          = 0.003996, -0.005208, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_vulcan_hud.ogf
+;------------------------------------------------------------------------------------------------------------------------------------------------------;
+@[wpn_eft_rsh12_romeo4]:wpn_eft_rsh12
+
+
+inv_weight              = 1.57
+
+hud						= wpn_eft_rsh12_romeo4_hud
+
+1icon_layer			    = romeo4_x
+1icon_layer_x                      = 35
+1icon_layer_y                      = -34
+ 
+use_alt_aim_hud                   = true 
+scope_status = 1
+ 
+scope_dynamic_zoom 		= off
+
+@[wpn_eft_rsh12_romeo4_hud]:wpn_eft_rsh12_hud
+
+        aim_hud_offset_pos               = -0.045632, 0.004519, -0.106691
+        aim_hud_offset_pos_16x9          = -0.045632, 0.004519, -0.106691
+        aim_hud_offset_rot               = -0.003003, -0.006373, -0.04431
+        aim_hud_offset_rot_16x9          = -0.003003, -0.006373, -0.04431
+
+        lowered_hud_offset_pos           = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_pos_16x9      = 0.090159, -0.394727, 0.265556
+        lowered_hud_offset_rot           = -1.107006, -0.015251, 0
+        lowered_hud_offset_rot_16x9      = -1.107006, -0.015251, 0
+
+item_visual                	= anomaly_weapons\wpn_requiem\wpn_requiem_romeo4_hud.ogf

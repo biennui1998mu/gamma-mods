@@ -1,0 +1,11 @@
+<w>
+    <file name="ui\ui_requiem_camos">
+		<texture id="vecto" 		x="0" y="0" width="143" height="143" />	
+    <texture id="black" 		x="0" y="143" width="143" height="143" />	
+    <texture id="wooden" 		x="143" y="143" width="143" height="143" />	
+    <texture id="red_tiger" 		x="143" y="0" width="143" height="143" />	
+    <texture id="winter" 		x="143" y="286" width="143" height="143" />	
+    <texture id="tiger" 		x="0" y="286" width="143" height="143" />	
+			
+    </file>	
+</w>
