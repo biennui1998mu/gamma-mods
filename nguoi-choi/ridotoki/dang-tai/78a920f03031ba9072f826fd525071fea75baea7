@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<string_table>
+
+	<string id="st_addon_overgrowth_kit">
+		<text> "Overgrowth" Kit </text>
+	</string>
+	<string id="st_addon_overgrowth_descr">
+		<text>Expanding on the venerable L96A1, this kit adds the staple ghillie kit onto the weapon. Sporting a scrim net, wrapped supressor and added laser, this build has everything you need, probably alot you dont.</text>
+	</string>
+</string_table>

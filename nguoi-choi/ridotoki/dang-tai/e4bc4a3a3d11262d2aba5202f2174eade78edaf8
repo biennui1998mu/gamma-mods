@@ -1,0 +1,38 @@
+[ammo_magnum_300_sub]:ammo_base 
+GroupControlSection	= spawn_group
+discovery_dependency =
+$spawn			= "weapons\ammo\ammo_magnum_300_sub"; option for Level Editor
+class			= AMMO_S
+cform           = skeleton
+visual          = dynamics\weapons\wpn_ammo\ammo_338_lapua.ogf
+description		= ammo_magnum_300_sub_descr
+$prefetch 		= 64
+
+cost			= 9000
+
+box_size		= 10
+
+inv_name		= ammo_magnum_300_sub
+inv_name_short	= .338 Lapua Magnum Subsonic
+inv_weight		= .45
+
+icons_texture      = ui\l96_kmack_icons
+inv_grid_width     = 1
+inv_grid_height    = 1
+inv_grid_x         = 12
+inv_grid_y         = 2
+
+k_disp			 = 0.7
+k_impulse		 = 1.45
+k_ap			 = 0.1
+tracer_color_ID	 = 1
+wm_size         = 0.13
+k_air_resistance = 0.35
+tracer			 = off
+explosive		 = off
+k_cam_dispersion          = 1.5
+k_bullet_speed	= 1.2
+is_subsonic 	= true
+
+tier                                     = 4
+

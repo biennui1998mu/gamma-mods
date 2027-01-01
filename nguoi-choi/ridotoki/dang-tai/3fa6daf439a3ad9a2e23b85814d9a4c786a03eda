@@ -1,0 +1,417 @@
+![wpn_l96a1m]:wpn_l96_sounds	
+        parent_section	= wpn_l96a1m
+        scopes                      = overgrowth_kit
+        visual                      = dynamics\weapons\wpn_l96\wpn_awsm_kmack_world.ogf
+        position                         = -0.022107, 0.003141, 0		
+		icons_texture               = ui\l96_kmack_icons
+		inv_grid_width     = 6
+		inv_grid_height    = 2
+		inv_grid_x         = 0
+		inv_grid_y         = 2
+		
+		upgr_icon_path     = ui\l96_kmack_icons
+		upgr_icon_x        = 300
+		upgr_icon_y        = 100
+		upgr_icon_width    = 300
+		upgr_icon_height   = 100
+		
+		scope_status            		 = 1
+		scope_dynamic_zoom				 = on
+        scope_texture                    =
+	    scope_zoom_factor               = 7.5
+	    min_scope_zoom_factor			= 30
+	    magnifications					= 4-16
+	
+        s3ds_exit_pupil                  = 0.65
+        s3ds_eye_relief                  = 4.39
+        s3ds_ffp                         = 1
+        s3ds_reticle_size                = 4.2
+        s3ds_image_type                  = 0
+	    s3ds_reticle_type 	= 2
+	    ms_count 			= 0
+	    ms_colors 			= scope_red
+		
+       silencer_name                            = wpn_sil_omega300
+       silencer_status                          = 2
+       silencer_x                               = 263
+       silencer_y                               = 16
+	
+lewd_lens_hide_enabled       = true		
+lewd_lens_hide_bone          = lens
+lewd_lens_hide_delays        = 0.1,0
+lewd_lens_hide_aim_mode      = true, false, false	
+
+use_alt_aim_hud                   = true	
+;-------------------------------------------------------------------------Particles---------------------------------------------------------------------
+silencer_smoke_particles                 = weapons\generic_shoot_00
+smoke_particles				             = ghost_particles\weapons\flame_eft_ak
+silencer_smoke_particles   		         = ghost_particles\weapons\generic_smoke_eft_sil	
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+;---------------------------------------------------------- SOUNDS --------------------------------------------------------------------
+		
+		snd_bore										= $no_sounds
+		scripted_snd_bore_actor							= weapons\l96_kmack\handling\l96_kmack_inspect
+		
+		snd_draw										= weapons\l96_kmack\handling\mono\l96_kmack_deploy1
+		snd_draw1										= weapons\l96_kmack\handling\mono\l96_kmack_deploy2
+		
+		snd_draw_actor									= weapons\l96_kmack\handling\l96_kmack_deploy1
+		snd_draw_actor1									= weapons\l96_kmack\handling\l96_kmack_deploy2
+		
+		snd_holster										= weapons\l96_kmack\handling\mono\l96_kmack_holster
+		snd_holster_actor								= weapons\l96_kmack\handling\l96_kmack_holster
+		
+		snd_reload_empty								= weapons\l96_kmack\handling\mono\l96_kmack_reload_empty1
+		snd_reload_empty1								= weapons\l96_kmack\handling\mono\l96_kmack_reload_empty2
+		snd_reload_empty2								= weapons\l96_kmack\handling\mono\l96_kmack_reload_empty3
+		snd_reload_empty3								= weapons\l96_kmack\handling\mono\l96_kmack_reload_empty4
+		
+		snd_reload_empty_actor							= weapons\l96_kmack\handling\l96_kmack_reload_empty1
+		snd_reload_empty_actor1							= weapons\l96_kmack\handling\l96_kmack_reload_empty2
+		snd_reload_empty_actor2							= weapons\l96_kmack\handling\l96_kmack_reload_empty3
+		snd_reload_empty_actor3							= weapons\l96_kmack\handling\l96_kmack_reload_empty4
+		
+		snd_reload										= weapons\l96_kmack\handling\mono\l96_kmack_reload_partial1
+		snd_reload1										= weapons\l96_kmack\handling\mono\l96_kmack_reload_partial2
+		snd_reload2										= weapons\l96_kmack\handling\mono\l96_kmack_reload_partial3
+		snd_reload3										= weapons\l96_kmack\handling\mono\l96_kmack_reload_partial4
+		
+		snd_reload_actor								= weapons\l96_kmack\handling\l96_kmack_reload_partial1
+		snd_reload_actor1								= weapons\l96_kmack\handling\l96_kmack_reload_partial2
+		snd_reload_actor2								= weapons\l96_kmack\handling\l96_kmack_reload_partial3
+		snd_reload_actor3								= weapons\l96_kmack\handling\l96_kmack_reload_partial4
+		
+		snd_reload_misfire								= weapons\l96_kmack\handling\mono\l96_kmack_unjam1
+		snd_reload_misfire1								= weapons\l96_kmack\handling\mono\l96_kmack_unjam2
+		snd_reload_misfire2								= weapons\l96_kmack\handling\mono\l96_kmack_unjam3
+		snd_reload_misfire3								= weapons\l96_kmack\handling\mono\l96_kmack_unjam4
+		
+		;reload_misfire_for_actor_not_supported_with_npc_unjam
+		;snd_reload_misfire_actor						= weapons\l96_kmack\handling\l96_kmack_unjam1
+		;snd_reload_misfire_actor1						= weapons\l96_kmack\handling\l96_kmack_unjam2
+		;snd_reload_misfire_actor2						= weapons\l96_kmack\handling\l96_kmack_unjam3
+		;snd_reload_misfire_actor3						= weapons\l96_kmack\handling\l96_kmack_unjam4
+		
+		snd_empty                                       = weapons\_dryfire\sniper_trigger
+		snd_empty_first                                 = weapons\l96_kmack\handling\l96_kmack_trigger_hammer
+		snd_idle_sprint									= weapons\l96_kmack\handling\l96_kmack_sprint_jiggles
+		
+		scripted_snd_sprint_end                         = weapons\l96_kmack\handling\l96_kmack_sprint_end
+		scripted_snd_sprint_start                       = weapons\l96_kmack\handling\l96_kmack_sprint_start
+		
+		scripted_snd_ammo_check							= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_variant1				= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_variant2				= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_variant3				= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_variant4				= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_variant5				= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_empty					= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_empty_variant1			= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_empty_variant2			= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_empty_variant3			= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_empty_variant4			= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_empty_variant5			= weapons\l96_kmack\handling\l96_kmack_magcheck
+		scripted_snd_ammo_check_no_mag					= weapons\l96_kmack\handling\l96_kmack_magcheck
+
+;---------------------- SHOT CONFIGS ----------------------
+		
+		snd_shoot						   				= wpn_l96_kmack_snd_shoot
+		snd_shoot_indoor				   				= wpn_l96_kmack_snd_shoot_indoor
+		snd_shoot_actor					   				= wpn_l96_kmack_snd_shoot_actor
+		snd_shoot_actor_ads				   				= wpn_l96_kmack_snd_shoot_actor_ads
+		snd_shoot_actor_indoor			   				= wpn_l96_kmack_snd_shoot_actor_indoor
+		snd_shoot_actor_ads_indoor		   				= wpn_l96_kmack_snd_shoot_actor_ads_indoor
+		
+		snd_silncer_shot      			   				= wpn_l96_kmack_snd_silenced
+		snd_silncer_shot_indoor							= wpn_l96_kmack_snd_silenced_indoor
+		snd_silncer_shot_actor      	   				= wpn_l96_kmack_snd_silenced_actor
+		snd_silncer_shot_actor_ads  	   				= wpn_l96_kmack_snd_silenced_actor_ads
+		snd_silncer_shot_actor_indoor      				= wpn_l96_kmack_snd_silenced_actor_indoor
+		snd_silncer_shot_actor_ads_indoor  				= wpn_l96_kmack_snd_silenced_actor_ads_indoor
+		
+		snd_subsonic_shot_actor							= wpn_l96_kmack_snd_subsonic_actor
+		snd_subsonic_shot_actor_ads						= wpn_l96_kmack_snd_subsonic_actor_ads
+		snd_subsonic_shot_actor_indoor					= wpn_l96_kmack_snd_subsonic_actor_indoor
+		snd_subsonic_shot_actor_ads_indoor				= wpn_l96_kmack_snd_subsonic_actor_ads_indoor
+		;snd_subsonic_shot_actor_first					= $no_sounds
+		;snd_subsonic_shot_actor_first_ads				= $no_sounds
+		;snd_subsonic_shot_actor_first_indoor			= $no_sounds
+		;snd_subsonic_shot_actor_first_ads_indoor		= $no_sounds
+		
+		![wpn_l96_kmack_snd_shoot]
+        snd_1_layer			                            = weapons\l96_kmack\mono\l96_unsuppressed_npc_shot_close1
+        snd_1_layer1			                        = weapons\l96_kmack\mono\l96_unsuppressed_npc_shot_close2
+        snd_1_layer2			                        = weapons\l96_kmack\mono\l96_unsuppressed_npc_shot_close3
+        snd_1_layer3			                        = weapons\l96_kmack\mono\l96_unsuppressed_npc_shot_close4
+        snd_2_layer			                            = weapons\l96_kmack\mono\l96_unsuppressed_npc_shot_close_distance
+        snd_3_layer			                            = weapons\l96_kmack\mono\l96_unsuppressed_npc_shot_medium_distance
+        snd_4_layer			                            = weapons\_shared\mono\reflectors\sniper\Reflector_1
+        snd_4_layer1		                            = weapons\_shared\mono\reflectors\sniper\Reflector_2
+        snd_4_layer2			                        = weapons\_shared\mono\reflectors\sniper\Reflector_3
+        snd_4_layer3			                        = weapons\_shared\mono\reflectors\sniper\Reflector_4
+		snd_5_layer			        					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono1
+		snd_5_layer1			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono2
+		snd_5_layer2			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono3
+		snd_5_layer3			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono4
+		
+		![wpn_l96_kmack_snd_shoot_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\mono\indoor\l96_unsuppressed_npc_shot_close_indoor1
+        snd_1_layer1			                        = weapons\l96_kmack\mono\indoor\l96_unsuppressed_npc_shot_close_indoor2
+        snd_1_layer2			                        = weapons\l96_kmack\mono\indoor\l96_unsuppressed_npc_shot_close_indoor3
+        snd_1_layer3			                        = weapons\l96_kmack\mono\indoor\l96_unsuppressed_npc_shot_close_indoor4
+        snd_2_layer			                            = weapons\l96_kmack\mono\indoor\l96_unsuppressed_npc_shot_close_distance_indoor
+        snd_3_layer			                            = weapons\l96_kmack\mono\indoor\l96_unsuppressed_npc_shot_medium_distance_indoor
+		snd_4_layer			        					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono1
+		snd_4_layer1			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono2
+		snd_4_layer2			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono3
+		snd_4_layer3			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono4
+		
+		![wpn_l96_kmack_snd_shoot_actor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor6
+		snd_1_layer6			                        = weapons\l96_kmack\stereo\l96_unsuppressed_hip_shoot_actor7
+		
+		![wpn_l96_kmack_snd_shoot_actor_ads]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor6
+		snd_1_layer6			                        = weapons\l96_kmack\stereo\l96_unsuppressed_ads_shoot_actor7
+		
+		![wpn_l96_kmack_snd_shoot_actor_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor6
+		snd_1_layer6			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_hip_shoot_indoor_actor7
+		
+		![wpn_l96_kmack_snd_shoot_actor_ads_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor6
+		snd_1_layer6			                        = weapons\l96_kmack\stereo\indoor\l96_unsuppressed_ads_shoot_indoor_actor7
+		
+		![wpn_l96_kmack_snd_silenced]
+        snd_1_layer			                            = weapons\l96_kmack\mono\l96_suppressed_npc_shot_close1
+        snd_1_layer1			                        = weapons\l96_kmack\mono\l96_suppressed_npc_shot_close2
+        snd_1_layer2			                        = weapons\l96_kmack\mono\l96_suppressed_npc_shot_close3
+        snd_1_layer3			                        = weapons\l96_kmack\mono\l96_suppressed_npc_shot_close4
+        snd_2_layer			                            = weapons\l96_kmack\mono\l96_suppressed_npc_shot_close_distance
+        snd_3_layer			                            = weapons\l96_kmack\mono\l96_suppressed_npc_shot_medium_distance
+        snd_4_layer			                            = weapons\_shared\mono\tail_sd\sniper\tail_sd_1
+        snd_4_layer1		                            = weapons\_shared\mono\tail_sd\sniper\tail_sd_2
+        snd_4_layer2			                        = weapons\_shared\mono\tail_sd\sniper\tail_sd_3
+        snd_4_layer3			                        = weapons\_shared\mono\tail_sd\sniper\tail_sd_4
+		snd_5_layer			        					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono1
+		snd_5_layer1			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono2
+		snd_5_layer2			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono3
+		snd_5_layer3			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono4
+		
+		![wpn_l96_kmack_snd_silenced_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\mono\indoor\l96_suppressed_npc_shot_close_indoor1
+        snd_1_layer1			                        = weapons\l96_kmack\mono\indoor\l96_suppressed_npc_shot_close_indoor2
+        snd_1_layer2			                        = weapons\l96_kmack\mono\indoor\l96_suppressed_npc_shot_close_indoor3
+        snd_1_layer3			                        = weapons\l96_kmack\mono\indoor\l96_suppressed_npc_shot_close_indoor4
+        snd_2_layer			                            = weapons\l96_kmack\mono\indoor\l96_suppressed_npc_shot_close_distance_indoor
+        snd_3_layer			                            = weapons\l96_kmack\mono\indoor\l96_suppressed_npc_shot_medium_distance_indoor
+		snd_4_layer			        					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono1
+		snd_4_layer1			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono2
+		snd_4_layer2			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono3
+		snd_4_layer3			    					= weapons\l96_kmack\mono\l96_npc_bolt_line_shooting_mono4
+		
+		![wpn_l96_kmack_snd_silenced_actor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\l96_suppressed_hip_shoot_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\l96_suppressed_hip_shoot_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\l96_suppressed_hip_shoot_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\l96_suppressed_hip_shoot_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\l96_suppressed_hip_shoot_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\l96_suppressed_hip_shoot_actor6
+		
+		![wpn_l96_kmack_snd_silenced_actor_ads]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\l96_suppressed_ads_shoot_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\l96_suppressed_ads_shoot_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\l96_suppressed_ads_shoot_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\l96_suppressed_ads_shoot_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\l96_suppressed_ads_shoot_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\l96_suppressed_ads_shoot_actor6
+		
+		![wpn_l96_kmack_snd_silenced_actor_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\indoor\l96_suppressed_hip_shoot_indoor_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_hip_shoot_indoor_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_hip_shoot_indoor_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_hip_shoot_indoor_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_hip_shoot_indoor_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_hip_shoot_indoor_actor6
+		
+		![wpn_l96_kmack_snd_silenced_actor_ads_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\indoor\l96_suppressed_ads_shoot_indoor_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_ads_shoot_indoor_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_ads_shoot_indoor_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_ads_shoot_indoor_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_ads_shoot_indoor_actor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\indoor\l96_suppressed_ads_shoot_indoor_actor6
+		
+		![wpn_l96_kmack_snd_subsonic_actor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_hip_shoot_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_hip_shoot_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_hip_shoot_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_hip_shoot_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_hip_shoot_actor5_with_ricochet
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_hip_shoot_actor6_with_ricochet
+		
+		![wpn_l96_kmack_snd_subsonic_actor_ads]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_ads_shoot_actor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_ads_shoot_actor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_ads_shoot_actor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_ads_shoot_actor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_ads_shoot_actor5_with_ricochet
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\suppressed_subsonic\l96_suppressed_subsonic_ads_shoot_actor6_with_ricochet
+		
+		![wpn_l96_kmack_snd_subsonic_actor_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_hip_shoot_actor_indoor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_hip_shoot_actor_indoor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_hip_shoot_actor_indoor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_hip_shoot_actor_indoor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_hip_shoot_actor_indoor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_hip_shoot_actor_indoor6
+		
+		![wpn_l96_kmack_snd_subsonic_actor_ads_indoor]
+        snd_1_layer			                            = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_ads_shoot_actor_indoor1
+        snd_1_layer1			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_ads_shoot_actor_indoor2
+        snd_1_layer2			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_ads_shoot_actor_indoor3
+        snd_1_layer3			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_ads_shoot_actor_indoor4
+		snd_1_layer4			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_ads_shoot_actor_indoor5
+		snd_1_layer5			                        = weapons\l96_kmack\stereo\suppressed_subsonic\indoor\l96_suppressed_subsonic_ads_shoot_actor_indoor6
+		
+;---------------------------------------------------------------------------------------------------------------------------
+
+![wpn_l96a1m_hud]		
+        item_visual                 = anomaly_weapons\wpn_l96\wpn_l96_sk2_hud.ogf
+		
+item_position                           = 0.0, 0.0, 0.0
+item_orientation                        = 0.0, 0.0, 0.0
+
+        base_hud_offset_pos              = 0, 0, 0
+        base_hud_offset_pos_16x9         = 0, 0, 0
+        base_hud_offset_rot              = 0, 0, 0
+        base_hud_offset_rot_16x9         = 0, 0, 0
+		
+        hands_orientation                = 1.076261, 0.035986, -3.377502
+        hands_orientation_16x9           = 1.076261, 0.035986, -3.377502
+        hands_position                   = -0.006839, -0.033177, 0.043399
+        hands_position_16x9              = -0.006839, -0.033177, 0.043399
+
+        aim_hud_offset_alt_pos           = -0.091952, -0.087465, -0.045226
+        aim_hud_offset_alt_pos_16x9      = -0.091952, -0.087465, -0.045226
+        aim_hud_offset_alt_rot           = 0.000113, 1.4e-05, 0.817637
+        aim_hud_offset_alt_rot_16x9      = 0.000113, 1.4e-05, 0.817637
+		
+        aim_hud_offset_pos               = -0.067878, 0.02662, -0.080637
+        aim_hud_offset_pos_16x9          = -0.067878, 0.02662, -0.080637
+        aim_hud_offset_rot               = 0.000113, 1.4e-05, -0.060093
+        aim_hud_offset_rot_16x9          = 0.000113, 1.4e-05, -0.060093
+
+        lowered_hud_offset_pos           = 0.035742, -0.013386, -0.024103
+        lowered_hud_offset_pos_16x9      = 0.035742, -0.013386, -0.024103
+        lowered_hud_offset_rot           = 0.123816, -0.490449, 0.15411
+        lowered_hud_offset_rot_16x9      = 0.123816, -0.490449, 0.15411
+		
+gl_hud_offset_pos                       = 0.000000, 0.000000, 0.000000
+gl_hud_offset_pos_16x9                  = 0.000000, 0.000000, 0.000000
+gl_hud_offset_rot                       = 0.000000, 0.000000, 0.000000
+gl_hud_offset_rot_16x9                  = 0.000000, 0.000000, 0.000000
+
+lean_hud_offset_pos                     = 0, 0, 0
+lean_hud_offset_rot                     = 0, 0, 0
+		
+;---------- GL_NONE ----------
+anm_hide                                = l96_gravebinder_holster, idle
+anm_idle                                = l96_gravebinder_idle, idle
+anm_idle_aim                            = l96_gravebinder_idle_aim, idle
+;--anm_idle_aim_start                   = l96_gravebinder_idle_aim_start, idle
+;--anm_idle_aim_end                     = l96_gravebinder_aim_end, idle
+anm_idle_aim_moving                     = l96_gravebinder_walk, idle, 0.75
+anm_idle_aim_moving_crouch              = l96_gravebinder_walk, idle, 0.75 
+anm_idle_moving                         = l96_gravebinder_walk, idle
+anm_idle_moving_crouch                  = l96_gravebinder_walk, idle, 0.5
+anm_idle_sprint                         = l96_gravebinder_sprint, idle
+anm_reload                              = l96_gravebinder_reload, reload
+anm_reload_empty                        = l96_gravebinder_reload_empty, reload_empty
+anm_reload_misfire                      = l96_gravebinder_unjam, unjam
+anm_shots                               = l96_gravebinder_shoot, shoot
+anm_shots_aim                           = l96_gravebinder_shoot_ads, shoot
+anm_shot_l                              = l96_gravebinder_shoot, shoot
+anm_shot_l_aim                          = l96_gravebinder_shoot_ads, shoot
+anm_show                                = l96_gravebinder_draw, idle
+anm_bore                                = l96_gravebinder_inspect, inspect
+
+;---------- GL_NONE_AMMO_CHECK ----------
+anm_ammo_check							= l96_gravebinder_mag_check, mag_check
+anm_ammo_check_variant1					= l96_gravebinder_mag_check, mag_check
+anm_ammo_check_variant2					= l96_gravebinder_mag_check, mag_check
+anm_ammo_check_variant3					= l96_gravebinder_mag_check, mag_check
+anm_ammo_check_variant4					= l96_gravebinder_mag_check, mag_check
+anm_ammo_check_variant5					= l96_gravebinder_mag_check, mag_check
+anm_ammo_check_empty					= l96_gravebinder_mag_check, mag_check_empty
+anm_ammo_check_empty_variant1			= l96_gravebinder_mag_check, mag_check_empty
+anm_ammo_check_empty_variant2			= l96_gravebinder_mag_check, mag_check_empty
+anm_ammo_check_empty_variant3			= l96_gravebinder_mag_check, mag_check_empty
+anm_ammo_check_empty_variant4			= l96_gravebinder_mag_check, mag_check_empty
+anm_ammo_check_empty_variant5			= l96_gravebinder_mag_check, mag_check_empty
+;--anm_ammo_check_no_mag					= l96_gravebinder_mag_check, mag_check
+
+;--- Переходы спринта---
+anm_sprint_end                       = l96_gravebinder_sprint_2_walk, idle
+anm_sprint_start                     = l96_gravebinder_walk_2_sprint, idle
+
+;--- Паттерны спринта---
+ts_pattern_sprint_end                = anm_idle_sprint, ^anm_idle.*, anm_sprint_end
+ts_pattern_sprint_start              = .+, anm_idle_sprint, anm_sprint_start, 1
+ts_strict_sprint_end_move            = anm_sprint_start, anm_idle_moving, anm_sprint_end
+ts_pattern_sprint2walk_aim           = anm_sprint_start, ^anm_idle_aim.*, anm_sprint_end, 1
+ts_strict_sprint2walk_idle           = anm_sprint_start, anm_idle, anm_sprint_end
+ts_strict_sprint2aim                 = anm_idle_sprint, anm_idle_aim, anm_sprint_end
+ts_strict_sprint2inspect             = anm_idle_sprint, anm_bore, anm_sprint_end
+ts_strict_walk2sprint_inspect        = anm_sprint_start, anm_bore, anm_sprint_end
+
+shell_bone                               = gilza
+shell_dir                                = 999, 999, 999
+shell_point                              = 999, 999, 999
+
+fire_bone                                = muzzle
+fire_point                               = 0, 0, 0
+rpm_anim_fix 							 = true
+;------------------------------------KIT-------------------------------------------------- 
+[wpn_l96a1m_overgrowth_kit]:wpn_l96a1m
+hud                                      = wpn_l96a1m_overgrowth_kit_hud
+        visual                      = dynamics\weapons\wpn_l96\wpn_awsm_overgrowth_world.ogf
+
+		icons_texture               = ui\l96_kmack_icons
+		inv_grid_width     = 7
+		inv_grid_height    = 2
+		inv_grid_x         = 0
+		inv_grid_y         = 8
+
+		upgr_icon_path     = ui\l96_kmack_icons
+		upgr_icon_x        = 400
+		upgr_icon_y        = 400
+		upgr_icon_width    = 350
+		upgr_icon_height   = 100
+		
+        silencer_status                          = 1
+	   
+        laser_status                             = true
+		
+[wpn_l96a1m_overgrowth_kit_hud]:wpn_l96a1m_hud
+        item_visual                      = anomaly_weapons\wpn_l96\wpn_l96_sk2_overgrowth_kit_hud.ogf

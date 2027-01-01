@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+
+	<string id="ammo_magnum_300_sub">
+		<text>.338 Lapua Magnum Subsonic</text>
+	</string>
+	<string id="ammo_magnum_300_sub_descr">
+		<text>.338 Lapua Magnum subsonic ammo is designed for heavy, low-velocity performance with reduced noise and recoil compared to standard loads. It’s commonly used for suppressed precision shooting where maintaining accuracy and minimizing sound signature are priorities.\n \n
+		
+		%c[ui_gray_2]Country of origin: United States of America\n
+		%c[d_purple] • %c[ui_gray_2] Tissue Damage: Very High\n
+		%c[d_purple] • %c[ui_gray_2] Highest pierced armour class: BR4\n
+		%c[d_purple] • %c[ui_gray_2] Type: Subsonic</text>
+	</string>	
+	
+</string_table>

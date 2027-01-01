@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="windows-1251"?>
+
+<string_table>
+	<string id="st_wpn_l96_gravebinder">
+		<text>"Gravebinder"</text>
+	</string>
+	<string id="st_wpn_l96_gravebinder">
+		<text>"Gravebinder"</text>
+	</string>
+	<string id="st_wpn_l96_gravebinder_descr">
+		<text>
+		Monolith L96 in fractured white camouflage, cut with dull green and grey to break its outline. Treated with an unknown method meant to survive heat and corrosion found near active anomalies, which gives an unique metallic brown color.\n
+		The scope mount holds a strange symbol set with a small blue stone. It is not decorative. The runes carved in the frame differ in age and depth, rumoured to be added after each successful trial beyond the barrier.\n
+		Stories link this rifle to a high-ranking Monolith Apostle known to remain motionless for hours, observing through the optic as if the stone quieted everything else.\n \n
+		%c[ui_gray_3]ATTACHMENTS:\n
+        %c[d_purple] • %c[ui_gray_2] SilencerCo Omega300 suppressor.\n
+		%c[d_purple] • %c[ui_gray_2] Hensoldt ZF.\n
+		</text>
+	</string>	
+</string_table>
